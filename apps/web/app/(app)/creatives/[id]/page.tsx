@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/page-header";
 import { Badge, StatusDot } from "@/components/ui/badge";
 import { EMPTY, formatMoney, formatNumber, formatRoas } from "@/lib/format";
 import { parseFilters, resolveRanges } from "@/lib/filters";
+import { groupLibrary } from "@/lib/creative-groups";
 import { requireSession } from "@/lib/server/auth";
 import { loadCreatives } from "@/lib/server/creatives";
 import { asUser } from "@/lib/server/db";
@@ -22,8 +23,11 @@ export default async function CreativePage({ params, searchParams }: { params: P
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const { range } = resolveRanges(parseFilters(await searchParams));
-  const { items, currency } = await loadCreatives(session.userId, range, { groupOf: id });
-  if (items.length === 0) notFound();
+  const { items: sameStem, currency } = await loadCreatives(session.userId, range, { groupOf: id });
+  // Only the files that really are this creative (several uploads called "image" are separate).
+  const group = groupLibrary(sameStem).find((g) => g.items.some((i) => i.id === id));
+  if (!group) notFound();
+  const items = group.items;
   const lead = items.find((i) => i.id === id) ?? items[0]!;
 
   const { accounts, ads } = await asUser(session.userId, async (tx) => ({
@@ -43,7 +47,7 @@ export default async function CreativePage({ params, searchParams }: { params: P
         <ArrowLeft className="size-4" />
         Creatives
       </Link>
-      <PageHeader title={lead.groupKey} description={`${lead.brandName} · ${items.length} ${items.length === 1 ? "file" : "files"}`} />
+      <PageHeader title={group.name} description={`${lead.brandName} · ${items.length} ${items.length === 1 ? "file" : "files"}`} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <div className="grid gap-3">
           {items.map((i) => (
