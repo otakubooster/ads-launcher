@@ -332,5 +332,5 @@ test("the picker shows the preset's brand first and other brands under All brand
   await expect(picker.getByLabel("Select arborhero")).toHaveCount(0);
   await picker.getByLabel(/All brands/).check();
   await expect(picker.getByLabel("Select arborhero")).toBeVisible();
-  await expect(picker.getByText("Arbor", { exact: true })).toBeVisible();
+  await expect(picker.getByText("Arbor", { exact: true }).first()).toBeVisible();
 });

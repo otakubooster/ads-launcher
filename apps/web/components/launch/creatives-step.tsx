@@ -12,8 +12,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { groupLibrary, ratioLabel } from "@/lib/creative-groups";
 import type { CreativeItem } from "@/lib/server/creatives";
 import { cn } from "@/lib/utils";
+import { groupFiles, type Ratio } from "@fahd/shared/creatives";
 import type { DraftCreativeGroup } from "@fahd/shared/launch-plan";
 import type { StepProps } from "./builder";
 
@@ -22,16 +24,10 @@ export type LibraryGroup = { id: string; key: string; items: CreativeItem[]; lea
 const RATIO_ORDER = ["9:16", "4:5", "1:1", "16:9"];
 
 export function libraryGroups(library: CreativeItem[], brandId?: string): LibraryGroup[] {
-  // Groups are per brand: two brands can both have a "hook1".
-  const map = new Map<string, CreativeItem[]>();
-  for (const c of library) {
-    if (brandId && c.brandId !== brandId) continue;
-    const id = `${c.brandId}:${c.groupKey}`;
-    map.set(id, [...(map.get(id) ?? []), c]);
-  }
-  return [...map].map(([id, items]) => {
+  // Per brand, and only files whose names say their sizes pair up (lib/creative-groups).
+  return groupLibrary(library.filter((c) => !brandId || c.brandId === brandId)).map(({ id, name, items }) => {
     const sorted = [...items].sort((a, b) => RATIO_ORDER.indexOf(a.ratio ?? "") - RATIO_ORDER.indexOf(b.ratio ?? ""));
-    return { id, key: sorted[0]!.groupKey, items: sorted, lead: sorted[0]!, ratios: sorted.map((i) => i.ratio ?? "?") };
+    return { id, key: name, items: sorted, lead: sorted[0]!, ratios: sorted.map((i) => ratioLabel(i.ratio)) };
   });
 }
 
@@ -135,7 +131,7 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
                   .filter((c): c is CreativeItem => Boolean(c))
                   .sort((a, b) => RATIO_ORDER.indexOf(a.ratio ?? "") - RATIO_ORDER.indexOf(b.ratio ?? ""));
                 const lead = files[0];
-                const ratios = files.map((f) => f.ratio ?? "?");
+                const ratios = files.map((f) => ratioLabel(f.ratio));
                 const unpaired = !ratios.includes("9:16") || !(ratios.includes("4:5") || ratios.includes("1:1"));
                 const state = metaState(files, data.preset.accountId);
                 const patch = (p: Partial<DraftCreativeGroup>) => setGroups((gs) => gs.map((x, j) => (j === i ? { ...x, ...p } : x)));
@@ -204,12 +200,15 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
         brands={[{ id: data.preset.brandId, name: data.preset.brandName }]}
         onDone={(saved) => {
           // Uploaded files join the launch right away; the refresh brings their previews.
+          // This batch grouped by the same rule as the library; names stay unique in the launch.
           setGroups((gs) => {
             const out = [...gs];
-            for (const f of saved) {
-              const i = out.findIndex((g) => g.key === f.groupKey);
-              if (i < 0) out.push({ key: f.groupKey, creativeIds: [f.id], hook: f.groupKey });
-              else if (!out[i]!.creativeIds.includes(f.id)) out[i] = { ...out[i]!, creativeIds: [...out[i]!.creativeIds, f.id] };
+            const taken = new Set(out.map((g) => g.key));
+            for (const g of groupFiles(saved.map((f) => ({ ...f, ratio: f.ratio as Ratio | null })))) {
+              let key = g.key;
+              for (let n = 2; taken.has(key); n++) key = `${g.key} (${n})`;
+              taken.add(key);
+              out.push({ key, creativeIds: g.items.map((f) => f.id), hook: key });
             }
             return out;
           });

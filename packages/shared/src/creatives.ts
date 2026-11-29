@@ -55,11 +55,39 @@ export type CreativeGroup<T extends { groupKey: string; ratio: Ratio | null }> =
   paired: boolean;
 };
 
-/** Groups files by stem so 9:16 and 4:5 versions become one creative. */
-export function pairCreatives<T extends { groupKey: string; ratio: Ratio | null }>(items: T[]): CreativeGroup<T>[] {
-  const groups = new Map<string, T[]>();
-  for (const item of items) groups.set(item.groupKey, [...(groups.get(item.groupKey) ?? []), item]);
-  return [...groups].map(([key, list]) => {
+/** Whether a file name says its size: hook3_9x16.mp4, hook3-feed.png. */
+export function hasRatioSuffix(fileName: string) {
+  return RATIO_SUFFIX.test(fileName.replace(/\.[a-z0-9]{2,5}$/i, ""));
+}
+
+/**
+ * The creatives a set of files really are. Files sharing a stem pair up only when
+ * every name carries a size suffix and the sizes all differ (hook3_9x16 + hook3_4x5);
+ * otherwise each file stands alone (several uploads called "image" stay separate).
+ * Keys stay unique, in the given order: "image", "image (2)", "image (3)".
+ */
+export function groupFiles<T extends { groupKey: string; ratio: Ratio | null; fileName: string }>(items: T[]): { key: string; items: T[] }[] {
+  const byKey = new Map<string, T[]>();
+  for (const item of items) byKey.set(item.groupKey, [...(byKey.get(item.groupKey) ?? []), item]);
+  const out: { key: string; items: T[] }[] = [];
+  const used = new Map<string, number>();
+  const unique = (key: string) => {
+    const n = (used.get(key) ?? 0) + 1;
+    used.set(key, n);
+    return n === 1 ? key : `${key} (${n})`;
+  };
+  for (const [key, list] of byKey) {
+    const ratios = list.map((i) => i.ratio);
+    const pairable = list.length > 1 && list.every((i) => hasRatioSuffix(i.fileName)) && ratios.every((r) => r !== null) && new Set(ratios).size === ratios.length;
+    if (list.length === 1 || pairable) out.push({ key: unique(key), items: list });
+    else for (const item of list) out.push({ key: unique(key), items: [item] });
+  }
+  return out;
+}
+
+/** Groups files so 9:16 and 4:5 versions of one creative travel together (see groupFiles). */
+export function pairCreatives<T extends { groupKey: string; ratio: Ratio | null; fileName: string }>(items: T[]): CreativeGroup<T>[] {
+  return groupFiles(items).map(({ key, items: list }) => {
     const ratios = [...new Set(list.map((i) => i.ratio).filter((r): r is Ratio => r !== null))];
     return { key, items: list, ratios, paired: ratios.includes("9:16") && (ratios.includes("4:5") || ratios.includes("1:1")) };
   });

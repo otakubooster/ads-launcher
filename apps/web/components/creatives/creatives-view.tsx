@@ -18,13 +18,14 @@ import { Progress } from "@/components/ui/progress";
 import { EMPTY, formatMoney, formatPercent, formatRoas } from "@/lib/format";
 import type { ActionResult } from "@/lib/server/action-result";
 import type { CreativeItem, CreativePerf } from "@/lib/server/creatives";
+import { groupLibrary, ratioLabel } from "@/lib/creative-groups";
 import { cn } from "@/lib/utils";
 import { groupKey, pairCreatives, ratioOf, validateCreative, type Issue, type Ratio } from "@fahd/shared/creatives";
 import { putWithProgress, readMeta, sha256File } from "./upload-client";
 
 type Option = { id: string; name: string };
 
-type Group = { key: string; brandId: string; brandName: string; items: CreativeItem[]; ratios: string[]; lead: CreativeItem; perf: CreativePerf | null; createdAt: string };
+type Group = { key: string; name: string; brandId: string; brandName: string; items: CreativeItem[]; ratios: string[]; lead: CreativeItem; perf: CreativePerf | null; createdAt: string };
 
 const BANDS = {
   any: "Any performance",
@@ -69,9 +70,7 @@ export function CreativesView({
   const [now] = React.useState(() => Date.now());
 
   const groups = React.useMemo<Group[]>(() => {
-    const map = new Map<string, CreativeItem[]>();
-    for (const i of items) map.set(`${i.brandId}:${i.groupKey}`, [...(map.get(`${i.brandId}:${i.groupKey}`) ?? []), i]);
-    return [...map.values()].map((list) => {
+    return groupLibrary(items).map(({ id, name, items: list }) => {
       const lead = list.find((i) => i.ratio === "4:5") ?? list.find((i) => i.ratio === "1:1") ?? list[0]!;
       const p = list.reduce<CreativePerf | null>((acc, i) => {
         const x = perf[i.id];
@@ -79,11 +78,12 @@ export function CreativesView({
         return { spend: (acc?.spend ?? 0) + x.spend, value: (acc?.value ?? 0) + x.value, plays: (acc?.plays ?? 0) + x.plays, impressions: (acc?.impressions ?? 0) + x.impressions, ads: (acc?.ads ?? 0) + x.ads };
       }, null);
       return {
-        key: `${lead.brandId}:${lead.groupKey}`,
+        key: id,
+        name,
         brandId: lead.brandId,
         brandName: lead.brandName,
         items: list,
-        ratios: [...new Set(list.map((i) => i.ratio).filter((r): r is string => Boolean(r)))],
+        ratios: [...new Set(list.map((i) => ratioLabel(i.ratio)))],
         lead,
         perf: p,
         createdAt: list.map((i) => i.createdAt).sort().at(-1)!,
@@ -97,7 +97,7 @@ export function CreativesView({
     if (brand && g.brandId !== brand) return false;
     if (ratio && !g.ratios.includes(ratio)) return false;
     if (tag && !g.items.some((i) => i.tags.angle === tag || i.tags.hook === tag)) return false;
-    if (search && !g.lead.groupKey.includes(search.toLowerCase()) && !g.items.some((i) => i.fileName.toLowerCase().includes(search.toLowerCase()))) return false;
+    if (search && !g.name.toLowerCase().includes(search.toLowerCase()) && !g.items.some((i) => i.fileName.toLowerCase().includes(search.toLowerCase()))) return false;
     if (added && now - new Date(g.createdAt).getTime() > Number(added) * 86_400_000) return false;
     const roas = g.perf && g.perf.spend ? g.perf.value / g.perf.spend : null;
     if (band === "none" && g.perf) return false;
@@ -259,7 +259,7 @@ function CreativeCard({ group: g, currency, selected, onToggle, selectable }: { 
     <li className={cn("group relative overflow-hidden rounded-card border", selected ? "border-iris-8 ring-1 ring-iris-8" : "border-slate-6 hover:border-slate-8")}>
       {selectable && (
         <label className="absolute top-2 left-2 z-10 flex size-7 items-center justify-center rounded-control bg-slate-1/90 dark:bg-slate-2/90">
-          <Checkbox checked={selected} onChange={onToggle} aria-label={`Select ${g.lead.groupKey}`} />
+          <Checkbox checked={selected} onChange={onToggle} aria-label={`Select ${g.name}`} />
         </label>
       )}
       <Link href={`/creatives/${g.lead.id}`} className="block">
@@ -294,7 +294,7 @@ function CreativeCard({ group: g, currency, selected, onToggle, selectable }: { 
           </div>
         </div>
         <div className="grid gap-1 px-2.5 py-2">
-          <p className="truncate text-ui font-medium">{g.lead.groupKey}</p>
+          <p className="truncate text-ui font-medium">{g.name}</p>
           <p className="truncate text-label text-slate-11">
             {g.brandName}
             {g.items.length > 1 ? ` · ${g.items.length} files` : ""}
@@ -357,7 +357,7 @@ export function UploadDialog({
   open: boolean;
   onOpenChange: (o: boolean) => void;
   brands: Option[];
-  onDone: (saved: { id: string; groupKey: string }[]) => void;
+  onDone: (saved: { id: string; groupKey: string; fileName: string; ratio: Ratio | null }[]) => void;
 }) {
   const [picked, setBrandId] = React.useState(brands[0]?.id ?? "");
   // The launch builder passes only the preset's brand, which can change while mounted.
@@ -366,11 +366,15 @@ export function UploadDialog({
   const [dragging, setDragging] = React.useState(false);
   const patch = (key: string, p: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...p } : r)));
 
+  // Measured sizes by row, for grouping the finished batch (row objects in the queue are snapshots).
+  const measured = React.useRef(new Map<string, Ratio | null>());
+
   async function processFile(row: Row): Promise<string | null> {
     const { file } = row;
     try {
       const meta = await readMeta(file);
       const ratio = ratioOf(meta.width, meta.height);
+      measured.current.set(row.key, ratio);
       const issues = validateCreative({ fileName: file.name, kind: meta.kind, width: meta.width, height: meta.height, durationS: meta.durationS, sizeBytes: file.size });
       patch(row.key, { ratio, issues, status: "hashing" });
       if (issues.some((i) => i.level === "error")) return void patch(row.key, { status: "error", error: issues.find((i) => i.level === "error")!.message }), null;
@@ -410,19 +414,19 @@ export function UploadDialog({
     setRows((rs) => [...rs.filter((r) => !added.some((a) => a.key === r.key)), ...added]);
     // Two at a time: fast enough, and gentle on memory for large videos.
     const queue = [...added];
-    const saved: { id: string; groupKey: string }[] = [];
+    const saved: { id: string; groupKey: string; fileName: string; ratio: Ratio | null }[] = [];
     await Promise.all(
       [0, 1].map(async () => {
         for (let next = queue.shift(); next; next = queue.shift()) {
           const id = await processFile(next);
-          if (id) saved.push({ id, groupKey: next.groupKey });
+          if (id) saved.push({ id, groupKey: next.groupKey, fileName: next.file.name, ratio: measured.current.get(next.key) ?? null });
         }
       }),
     );
     onDone(saved);
   }
 
-  const groups = pairCreatives(rows.filter((r) => r.status !== "error"));
+  const groups = pairCreatives(rows.filter((r) => r.status !== "error").map((r) => ({ ...r, fileName: r.file.name })));
   const allDone = rows.length > 0 && rows.every((r) => ["done", "duplicate", "error"].includes(r.status));
 
   return (
@@ -436,7 +440,7 @@ export function UploadDialog({
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Upload creatives</DialogTitle>
-          <DialogDescription>Files sharing a name stem pair automatically: hook3_9x16.mp4 + hook3_4x5.mp4 become one creative.</DialogDescription>
+          <DialogDescription>Files named with their size pair up: hook3_9x16.mp4 + hook3_4x5.mp4 become one creative. Anything else stays separate.</DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 px-5 py-4">
           <Field label="Brand" htmlFor="upload-brand">
