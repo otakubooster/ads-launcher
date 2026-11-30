@@ -65,6 +65,8 @@ const STATUS_FILTERS = {
   issues: { label: "Issues", match: (r: TableRow) => r.delivery.tone === "negative" || r.delivery.tone === "warning" },
 } as const;
 type StatusFilter = keyof typeof STATUS_FILTERS;
+/** The campaign a new ad set goes into. */
+type CampaignRef = { id: string; name: string };
 
 type Props = {
   level: Level;
@@ -113,8 +115,8 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
   const onEditRow = React.useCallback((r: TableRow) => setEditRow(r), []);
   const { confirm: confirmDelete, dialog: deleteDialog } = useConfirm();
   // "Create ad set" in a campaign: straight to the editor, or pick a preset first when several fit.
-  const [adsetFor, setAdsetFor] = React.useState<{ row: TableRow; presets: { id: string; label: string }[] } | null>(null);
-  const createAdset = React.useCallback((r: TableRow, presetId?: string) => {
+  const [adsetFor, setAdsetFor] = React.useState<{ row: CampaignRef; presets: { id: string; label: string }[] } | null>(null);
+  const createAdset = React.useCallback((r: CampaignRef, presetId?: string) => {
     startBusy(async () => {
       const res = await createAdsetDraft(r.id, presetId);
       if (!res.ok) return void report(res);
@@ -122,6 +124,11 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
     });
   }, []);
   const [busy, startBusy] = React.useTransition();
+  // Like Ads Manager: on the Ad sets tab with one campaign selected, Create adds an ad set to it.
+  const createInCampaign: CampaignRef | null =
+    level === "adset" && parentSelection.campaignIds.length === 1
+      ? { id: parentSelection.campaignIds[0]!, name: data.find((r) => r.campaignId === parentSelection.campaignIds[0])?.campaignName ?? "the selected campaign" }
+      : null;
   const lastClicked = React.useRef<string | null>(null);
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -380,7 +387,13 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        {canEdit && LAUNCH_FEATURES && (
+        {canEdit && LAUNCH_FEATURES && createInCampaign && (
+          <Button variant="primary" disabled={busy} onClick={() => createAdset(createInCampaign)} title={`New ad set in ${createInCampaign.name}`}>
+            <Plus />
+            Create ad set
+          </Button>
+        )}
+        {canEdit && LAUNCH_FEATURES && !createInCampaign && (
           <Button variant="primary" asChild>
             <Link href="/launch">
               <Plus />
