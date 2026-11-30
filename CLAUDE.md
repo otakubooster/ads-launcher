@@ -202,7 +202,8 @@ everything created paused. Screens checked in light and dark against the spec.
 - New ad sets in an existing campaign: EditorCampaign.existing ({id, metaId, name, campaignBudget, bidStrategy});
   effectiveCampaign() applies its budget mode, and editorToPlan emits source "existing" (no campaign created).
   publishEditor re-reads it from meta_campaigns (live, same ad account as the preset). Ads table campaign rows have
-  "Create ad set" → createAdsetDraft(campaignId, presetId?) (asks for a preset when several fit the account).
+  "Create ad set" → createAdsetDraft(campaignId, presetId?) (asks for a preset when several fit the account); so does
+  the toolbar Create on the Ad sets tab when exactly one campaign is selected.
 - Dates: ?range= is a preset id or a custom "YYYY-MM-DD..YYYY-MM-DD" (lib/date-range parseCustomRange,
   Filters.preset "custom"). The picker (components/shell/date-range-picker.tsx) drafts until Update.
   ad_accounts.insights_synced_since marks how far back insights go (set by syncInsights/backfillInsights);
