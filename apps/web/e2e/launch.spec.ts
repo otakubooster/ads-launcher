@@ -345,12 +345,7 @@ test("Create ad set on a campaign opens the editor with that campaign and publis
   await row.hover();
   await row.getByRole("button", { name: "Create ad set" }).click();
   // Several presets can use this ad account: pick the CA one when asked.
-  const pick = page.getByRole("dialog").filter({ hasText: "Create ad set in" });
-  if (await pick.isVisible({ timeout: 5_000 }).catch(() => false)) {
-    await pick.getByLabel("Preset").selectOption({ label: "Lumen · CA · en" });
-    await pick.getByRole("button", { name: "Create ad set" }).click();
-  }
-  await page.waitForURL(/\/create\/[0-9a-f-]{36}$/);
+  await pickPresetIfAsked(page);
   await expect(page.getByLabel("Choose campaign")).toHaveValue(/.+/);
   await expect(page.getByText("Advantage+ campaign budget (set on the campaign)")).toBeVisible();
 
@@ -372,4 +367,29 @@ test("Create ad set on a campaign opens the editor with that campaign and publis
   const campaign = all.find((o) => o.type === "campaign" && o.name === "Lumen_US_Prospecting")!;
   const sets = created.filter((o) => o.type === "adset") as unknown as { campaign_id: string; status: string }[];
   expect(sets.map((s) => [s.campaign_id, s.status])).toEqual([[campaign.id, "PAUSED"]]);
+});
+
+/** Create ad set goes straight to the editor, or first asks for a preset when several fit the account. */
+async function pickPresetIfAsked(page: Page) {
+  const pick = page.getByRole("dialog").filter({ hasText: "Create ad set in" });
+  const editor = /\/create\/[0-9a-f-]{36}$/;
+  await Promise.race([page.waitForURL(editor), pick.waitFor()]);
+  if (await pick.isVisible()) {
+    await pick.getByLabel("Preset").selectOption({ label: "Lumen · CA · en" });
+    await pick.getByRole("button", { name: "Create ad set" }).click();
+  }
+  await page.waitForURL(editor);
+}
+
+test("on the Ad sets tab with one campaign selected, Create adds an ad set to that campaign", async ({ page }) => {
+  await signIn(page, "Fahd");
+  await ensurePreset(page);
+  await page.goto("/ads");
+  await syncNow(page);
+  await page.reload();
+  await page.getByRole("region", { name: "Ads table" }).getByRole("button", { name: "Lumen_US_Prospecting", exact: true }).click();
+  await expect(page.getByText("1 campaign selected")).toBeVisible();
+  await page.getByRole("button", { name: "Create ad set", exact: true }).click();
+  await pickPresetIfAsked(page);
+  await expect(page.getByLabel("Choose campaign").locator("option:checked")).toHaveText(/Lumen_US_Prospecting/);
 });
