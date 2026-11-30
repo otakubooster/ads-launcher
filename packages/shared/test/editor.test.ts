@@ -50,3 +50,28 @@ describe("editor", () => {
     expect(plan.adsets[0]!.ads[0]!.placements.map((p) => p.placements)).toEqual(["Stories, Reels", "Feed"]);
   });
 });
+
+describe("ad sets into an existing campaign", () => {
+  const files = { f1: { ratio: "4:5", kind: "image" as const } };
+  const ready = (campaignBudget: boolean) => {
+    const doc = newEditorDoc(d);
+    doc.campaign = { ...doc.campaign, name: "", budget: 0, existing: { id: "c-uuid", metaId: "1202", name: "Scaling", campaignBudget, bidStrategy: "LOWEST_COST_WITHOUT_CAP" } };
+    const s = doc.adsets[0]!;
+    s.budget = 3000;
+    s.ads[0] = { ...s.ads[0]!, creativeIds: ["f1"], primaryTexts: ["Hi"] };
+    return doc;
+  };
+  it("uses the campaign on Meta: no new campaign, no campaign checks, its budget mode", () => {
+    const cbo = ready(true);
+    expect(editorHasErrors(validateEditor(cbo, files))).toBe(false);
+    const plan = editorToPlan(cbo, files);
+    expect(plan.campaign).toMatchObject({ source: "existing", metaId: "1202", name: "Scaling" });
+    expect(plan.adsets[0]!.dailyBudget).toBeNull();
+  });
+  it("gives each ad set its own budget when the campaign has none", () => {
+    const abo = ready(false);
+    expect(editorToPlan(abo, files).adsets[0]!.dailyBudget).toBe(3000);
+    abo.adsets[0]!.budget = 0;
+    expect(validateEditor(abo, files).map((i) => i.message)).toContain("Set the ad set budget.");
+  });
+});

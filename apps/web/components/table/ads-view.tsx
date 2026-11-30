@@ -15,6 +15,7 @@ import {
 } from "@tanstack/react-table";
 import { Bookmark, ChevronDown, Columns3, CopyPlus, Download, Pause, Pencil, Play, Plus, Rows3, Search, Table2, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
+import { createAdsetDraft } from "@/app/(app)/create/actions";
 import { adjustBudgetsAction, deleteObjectsAction, deleteViewAction, saveViewAction, setBudgetAction, setStatusAction } from "@/app/(app)/ads/actions";
 import { EmptyState } from "@/components/empty-state";
 import { StatusDot } from "@/components/ui/badge";
@@ -111,6 +112,15 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
   const [editRow, setEditRow] = React.useState<TableRow | null>(null);
   const onEditRow = React.useCallback((r: TableRow) => setEditRow(r), []);
   const { confirm: confirmDelete, dialog: deleteDialog } = useConfirm();
+  // "Create ad set" in a campaign: straight to the editor, or pick a preset first when several fit.
+  const [adsetFor, setAdsetFor] = React.useState<{ row: TableRow; presets: { id: string; label: string }[] } | null>(null);
+  const createAdset = React.useCallback((r: TableRow, presetId?: string) => {
+    startBusy(async () => {
+      const res = await createAdsetDraft(r.id, presetId);
+      if (!res.ok) return void report(res);
+      if (res.data?.presets.length) setAdsetFor({ row: r, presets: res.data.presets });
+    });
+  }, []);
   const [busy, startBusy] = React.useTransition();
   const lastClicked = React.useRef<string | null>(null);
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
@@ -516,6 +526,7 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
               onDuplicate={canEdit ? onDuplicateRow : undefined}
               onEdit={canEdit ? onEditRow : undefined}
               onDelete={canEdit ? onDeleteRow : undefined}
+              onCreateAdset={canEdit && LAUNCH_FEATURES ? createAdset : undefined}
               scrollRef={scrollRef}
               totalReach={totalReach}
             />
@@ -601,6 +612,41 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
         }}
       />
       {deleteDialog}
+      <Dialog open={adsetFor !== null} onOpenChange={(o) => !o && setAdsetFor(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Create ad set in {adsetFor?.row.name}</DialogTitle>
+            <DialogDescription>Pick the preset whose Page, pixel and link the new ads use.</DialogDescription>
+          </DialogHeader>
+          <form
+            className="grid gap-4 px-5 pb-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const presetId = new FormData(e.currentTarget).get("preset") as string;
+              if (adsetFor) createAdset(adsetFor.row, presetId);
+            }}
+          >
+            <label className="grid gap-1 text-label font-medium text-slate-11">
+              Preset
+              <select name="preset" className="h-8 rounded-control border border-slate-7 bg-slate-1 px-2 text-ui text-slate-12 dark:bg-slate-2">
+                {adsetFor?.presets.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="ghost" onClick={() => setAdsetFor(null)}>
+                Cancel
+              </Button>
+              <Button type="submit" variant="primary" disabled={busy}>
+                {busy ? "Opening…" : "Create ad set"}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
       <ActivateDialog rows={confirm} budgets={budgets} onClose={() => setConfirm(null)} onConfirm={(rows) => (setConfirm(null), setStatus(rows, "ACTIVE"))} />
       {budgetEdit && (
         <BudgetEditor

@@ -1,10 +1,10 @@
 import "server-only";
 import { todayIn } from "@fahd/core";
-import { adAccounts, brands, launches, metaAssets, presets } from "@fahd/db/schema";
-import { newEditorDoc, type EditorDefaults, type EditorDoc } from "@fahd/shared/editor";
+import { adAccounts, brands, launches, metaAssets, metaCampaigns, presets } from "@fahd/db/schema";
+import { newEditorDoc, type EditorDefaults, type EditorDoc, type ExistingCampaign } from "@fahd/shared/editor";
 import { CREATIVE_FEATURES } from "@fahd/shared/meta-options";
 import { DEFAULT_URL_TAGS } from "@fahd/shared/meta-options";
-import { and, eq, isNull, or } from "drizzle-orm";
+import { and, asc, eq, isNull, notInArray, or } from "drizzle-orm";
 import { asUser } from "./db";
 
 type Tx = Parameters<Parameters<typeof asUser>[1]>[0];
@@ -17,6 +17,8 @@ export type EditorAccount = {
   pages: { id: string; name: string }[];
   instagram: { id: string; name: string }[];
   pixels: { id: string; name: string }[];
+  /** Live campaigns in the account, for "Existing campaign". */
+  campaigns: ExistingCampaign[];
 };
 
 export type EditorData = {
@@ -41,6 +43,18 @@ export async function editorDefaults(tx: Tx, presetId: string): Promise<{ defaul
     .select({ kind: metaAssets.kind, metaId: metaAssets.metaId, name: metaAssets.name })
     .from(metaAssets)
     .where(and(eq(metaAssets.connectionId, row.account.connectionId), or(isNull(metaAssets.adAccountId), eq(metaAssets.adAccountId, row.account.id))));
+  const campaignRows = await tx
+    .select({ id: metaCampaigns.id, metaId: metaCampaigns.metaId, name: metaCampaigns.name, daily: metaCampaigns.dailyBudget, lifetime: metaCampaigns.lifetimeBudget, bid: metaCampaigns.bidStrategy })
+    .from(metaCampaigns)
+    .where(and(eq(metaCampaigns.adAccountId, row.account.id), notInArray(metaCampaigns.status, ["DELETED", "ARCHIVED"])))
+    .orderBy(asc(metaCampaigns.name));
+  const campaigns: ExistingCampaign[] = campaignRows.map((c) => ({
+    id: c.id,
+    metaId: c.metaId,
+    name: c.name,
+    campaignBudget: c.daily !== null || c.lifetime !== null,
+    bidStrategy: (["COST_CAP", "LOWEST_COST_WITH_BID_CAP", "LOWEST_COST_WITH_MIN_ROAS"].includes(c.bid ?? "") ? c.bid : "LOWEST_COST_WITHOUT_CAP") as ExistingCampaign["bidStrategy"],
+  }));
   // A Page can be both the business's and the account's: list it once.
   const of = (kind: "page" | "instagram" | "pixel") => [...new Map(assets.filter((a) => a.kind === kind).map((a) => [a.metaId, { id: a.metaId, name: a.name }])).values()];
   return {
@@ -59,7 +73,7 @@ export async function editorDefaults(tx: Tx, presetId: string): Promise<{ defaul
       urlTags: p.urlTags ?? DEFAULT_URL_TAGS,
       features: Object.fromEntries(CREATIVE_FEATURES.map((f) => [f.key, (p.creativeFeatures as Record<string, "OPT_IN" | "OPT_OUT">)[f.key] ?? "OPT_OUT"])),
     },
-    account: { id: row.account.id, name: row.account.name, currency: row.account.currency, timezone: row.account.timezone, pages: of("page"), instagram: of("instagram"), pixels: of("pixel") },
+    account: { id: row.account.id, name: row.account.name, currency: row.account.currency, timezone: row.account.timezone, pages: of("page"), instagram: of("instagram"), pixels: of("pixel"), campaigns },
   };
 }
 

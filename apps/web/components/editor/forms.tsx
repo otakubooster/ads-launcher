@@ -12,7 +12,7 @@ import { PhonePreview } from "@/components/launch/phone-preview";
 import type { CreativeItem } from "@/lib/server/creatives";
 import type { EditorAccount } from "@/lib/server/editor";
 import { cn } from "@/lib/utils";
-import type { EditorAd, EditorAdset, EditorCampaign, EditorIssue } from "@fahd/shared/editor";
+import type { EditorAd, EditorAdset, EditorCampaign, EditorIssue, ExistingCampaign } from "@fahd/shared/editor";
 import type { BidStrategy, Placement } from "@fahd/shared/launch-plan";
 import { COPY_LIMITS, CONVERSION_EVENTS, CREATIVE_FEATURES, CTA_TYPES, label } from "@fahd/shared/meta-options";
 import { DateTimeInput, MoneyInput, Section, Segmented, TextOptions } from "./fields";
@@ -42,11 +42,65 @@ function Issues({ node, issues }: { node: string; issues: EditorIssue[] }) {
 
 // --- Campaign -------------------------------------------------------------------
 
-export function CampaignForm({ c, onChange, currency, issues }: { c: EditorCampaign; onChange: (c: EditorCampaign) => void; currency: string; issues: EditorIssue[] }) {
+export function CampaignForm({
+  c,
+  campaigns,
+  onChange,
+  currency,
+  issues,
+}: {
+  c: EditorCampaign;
+  campaigns: ExistingCampaign[];
+  onChange: (c: EditorCampaign) => void;
+  currency: string;
+  issues: EditorIssue[];
+}) {
   const set = (patch: Partial<EditorCampaign>) => onChange({ ...c, ...patch });
+  // Ads Manager: new ad sets can go into a new campaign or one that already runs.
+  const where = (
+    <Section title="Campaign" id="campaign-where" description="Create a new campaign, or add these ad sets to a campaign you already run.">
+      <Segmented
+        name="campaign-where"
+        value={c.existing ? "existing" : "new"}
+        onChange={(v) => set({ existing: v === "existing" ? (c.existing ?? campaigns[0] ?? null) : null })}
+        options={[
+          { value: "new", label: "New campaign" },
+          { value: "existing", label: "Existing campaign" },
+        ]}
+      />
+      {c.existing !== undefined && c.existing !== null && (
+        <Field label="Choose campaign" htmlFor="existing-campaign">
+          <NativeSelect id="existing-campaign" value={c.existing.id} onChange={(e) => set({ existing: campaigns.find((x) => x.id === e.target.value) ?? null })}>
+            {campaigns.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.name}
+              </option>
+            ))}
+          </NativeSelect>
+        </Field>
+      )}
+    </Section>
+  );
+  if (c.existing) {
+    return (
+      <div className="grid gap-4">
+        <Issues node="campaign" issues={issues} />
+        {where}
+        <Section title="Campaign settings" id="campaign-existing" description="These come from the campaign on Meta. Change them in the Ads table if needed.">
+          <dl className="grid grid-cols-[160px_minmax(0,1fr)] gap-y-2 text-ui">
+            <dt className="text-slate-11">Budget</dt>
+            <dd>{c.existing.campaignBudget ? "Advantage+ campaign budget (set on the campaign)" : "Each ad set has its own budget"}</dd>
+            <dt className="text-slate-11">Bid strategy</dt>
+            <dd>{BID_STRATEGIES.find((b) => b.value === c.existing!.bidStrategy)?.label ?? "Highest volume"}</dd>
+          </dl>
+        </Section>
+      </div>
+    );
+  }
   return (
     <div className="grid gap-4">
       <Issues node="campaign" issues={issues} />
+      {campaigns.length > 0 && where}
       <Section title="Campaign name" id="campaign-name">
         <Input aria-label="Campaign name" value={c.name} maxLength={400} onChange={(e) => set({ name: e.target.value })} />
       </Section>
