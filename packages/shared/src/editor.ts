@@ -24,7 +24,15 @@ export type EditorAd = {
 
 export type EditorAdset = { key: string; name: string; ads: EditorAd[] } & AdsetSettings;
 
-export type EditorCampaign = { name: string } & CampaignSettings;
+/** An existing campaign new ad sets go into (Ads Manager's "Create ad set" in a campaign). */
+export type ExistingCampaign = { id: string; metaId: string; name: string; campaignBudget: boolean; bidStrategy: CampaignSettings["bidStrategy"] };
+
+export type EditorCampaign = { name: string; existing?: ExistingCampaign | null } & CampaignSettings;
+
+/** The campaign settings that apply: an existing campaign's own budget mode and bid strategy, or the form's. */
+export function effectiveCampaign(c: EditorCampaign): EditorCampaign {
+  return c.existing ? { ...c, name: c.existing.name, campaignBudget: c.existing.campaignBudget, bidStrategy: c.existing.bidStrategy, budget: 0, budgetType: "daily", startTime: null, endTime: null } : c;
+}
 
 export type EditorDoc = { campaign: EditorCampaign; adsets: EditorAdset[] };
 
@@ -117,11 +125,13 @@ type Files = Record<string, { ratio: string | null; kind: "image" | "video" }>;
 /** Per-node checks, the way Ads Manager flags a field before publishing. */
 export function validateEditor(doc: EditorDoc, files: Files): EditorIssue[] {
   const out: EditorIssue[] = [];
-  const c = doc.campaign;
+  const c = effectiveCampaign(doc.campaign);
   const add = (node: string, level: PlanIssue["level"], message: string) => out.push({ node, level, message });
-  if (!c.name.trim()) add("campaign", "error", "Name the campaign.");
-  if (c.campaignBudget && c.budget <= 0) add("campaign", "error", "Set the campaign budget.");
-  if (c.campaignBudget && c.budgetType === "lifetime" && !c.endTime) add("campaign", "error", "A lifetime budget needs an end date.");
+  if (!doc.campaign.existing) {
+    if (!c.name.trim()) add("campaign", "error", "Name the campaign.");
+    if (c.campaignBudget && c.budget <= 0) add("campaign", "error", "Set the campaign budget.");
+    if (c.campaignBudget && c.budgetType === "lifetime" && !c.endTime) add("campaign", "error", "A lifetime budget needs an end date.");
+  }
   if (doc.adsets.length === 0) add("campaign", "error", "Add at least one ad set.");
   const needsBidAmount = c.bidStrategy !== "LOWEST_COST_WITHOUT_CAP";
   for (const s of doc.adsets) {
@@ -168,8 +178,9 @@ const PLACEMENT_LABELS: Record<string, string> = { "9:16": "Stories, Reels", "4:
 
 /** The runner's plan: same tree, every object carrying its own settings. */
 export function editorToPlan(doc: EditorDoc, files: Files): LaunchPlan {
-  const c = doc.campaign;
-  const campaignBudget = c.campaignBudget ? c.budget : null;
+  const c = effectiveCampaign(doc.campaign);
+  const existing = doc.campaign.existing ?? null;
+  const campaignBudget = c.campaignBudget && !existing ? c.budget : null;
   const adsets: PlannedAdset[] = doc.adsets.map((s) => ({
     key: s.key,
     name: s.name.trim(),
@@ -214,7 +225,9 @@ export function editorToPlan(doc: EditorDoc, files: Files): LaunchPlan {
   const ads = adsets.reduce((n, s) => n + s.ads.length, 0);
   const daily = c.campaignBudget ? (c.budgetType === "daily" ? c.budget : 0) : doc.adsets.reduce((sum, s) => sum + (s.budgetType === "daily" ? s.budget : 0), 0);
   return {
-    campaign: { source: "new", name: c.name.trim(), dailyBudget: c.campaignBudget && c.budgetType === "daily" ? campaignBudget : null, settings: { ...c } },
+    campaign: existing
+      ? { source: "existing", name: existing.name, metaId: existing.metaId, dailyBudget: null, settings: { ...c } }
+      : { source: "new", name: c.name.trim(), dailyBudget: c.campaignBudget && c.budgetType === "daily" ? campaignBudget : null, settings: { ...c } },
     adsets,
     totals: { ads, adsets: adsets.length, dailyBudget: daily },
     issues: [],

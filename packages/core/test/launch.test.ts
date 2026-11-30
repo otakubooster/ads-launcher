@@ -384,4 +384,26 @@ describe("runLaunch", () => {
     const creative = objects("adcreative").find((o) => o.name === "Editor ad")!;
     expect(JSON.stringify(creative.asset_feed_spec)).toContain("lumen.example");
   });
+
+  it("adds editor ad sets to an existing campaign, using its budget mode", async () => {
+    const { editorToPlan, newEditorDoc } = await import("@fahd/shared/editor");
+    const d = { brand: "Lumen", market: "US", date: "2026-11-02", pageId: "300000000000001", instagramUserId: null, pixelId: "500000000000001", event: "PURCHASE", link: "https://lumen.example/us", cta: "SHOP_NOW", urlTags: "utm_source=fb", features: {} };
+    const live = objects("campaign").find((o) => o.name === "Lumen_US_Prospecting")!;
+    const existing = { id: "mirror-id", metaId: live.id, name: String(live.name) };
+    const campaignsBefore = objects("campaign").length;
+    const doc = newEditorDoc(d);
+    doc.campaign = { ...doc.campaign, existing: { id: existing.id, metaId: existing.metaId, name: existing.name, campaignBudget: true, bidStrategy: "LOWEST_COST_WITHOUT_CAP" } };
+    const set = doc.adsets[0]!;
+    Object.assign(set, { name: "Added set", budget: 4000 });
+    set.ads[0] = { ...set.ads[0]!, name: "Added ad", creativeIds: groups[0]!.creativeIds, primaryTexts: ["Hi"] };
+    const plan = editorToPlan(doc, ctxCreatives);
+    const [launch] = await db.insert(launches).values({ name: "into existing", presetId, createdBy: ownerId, mode: "new_campaign", structure: { ...EMPTY_DRAFT, editor: doc }, status: "queued" }).returning();
+    await createLaunchItems(db, launch!.id, plan);
+    expect((await runLaunch(db, storageFromEnv(), launch!.id, fast)).status).toBe("done");
+    expect(objects("campaign").length).toBe(campaignsBefore);
+    const adset = objects("adset").find((o) => o.name === "Added set")!;
+    // The campaign has an Advantage+ campaign budget, so the ad set gets none of its own.
+    expect(adset).toMatchObject({ campaign_id: existing.metaId, status: "PAUSED" });
+    expect(adset.daily_budget).toBeUndefined();
+  });
 });

@@ -59,7 +59,7 @@ export function EditorTree(p: Props) {
     <nav aria-label="Campaign structure" className="grid content-start gap-0.5">
       <button type="button" onClick={() => p.onSelect({ level: "campaign" })} className={cn(row(selected.level === "campaign"), "pl-2")} aria-current={selected.level === "campaign" ? "true" : undefined}>
         <Megaphone className="size-4 shrink-0 text-slate-11" aria-hidden />
-        <span className="min-w-0 flex-1 truncate">{doc.campaign.name || "New campaign"}</span>
+        <span className="min-w-0 flex-1 truncate">{doc.campaign.existing?.name ?? (doc.campaign.name || "New campaign")}</span>
         <Dot node="campaign" issues={p.issues} />
       </button>
       {doc.adsets.map((s) => (

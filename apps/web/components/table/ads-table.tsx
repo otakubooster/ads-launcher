@@ -3,7 +3,7 @@
 import * as React from "react";
 import { flexRender, type Row, type Table } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { ArrowDown, ArrowUp, Copy, CopyPlus, ExternalLink, PanelRightOpen, Pencil, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy, CopyPlus, ExternalLink, PanelRightOpen, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { StatusDot } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -35,6 +35,8 @@ type Props = {
   onEdit?: (row: TableRow) => void;
   /** Ads Manager's Delete for one row (asks first); omitted for viewers. */
   onDelete?: (row: TableRow) => void;
+  /** Ads Manager's "Create ad set" in a campaign; omitted for viewers or without launching. */
+  onCreateAdset?: (row: TableRow) => void;
   scrollRef: React.RefObject<HTMLDivElement | null>;
   totalReach?: number | null;
 };
@@ -44,7 +46,7 @@ function adsManagerUrl(r: TableRow) {
   return `https://adsmanager.facebook.com/adsmanager/manage/${tab}?selected_${r.level}_ids=${r.metaId}`;
 }
 
-export function AdsTable({ table, density, canEdit, activeId, onActivate, onToggle, onOpen, onBudget, onSelectRange, onDuplicate, onEdit, onDelete, onDrill, scrollRef, totalReach = null }: Props) {
+export function AdsTable({ table, density, canEdit, activeId, onActivate, onToggle, onOpen, onBudget, onSelectRange, onDuplicate, onEdit, onDelete, onCreateAdset, onDrill, scrollRef, totalReach = null }: Props) {
   const rows = table.getRowModel().rows;
   const rowHeight = ROW_HEIGHT[density];
 
@@ -166,6 +168,7 @@ export function AdsTable({ table, density, canEdit, activeId, onActivate, onTogg
                 onDuplicate={onDuplicate}
                 onEdit={onEdit}
                 onDelete={onDelete}
+                onCreateAdset={onCreateAdset}
               />
             );
           })}
@@ -271,10 +274,10 @@ type BodyRowProps = {
   selected: boolean;
   active: boolean;
   rowHeight: number;
-} & Pick<Props, "canEdit" | "onActivate" | "onToggle" | "onOpen" | "onBudget" | "onSelectRange" | "onDuplicate" | "onEdit" | "onDelete" | "onDrill">;
+} & Pick<Props, "canEdit" | "onActivate" | "onToggle" | "onOpen" | "onBudget" | "onSelectRange" | "onDuplicate" | "onEdit" | "onDelete" | "onCreateAdset" | "onDrill">;
 
 /** Memoized so scrolling only renders rows entering the viewport. */
-const BodyRow = React.memo(function BodyRow({ row, selected, active, rowHeight, canEdit, onActivate, onToggle, onOpen, onBudget, onSelectRange, onDuplicate, onEdit, onDelete, onDrill }: BodyRowProps) {
+const BodyRow = React.memo(function BodyRow({ row, selected, active, rowHeight, canEdit, onActivate, onToggle, onOpen, onBudget, onSelectRange, onDuplicate, onEdit, onDelete, onCreateAdset, onDrill }: BodyRowProps) {
   const r = row.original;
   return (
     <tr
@@ -338,6 +341,7 @@ const BodyRow = React.memo(function BodyRow({ row, selected, active, rowHeight, 
                 </button>
                 <span className="ml-auto hidden shrink-0 items-center gap-0.5 group-hover/row:flex group-focus-within/row:flex">
                   <RowAction label="Open details" onClick={() => onOpen(r)} icon={PanelRightOpen} />
+                  {onCreateAdset && r.level === "campaign" && r.status !== "DELETED" && <RowAction label="Create ad set" onClick={() => onCreateAdset(r)} icon={Plus} />}
                   {onEdit && r.status !== "DELETED" && <RowAction label="Edit" onClick={() => onEdit(r)} icon={Pencil} />}
                   {onDuplicate && r.status !== "DELETED" && <RowAction label="Duplicate" onClick={() => onDuplicate(r)} icon={CopyPlus} />}
                   {onDelete && r.status !== "DELETED" && <RowAction label="Delete" onClick={() => onDelete(r)} icon={Trash2} />}

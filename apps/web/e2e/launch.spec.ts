@@ -334,3 +334,42 @@ test("the picker shows the preset's brand first and other brands under All brand
   await expect(picker.getByLabel("Select arborhero")).toBeVisible();
   await expect(picker.getByText("Arbor", { exact: true }).first()).toBeVisible();
 });
+
+test("Create ad set on a campaign opens the editor with that campaign and publishes into it", async ({ page }) => {
+  test.setTimeout(180_000);
+  await signIn(page, "Fahd");
+  await page.goto("/ads");
+  await syncNow(page);
+  await page.reload();
+  const row = page.getByRole("region", { name: "Ads table" }).getByRole("row", { name: /Lumen_US_Prospecting/ }).first();
+  await row.hover();
+  await row.getByRole("button", { name: "Create ad set" }).click();
+  // Several presets can use this ad account: pick the CA one when asked.
+  const pick = page.getByRole("dialog").filter({ hasText: "Create ad set in" });
+  if (await pick.isVisible({ timeout: 5_000 }).catch(() => false)) {
+    await pick.getByLabel("Preset").selectOption({ label: "Lumen · CA · en" });
+    await pick.getByRole("button", { name: "Create ad set" }).click();
+  }
+  await page.waitForURL(/\/create\/[0-9a-f-]{36}$/);
+  await expect(page.getByLabel("Choose campaign")).toHaveValue(/.+/);
+  await expect(page.getByText("Advantage+ campaign budget (set on the campaign)")).toBeVisible();
+
+  const tree = page.getByRole("navigation", { name: "Campaign structure" });
+  await tree.getByRole("button", { name: /^Lumen CA ad 1/ }).click();
+  await page.getByRole("button", { name: "Choose media" }).click();
+  await page.getByRole("dialog").getByLabel("Select e2eglow").check();
+  await page.getByRole("dialog").getByRole("button", { name: "Add 1 creative" }).click();
+  await page.getByLabel("Primary text 1").fill("Into the existing campaign.");
+  await expect(page.getByText("Draft saved")).toBeVisible();
+
+  const before = new Set((await fakeObjects()).map((o) => o.id));
+  await page.getByRole("button", { name: "Publish" }).click();
+  await page.waitForURL(/\/launches\/[0-9a-f-]{36}$/);
+  await expect(page.getByTestId("launch-status")).toHaveText("Done", { timeout: 90_000 });
+  const all = await fakeObjects();
+  const created = all.filter((o) => !before.has(o.id));
+  expect(created.filter((o) => o.type === "campaign")).toHaveLength(0);
+  const campaign = all.find((o) => o.type === "campaign" && o.name === "Lumen_US_Prospecting")!;
+  const sets = created.filter((o) => o.type === "adset") as unknown as { campaign_id: string; status: string }[];
+  expect(sets.map((s) => [s.campaign_id, s.status])).toEqual([[campaign.id, "PAUSED"]]);
+});

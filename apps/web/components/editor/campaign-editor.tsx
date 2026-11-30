@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CircleAlert, Rocket, X } from "lucide-react";
 import { toast } from "sonner";
-import { duplicateAd, duplicateAdset, editorHasErrors, newAd, newAdset, validateEditor, type EditorAd, type EditorAdset, type EditorDoc } from "@fahd/shared/editor";
+import { duplicateAd, duplicateAdset, editorHasErrors, effectiveCampaign, newAd, newAdset, validateEditor, type EditorAd, type EditorAdset, type EditorDoc } from "@fahd/shared/editor";
 import { formatMoney } from "@/lib/format";
 import { publishEditor, saveEditor } from "@/app/(app)/create/actions";
 import { UploadDialog } from "@/components/creatives/creatives-view";
@@ -191,7 +191,8 @@ export function CampaignEditor({ data, library }: { data: EditorData; library: C
   }
 
   const adCount = doc.adsets.reduce((n, s) => n + s.ads.length, 0);
-  const daily = doc.campaign.campaignBudget ? (doc.campaign.budgetType === "daily" ? doc.campaign.budget : 0) : doc.adsets.reduce((n, s) => n + (s.budgetType === "daily" ? s.budget : 0), 0);
+  const campaign = effectiveCampaign(doc.campaign);
+  const daily = doc.campaign.existing ? (campaign.campaignBudget ? 0 : doc.adsets.reduce((n, s) => n + (s.budgetType === "daily" ? s.budget : 0), 0)) : campaign.campaignBudget ? (campaign.budgetType === "daily" ? campaign.budget : 0) : doc.adsets.reduce((n, s) => n + (s.budgetType === "daily" ? s.budget : 0), 0);
   const nodeIssues = (node: string) => issues.filter((i) => i.node === node);
   const bulkAdset = bulkFor ? doc.adsets.find((s) => s.key === bulkFor) : undefined;
 
@@ -206,8 +207,8 @@ export function CampaignEditor({ data, library }: { data: EditorData; library: C
         </Button>
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1">
-            <p className="truncate text-body font-semibold">{doc.campaign.name || "New campaign"}</p>
-            <DeleteDraftButton id={data.launch.id} name={doc.campaign.name} after="launch" onDeleting={() => (deleted.current = true)} />
+            <p className="truncate text-body font-semibold">{campaign.name || "New campaign"}</p>
+            <DeleteDraftButton id={data.launch.id} name={campaign.name} after="launch" onDeleting={() => (deleted.current = true)} />
           </div>
           <p className="truncate text-label text-slate-11">
             {account.name} · Sales · {doc.adsets.length} {doc.adsets.length === 1 ? "ad set" : "ad sets"} · {adCount} {adCount === 1 ? "ad" : "ads"}
@@ -250,12 +251,12 @@ export function CampaignEditor({ data, library }: { data: EditorData; library: C
             </h2>
             <span className={cn("text-label", current.level === "campaign" ? "hidden" : "text-slate-11")}>· everything is created paused</span>
           </div>
-          {current.level === "campaign" && <CampaignForm c={doc.campaign} currency={currency} issues={nodeIssues("campaign")} onChange={(c) => edit((d) => ({ ...d, campaign: c }))} />}
+          {current.level === "campaign" && <CampaignForm c={doc.campaign} campaigns={account.campaigns} currency={currency} issues={nodeIssues("campaign")} onChange={(c) => edit((d) => ({ ...d, campaign: c }))} />}
           {current.level === "adset" && adset && (
             <AdsetForm
               key={adset.key}
               s={adset}
-              campaign={doc.campaign}
+              campaign={campaign}
               account={account}
               currency={currency}
               issues={nodeIssues(adset.key)}
