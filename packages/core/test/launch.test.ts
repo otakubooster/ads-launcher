@@ -406,4 +406,26 @@ describe("runLaunch", () => {
     expect(adset).toMatchObject({ campaign_id: existing.metaId, status: "PAUSED" });
     expect(adset.daily_budget).toBeUndefined();
   });
+
+  it("adds an ad from an existing post to a live ad set, creating nothing else", async () => {
+    const { editorToPlan, newEditorDoc } = await import("@fahd/shared/editor");
+    const d = { brand: "Lumen", market: "US", date: "2026-11-02", pageId: "300000000000001", instagramUserId: null, pixelId: "500000000000001", event: "PURCHASE", link: "https://lumen.example/us", cta: "SHOP_NOW", urlTags: "utm_source=fb", features: {} };
+    const campaign = objects("campaign").find((o) => o.name === "Lumen_US_Prospecting")!;
+    const liveSet = objects("adset").find((o) => o.campaign_id === campaign.id)!;
+    const counts = { campaign: objects("campaign").length, adset: objects("adset").length };
+    const doc = newEditorDoc(d);
+    doc.campaign = { ...doc.campaign, existing: { id: "c-mirror", metaId: campaign.id, name: String(campaign.name), campaignBudget: true, bidStrategy: "LOWEST_COST_WITHOUT_CAP" } };
+    const set = doc.adsets[0]!;
+    set.existing = { id: "s-mirror", metaId: liveSet.id, name: String(liveSet.name) };
+    set.ads[0] = { ...set.ads[0]!, name: "Winning post", setup: "existing_post", postId: "https://www.facebook.com/300000000000001/posts/987654321098765/" };
+    const [launch] = await db.insert(launches).values({ name: "post into ad set", presetId, createdBy: ownerId, mode: "new_campaign", structure: { ...EMPTY_DRAFT, editor: doc }, status: "queued" }).returning();
+    await createLaunchItems(db, launch!.id, editorToPlan(doc, ctxCreatives));
+    expect((await runLaunch(db, storageFromEnv(), launch!.id, fast)).status).toBe("done");
+    expect({ campaign: objects("campaign").length, adset: objects("adset").length }).toEqual(counts);
+    const ad = objects("ad").find((o) => o.name === "Winning post")!;
+    expect(ad).toMatchObject({ adset_id: liveSet.id, status: "PAUSED" });
+    const creative = objects("adcreative").find((o) => o.id === (ad.creative as { id: string }).id)!;
+    expect(creative).toMatchObject({ object_story_id: "300000000000001_987654321098765", url_tags: "utm_source=fb" });
+    expect(creative.object_story_spec).toBeUndefined();
+  });
 });

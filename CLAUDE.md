@@ -204,6 +204,14 @@ everything created paused. Screens checked in light and dark against the spec.
   publishEditor re-reads it from meta_campaigns (live, same ad account as the preset). Ads table campaign rows have
   "Create ad set" → createAdsetDraft(campaignId, presetId?) (asks for a preset when several fit the account); so does
   the toolbar Create on the Ad sets tab when exactly one campaign is selected.
+- New ads in an existing ad set: EditorAdset.existing ({id, metaId, name}) → plan source "existing", no settings
+  (the editor shows it read-only, no Duplicate; changing the campaign releases it). createAdDraft(adsetId, presetId?)
+  from the Ads table ("Create ad" on ad set rows, and the toolbar on the Ads tab with one ad set selected) opens the
+  editor on the new ad. publishEditor re-checks each existing ad set is live and inside the chosen campaign.
+- Existing posts (Ads Manager's "Use existing post"): parsePostId() in @fahd/shared/launch-plan reads IDs, PageID_PostID,
+  /<page>/posts/<id> and story_fbid links; pfbid/share/video links can't be resolved without Meta and are refused with
+  instructions. Editor ads (setup "existing_post", URL parameters + Advantage+ still apply) and the bulk launcher
+  ("Use existing posts" in Creatives: one ID per line → groups with postId, format "post") both send object_story_id.
 - Dates: ?range= is a preset id or a custom "YYYY-MM-DD..YYYY-MM-DD" (lib/date-range parseCustomRange,
   Filters.preset "custom"). The picker (components/shell/date-range-picker.tsx) drafts until Update.
   ad_accounts.insights_synced_since marks how far back insights go (set by syncInsights/backfillInsights);

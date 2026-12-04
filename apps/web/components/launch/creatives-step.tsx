@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { CloudUpload, Film, ImagePlus, Images, Trash2, TriangleAlert, Upload } from "lucide-react";
+import { CloudUpload, Film, ImagePlus, Images, MessageSquareText, Trash2, TriangleAlert, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { updateTags, uploadToAccounts } from "@/app/(app)/creatives/actions";
 import { UploadDialog } from "@/components/creatives/creatives-view";
@@ -11,12 +11,12 @@ import { Badge, StatusDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { Input, Textarea } from "@/components/ui/input";
 import { groupLibrary, ratioLabel } from "@/lib/creative-groups";
 import type { CreativeItem } from "@/lib/server/creatives";
 import { cn } from "@/lib/utils";
 import { groupFiles, type Ratio } from "@fahd/shared/creatives";
-import type { DraftCreativeGroup } from "@fahd/shared/launch-plan";
+import { parsePostId, type DraftCreativeGroup } from "@fahd/shared/launch-plan";
 import type { StepProps } from "./builder";
 
 export type LibraryGroup = { id: string; key: string; items: CreativeItem[]; lead: CreativeItem; ratios: string[] };
@@ -45,6 +45,7 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
   const [picking, setPicking] = React.useState(false);
   const [uploading, setUploading] = React.useState(false);
   const [sending, setSending] = React.useState(false);
+  const [posting, setPosting] = React.useState(false);
   const byId = React.useMemo(() => new Map(library.map((c) => [c.id, c])), [library]);
   const groups = draft.creatives.groups;
 
@@ -89,6 +90,9 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
         <Button onClick={() => setUploading(true)}>
           <Upload /> Upload files
         </Button>
+        <Button onClick={() => setPosting(true)}>
+          <MessageSquareText /> Use existing posts
+        </Button>
         {groups.length > 0 && notReady.length > 0 && (
           <Button variant="ghost" onClick={sendToMeta} disabled={sending}>
             <CloudUpload /> {sending ? "Sending…" : `Send ${notReady.length} ${notReady.length === 1 ? "file" : "files"} to Meta now`}
@@ -101,7 +105,7 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
         <EmptyState
           icon={ImagePlus}
           title="No creatives yet"
-          description="Pick creatives from the library or drop new files. Each becomes one ad, with every ratio placed where it fits."
+          description="Pick creatives from the library, drop new files, or use existing posts by their Post ID. Each becomes one ad, with every ratio placed where it fits."
           action={
             <Button variant="primary" onClick={() => setPicking(true)}>
               Pick from library
@@ -136,6 +140,34 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
                 const state = metaState(files, data.preset.accountId);
                 const patch = (p: Partial<DraftCreativeGroup>) => setGroups((gs) => gs.map((x, j) => (j === i ? { ...x, ...p } : x)));
                 const persist = () => files.length && void updateTags(g.creativeIds, { ...lead?.tags, angle: g.angle, hook: g.hook });
+                if (g.postId)
+                  return (
+                    <tr key={g.key} className="border-t border-slate-6 align-middle">
+                      <td className="px-3 py-2">
+                        <div className="flex size-10 items-center justify-center rounded-control bg-slate-3 text-slate-11">
+                          <MessageSquareText className="size-4" aria-hidden />
+                        </div>
+                      </td>
+                      <td className="min-w-0 px-3 py-2">
+                        <p className="truncate font-medium">Existing post</p>
+                        <p className="mt-0.5 truncate font-mono text-label text-slate-11">{g.postId}</p>
+                      </td>
+                      <td className="px-3 py-2">
+                        <Input aria-label={`Angle for ${g.key}`} value={g.angle ?? ""} placeholder="e.g. pain" onChange={(e) => patch({ angle: e.target.value || undefined })} />
+                      </td>
+                      <td className="px-3 py-2">
+                        <Input aria-label={`Hook for ${g.key}`} value={g.hook ?? ""} placeholder={g.key} onChange={(e) => patch({ hook: e.target.value || undefined })} />
+                      </td>
+                      <td className="px-3 py-2">
+                        <StatusDot tone="neutral" label="Uses the post" />
+                      </td>
+                      <td className="px-1">
+                        <Button variant="ghost" size="icon-sm" aria-label={`Remove ${g.key}`} onClick={() => setGroups((gs) => gs.filter((_, j) => j !== i))}>
+                          <Trash2 />
+                        </Button>
+                      </td>
+                    </tr>
+                  );
                 return (
                   <tr key={g.key} className="border-t border-slate-6 align-middle">
                     <td className="px-3 py-2">
@@ -194,6 +226,18 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
           setPicking(false);
         }}
       />
+      <PostIdsDialog
+        open={posting}
+        onOpenChange={setPosting}
+        onAdd={(ids) => {
+          setGroups((gs) => {
+            const taken = new Set(gs.flatMap((g) => (g.postId ? [g.postId] : [])));
+            const fresh = ids.filter((id) => !taken.has(id)).map((id): DraftCreativeGroup => ({ key: `post_${id}`, creativeIds: [], postId: id, hook: `post_${id.split("_").pop()}`, format: "post" }));
+            return [...gs, ...fresh];
+          });
+          setPosting(false);
+        }}
+      />
       <UploadDialog
         open={uploading}
         onOpenChange={setUploading}
@@ -216,6 +260,62 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
         }}
       />
     </div>
+  );
+}
+
+/**
+ * Ads Manager's "Use existing post", in bulk: one Post ID (or post link) per line.
+ * Each post becomes one ad that keeps its likes, comments and shares.
+ */
+function PostIdsDialog({ open, onOpenChange, onAdd }: { open: boolean; onOpenChange: (o: boolean) => void; onAdd: (ids: string[]) => void }) {
+  const [text, setText] = React.useState("");
+  const lines = text.split(/\n/).map((l) => l.trim()).filter(Boolean);
+  const parsed = lines.map((line) => ({ line, result: parsePostId(line) }));
+  const good = [...new Set(parsed.flatMap((p) => (p.result.ok ? [p.result.id] : [])))];
+  const bad = parsed.filter((p) => !p.result.ok);
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (!o) setText("");
+        onOpenChange(o);
+      }}
+    >
+      <DialogContent className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Use existing posts</DialogTitle>
+          <DialogDescription>One Post ID or facebook.com post link per line. Each post becomes an ad that keeps its likes, comments and shares; its text, media and link come from the post.</DialogDescription>
+        </DialogHeader>
+        <form
+          className="grid gap-3 px-5 pb-5"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (good.length && !bad.length) {
+              onAdd(good);
+              setText("");
+            }
+          }}
+        >
+          <Textarea aria-label="Post IDs" rows={6} className="font-mono text-label" placeholder={"123456789012345\n104512345678901_987654321098765"} value={text} onChange={(e) => setText(e.target.value)} />
+          <div aria-live="polite" className="grid gap-1 text-label">
+            {good.length > 0 && <p className="text-slate-11">{good.length} {good.length === 1 ? "post" : "posts"} found.</p>}
+            {bad.map((b) => (
+              <p key={b.line} className="text-red-11">
+                <span className="font-mono">{b.line.length > 48 ? `${b.line.slice(0, 48)}…` : b.line}</span>: {!b.result.ok && b.result.message}
+              </p>
+            ))}
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="primary" disabled={good.length === 0 || bad.length > 0}>
+              Add {good.length || ""} {good.length === 1 ? "post" : "posts"}
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }
 

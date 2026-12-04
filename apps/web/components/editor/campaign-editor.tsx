@@ -26,7 +26,11 @@ export function CampaignEditor({ data, library }: { data: EditorData; library: C
   const router = useRouter();
   const { confirm, dialog } = useConfirm();
   const [doc, setDoc] = React.useState<EditorDoc>(data.launch.doc);
-  const [selected, setSelected] = React.useState<Selection>({ level: "campaign" });
+  // "Create ad" in an existing ad set opens on the new ad, like Ads Manager.
+  const [selected, setSelected] = React.useState<Selection>(() => {
+    const only = data.launch.doc.adsets.length === 1 ? data.launch.doc.adsets[0] : undefined;
+    return only?.existing && only.ads[0] ? { level: "ad", s: only.key, a: only.ads[0].key } : { level: "campaign" };
+  });
   const [save, setSave] = React.useState<"saved" | "saving" | "error">("saved");
   const [publishing, startPublish] = React.useTransition();
   const [bulkFor, setBulkFor] = React.useState<string | null>(null);
@@ -251,7 +255,7 @@ export function CampaignEditor({ data, library }: { data: EditorData; library: C
             </h2>
             <span className={cn("text-label", current.level === "campaign" ? "hidden" : "text-slate-11")}>· everything is created paused</span>
           </div>
-          {current.level === "campaign" && <CampaignForm c={doc.campaign} campaigns={account.campaigns} currency={currency} issues={nodeIssues("campaign")} onChange={(c) => edit((d) => ({ ...d, campaign: c }))} />}
+          {current.level === "campaign" && <CampaignForm c={doc.campaign} campaigns={account.campaigns} currency={currency} issues={nodeIssues("campaign")} onChange={(c) => edit((d) => ({ ...d, campaign: c, adsets: c.existing?.id === d.campaign.existing?.id ? d.adsets : d.adsets.map((s) => (s.existing ? { ...s, existing: null } : s)) }))} />}
           {current.level === "adset" && adset && (
             <AdsetForm
               key={adset.key}

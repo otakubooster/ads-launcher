@@ -15,7 +15,7 @@ import {
 } from "@tanstack/react-table";
 import { Bookmark, ChevronDown, Columns3, CopyPlus, Download, Pause, Pencil, Play, Plus, Rows3, Search, Table2, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import { createAdsetDraft } from "@/app/(app)/create/actions";
+import { createAdDraft, createAdsetDraft } from "@/app/(app)/create/actions";
 import { adjustBudgetsAction, deleteObjectsAction, deleteViewAction, saveViewAction, setBudgetAction, setStatusAction } from "@/app/(app)/ads/actions";
 import { EmptyState } from "@/components/empty-state";
 import { StatusDot } from "@/components/ui/badge";
@@ -65,8 +65,8 @@ const STATUS_FILTERS = {
   issues: { label: "Issues", match: (r: TableRow) => r.delivery.tone === "negative" || r.delivery.tone === "warning" },
 } as const;
 type StatusFilter = keyof typeof STATUS_FILTERS;
-/** The campaign a new ad set goes into. */
-type CampaignRef = { id: string; name: string };
+/** Where a new object goes: an ad set into a campaign, or an ad into an ad set. */
+type ParentRef = { level: "campaign" | "adset"; id: string; name: string };
 
 type Props = {
   level: Level;
@@ -115,20 +115,25 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
   const onEditRow = React.useCallback((r: TableRow) => setEditRow(r), []);
   const { confirm: confirmDelete, dialog: deleteDialog } = useConfirm();
   // "Create ad set" in a campaign: straight to the editor, or pick a preset first when several fit.
-  const [adsetFor, setAdsetFor] = React.useState<{ row: CampaignRef; presets: { id: string; label: string }[] } | null>(null);
-  const createAdset = React.useCallback((r: CampaignRef, presetId?: string) => {
+  // "Create ad" in an ad set works the same way.
+  const [createFor, setCreateFor] = React.useState<{ parent: ParentRef; presets: { id: string; label: string }[] } | null>(null);
+  const createInside = React.useCallback((p: ParentRef, presetId?: string) => {
     startBusy(async () => {
-      const res = await createAdsetDraft(r.id, presetId);
+      const res = await (p.level === "campaign" ? createAdsetDraft : createAdDraft)(p.id, presetId);
       if (!res.ok) return void report(res);
-      if (res.data?.presets.length) setAdsetFor({ row: r, presets: res.data.presets });
+      if (res.data?.presets.length) setCreateFor({ parent: p, presets: res.data.presets });
     });
   }, []);
+  const onCreateChild = React.useCallback((r: TableRow) => createInside({ level: r.level === "campaign" ? "campaign" : "adset", id: r.id, name: r.name }), [createInside]);
   const [busy, startBusy] = React.useTransition();
   // Like Ads Manager: on the Ad sets tab with one campaign selected, Create adds an ad set to it.
-  const createInCampaign: CampaignRef | null =
+  // and on the Ads tab with one ad set selected, Create adds an ad to it.
+  const createIn: ParentRef | null =
     level === "adset" && parentSelection.campaignIds.length === 1
-      ? { id: parentSelection.campaignIds[0]!, name: data.find((r) => r.campaignId === parentSelection.campaignIds[0])?.campaignName ?? "the selected campaign" }
-      : null;
+      ? { level: "campaign", id: parentSelection.campaignIds[0]!, name: data.find((r) => r.campaignId === parentSelection.campaignIds[0])?.campaignName ?? "the selected campaign" }
+      : level === "ad" && parentSelection.adsetIds.length === 1
+        ? { level: "adset", id: parentSelection.adsetIds[0]!, name: data[0]?.adsetName ?? "the selected ad set" }
+        : null;
   const lastClicked = React.useRef<string | null>(null);
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -387,13 +392,13 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        {canEdit && LAUNCH_FEATURES && createInCampaign && (
-          <Button variant="primary" disabled={busy} onClick={() => createAdset(createInCampaign)} title={`New ad set in ${createInCampaign.name}`}>
+        {canEdit && LAUNCH_FEATURES && createIn && (
+          <Button variant="primary" disabled={busy} onClick={() => createInside(createIn)} title={`New ${createIn.level === "campaign" ? "ad set" : "ad"} in ${createIn.name}`}>
             <Plus />
-            Create ad set
+            {createIn.level === "campaign" ? "Create ad set" : "Create ad"}
           </Button>
         )}
-        {canEdit && LAUNCH_FEATURES && !createInCampaign && (
+        {canEdit && LAUNCH_FEATURES && !createIn && (
           <Button variant="primary" asChild>
             <Link href="/launch">
               <Plus />
@@ -539,7 +544,7 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
               onDuplicate={canEdit ? onDuplicateRow : undefined}
               onEdit={canEdit ? onEditRow : undefined}
               onDelete={canEdit ? onDeleteRow : undefined}
-              onCreateAdset={canEdit && LAUNCH_FEATURES ? createAdset : undefined}
+              onCreateChild={canEdit && LAUNCH_FEATURES ? onCreateChild : undefined}
               scrollRef={scrollRef}
               totalReach={totalReach}
             />
@@ -625,10 +630,12 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
         }}
       />
       {deleteDialog}
-      <Dialog open={adsetFor !== null} onOpenChange={(o) => !o && setAdsetFor(null)}>
+      <Dialog open={createFor !== null} onOpenChange={(o) => !o && setCreateFor(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Create ad set in {adsetFor?.row.name}</DialogTitle>
+            <DialogTitle>
+              {createFor?.parent.level === "adset" ? "Create ad" : "Create ad set"} in {createFor?.parent.name}
+            </DialogTitle>
             <DialogDescription>Pick the preset whose Page, pixel and link the new ads use.</DialogDescription>
           </DialogHeader>
           <form
@@ -636,13 +643,13 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
             onSubmit={(e) => {
               e.preventDefault();
               const presetId = new FormData(e.currentTarget).get("preset") as string;
-              if (adsetFor) createAdset(adsetFor.row, presetId);
+              if (createFor) createInside(createFor.parent, presetId);
             }}
           >
             <label className="grid gap-1 text-label font-medium text-slate-11">
               Preset
               <select name="preset" className="h-8 rounded-control border border-slate-7 bg-slate-1 px-2 text-ui text-slate-12 dark:bg-slate-2">
-                {adsetFor?.presets.map((p) => (
+                {createFor?.presets.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.label}
                   </option>
@@ -650,11 +657,11 @@ export function AdsView({ level, rows: initialRows, totalReach = null, budgets, 
               </select>
             </label>
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="ghost" onClick={() => setAdsetFor(null)}>
+              <Button type="button" variant="ghost" onClick={() => setCreateFor(null)}>
                 Cancel
               </Button>
               <Button type="submit" variant="primary" disabled={busy}>
-                {busy ? "Opening…" : "Create ad set"}
+                {busy ? "Opening…" : createFor?.parent.level === "adset" ? "Create ad" : "Create ad set"}
               </Button>
             </div>
           </form>

@@ -33,7 +33,10 @@ export function CopyStep({ data, library, draft, update }: StepProps) {
       else overrides[key] = next;
       return { ...d, copy: { ...d.copy, overrides } };
     });
-  const first = draft.creatives.groups[0];
+  // Ads from existing posts use the post's own text, link and button.
+  const made = draft.creatives.groups.filter((g) => !g.postId);
+  const posts = draft.creatives.groups.length - made.length;
+  const first = made[0];
   const files = first ? first.creativeIds.map((id) => library.find((c) => c.id === id)).filter((c) => c !== undefined) : [];
 
   function applySet(id: string) {
@@ -51,6 +54,11 @@ export function CopyStep({ data, library, draft, update }: StepProps) {
   return (
     <div className="grid gap-8 2xl:grid-cols-[minmax(0,1fr)_220px]">
       <div className="grid content-start gap-6">
+        {posts > 0 && (
+          <p className="rounded-card border border-slate-6 bg-slate-2 px-3 py-2 text-ui text-slate-11">
+            {posts} {posts === 1 ? "ad uses an existing post" : "ads use existing posts"}: {posts === 1 ? "its" : "their"} text, link and button come from the post, so the copy below doesn&apos;t apply to {posts === 1 ? "it" : "them"}.
+          </p>
+        )}
         <Field label="Copy set" htmlFor="copy-set" hint="Fills the texts below. Edits here stay with this launch.">
           <NativeSelect id="copy-set" value={copy.copySetId ?? ""} onChange={(e) => applySet(e.target.value)}>
             <option value="">Write copy for this launch</option>
@@ -116,7 +124,7 @@ export function CopyStep({ data, library, draft, update }: StepProps) {
           </Field>
         </div>
 
-        {draft.creatives.groups.length > 1 && (
+        {made.length > 1 && (
           <section className="grid gap-2" aria-labelledby="overrides-title">
             <h3 id="overrides-title" className="text-label font-medium text-slate-11">
               Per creative <span className="font-normal">· leave empty to use the copy above</span>
@@ -131,7 +139,7 @@ export function CopyStep({ data, library, draft, update }: StepProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {draft.creatives.groups.map((g) => {
+                  {made.map((g) => {
                     const o = copy.overrides[g.key] ?? {};
                     return (
                       <tr key={g.key} className="h-10 border-t border-slate-6">

@@ -1,4 +1,4 @@
-import type { AdCreativeSettings, AdsetSettings, CampaignSettings, CopyBlock, LaunchPlan, PlanIssue, PlannedAd, PlannedAdset } from "./launch-plan";
+import { parsePostId, type AdCreativeSettings, type AdsetSettings, type CampaignSettings, type CopyBlock, type LaunchPlan, type PlanIssue, type PlannedAd, type PlannedAdset } from "./launch-plan";
 import { COPY_LIMITS } from "./meta-options";
 
 /**
@@ -22,7 +22,10 @@ export type EditorAd = {
   link: string;
 } & AdCreativeSettings;
 
-export type EditorAdset = { key: string; name: string; ads: EditorAd[] } & AdsetSettings;
+/** A live ad set new ads go into (Ads Manager's "Create ad" in an ad set); its settings stay as they are on Meta. */
+export type ExistingAdset = { id: string; metaId: string; name: string };
+
+export type EditorAdset = { key: string; name: string; ads: EditorAd[]; existing?: ExistingAdset | null } & AdsetSettings;
 
 /** An existing campaign new ad sets go into (Ads Manager's "Create ad set" in a campaign). */
 export type ExistingCampaign = { id: string; metaId: string; name: string; campaignBudget: boolean; bidStrategy: CampaignSettings["bidStrategy"] };
@@ -135,6 +138,11 @@ export function validateEditor(doc: EditorDoc, files: Files): EditorIssue[] {
   if (doc.adsets.length === 0) add("campaign", "error", "Add at least one ad set.");
   const needsBidAmount = c.bidStrategy !== "LOWEST_COST_WITHOUT_CAP";
   for (const s of doc.adsets) {
+    if (s.existing) {
+      if (!doc.campaign.existing) add(s.key, "error", "This ad set belongs to an existing campaign. Choose that campaign, or remove the ad set.");
+      checkAds(s);
+      continue;
+    }
     if (!s.name.trim()) add(s.key, "error", "Name the ad set.");
     if (!c.campaignBudget && s.budget <= 0) add(s.key, "error", "Set the ad set budget.");
     if (!c.campaignBudget && s.budgetType === "lifetime" && !s.endTime) add(s.key, "error", "A lifetime budget needs an end date.");
@@ -143,13 +151,21 @@ export function validateEditor(doc: EditorDoc, files: Files): EditorIssue[] {
     if (s.ageMin > s.ageMax) add(s.key, "error", "Minimum age is above the maximum.");
     if (Array.isArray(s.placements) && s.placements.length === 0) add(s.key, "error", "Choose at least one placement, or use Advantage+ placements.");
     if (s.endTime && s.startTime && s.endTime <= s.startTime) add(s.key, "error", "The end date is before the start.");
+    checkAds(s);
+  }
+  const setNames = doc.adsets.filter((s) => !s.existing).map((s) => s.name.trim());
+  if (new Set(setNames).size !== setNames.length) add("campaign", "error", "Two ad sets have the same name.");
+  return out;
+
+  function checkAds(s: EditorAdset) {
     if (s.ads.length === 0) add(s.key, "error", "Add at least one ad.");
     if (s.ads.length > 50) add(s.key, "error", `${s.ads.length} ads: Meta allows at most 50 per ad set.`);
     for (const a of s.ads) {
       if (!a.name.trim()) add(a.key, "error", "Name the ad.");
       if (!a.pageId) add(a.key, "error", "Choose a Facebook Page.");
       if (a.setup === "existing_post") {
-        if (!a.postId?.trim()) add(a.key, "error", "Enter the post ID.");
+        const post = parsePostId(a.postId ?? "");
+        if (!post.ok) add(a.key, "error", post.message);
         continue;
       }
       if (a.creativeIds.length === 0) add(a.key, "error", "Add an image or video.");
@@ -165,13 +181,16 @@ export function validateEditor(doc: EditorDoc, files: Files): EditorIssue[] {
     const names = s.ads.map((a) => a.name.trim());
     if (new Set(names).size !== names.length) add(s.key, "error", "Two ads in this ad set have the same name.");
   }
-  const setNames = doc.adsets.map((s) => s.name.trim());
-  if (new Set(setNames).size !== setNames.length) add("campaign", "error", "Two ad sets have the same name.");
-  return out;
 }
 
 export function editorHasErrors(issues: EditorIssue[]) {
   return issues.some((i) => i.level === "error");
+}
+
+/** The Post ID as Meta wants it (links pasted into the field are read for their ID). */
+function postIdOf(a: EditorAd) {
+  const post = parsePostId(a.postId ?? "");
+  return post.ok ? post.id : (a.postId ?? undefined);
 }
 
 const PLACEMENT_LABELS: Record<string, string> = { "9:16": "Stories, Reels", "4:5": "Feed", "1:1": "Feed, right column", "16:9": "In-stream, Feed" };
@@ -183,10 +202,12 @@ export function editorToPlan(doc: EditorDoc, files: Files): LaunchPlan {
   const campaignBudget = c.campaignBudget && !existing ? c.budget : null;
   const adsets: PlannedAdset[] = doc.adsets.map((s) => ({
     key: s.key,
-    name: s.name.trim(),
-    source: "new",
-    dailyBudget: c.campaignBudget ? null : s.budgetType === "daily" ? s.budget : null,
-    settings: {
+    name: s.existing ? s.existing.name : s.name.trim(),
+    // An existing ad set keeps its own settings; only the new ads are created.
+    source: s.existing ? "existing" : "new",
+    existingMetaId: s.existing?.metaId,
+    dailyBudget: c.campaignBudget || s.existing ? null : s.budgetType === "daily" ? s.budget : null,
+    settings: s.existing ? undefined : {
       performanceGoal: s.performanceGoal,
       pixelId: s.pixelId,
       event: s.event,
@@ -214,16 +235,16 @@ export function editorToPlan(doc: EditorDoc, files: Files): LaunchPlan {
       return {
         key: a.key,
         name: a.name.trim(),
-        group: { key: a.key, creativeIds: a.setup === "existing_post" ? [] : a.creativeIds, postId: a.setup === "existing_post" ? (a.postId ?? undefined) : undefined },
+        group: { key: a.key, creativeIds: a.setup === "existing_post" ? [] : a.creativeIds, postId: a.setup === "existing_post" ? postIdOf(a) : undefined },
         copy,
         creative: { pageId: a.pageId, instagramUserId: a.instagramUserId ?? null, urlTags: a.urlTags ?? null, displayLink: a.displayLink ?? null, features: a.features },
-        placements: a.creativeIds.map((id) => ({ creativeId: id, ratio: files[id]?.ratio ?? null, placements: PLACEMENT_LABELS[files[id]?.ratio ?? ""] ?? "Feed" })),
+        placements: (a.setup === "existing_post" ? [] : a.creativeIds).map((id) => ({ creativeId: id, ratio: files[id]?.ratio ?? null, placements: PLACEMENT_LABELS[files[id]?.ratio ?? ""] ?? "Feed" })),
         issues: [],
       };
     }),
   }));
   const ads = adsets.reduce((n, s) => n + s.ads.length, 0);
-  const daily = c.campaignBudget ? (c.budgetType === "daily" ? c.budget : 0) : doc.adsets.reduce((sum, s) => sum + (s.budgetType === "daily" ? s.budget : 0), 0);
+  const daily = c.campaignBudget ? (c.budgetType === "daily" ? c.budget : 0) : doc.adsets.reduce((sum, s) => sum + (!s.existing && s.budgetType === "daily" ? s.budget : 0), 0);
   return {
     campaign: existing
       ? { source: "existing", name: existing.name, metaId: existing.metaId, dailyBudget: null, settings: { ...c } }

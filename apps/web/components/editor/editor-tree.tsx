@@ -27,7 +27,7 @@ function Dot({ node, issues }: { node: string; issues: EditorIssue[] }) {
   return null;
 }
 
-function NodeMenu({ label, onDuplicate, onDelete, canDelete }: { label: string; onDuplicate: () => void; onDelete: () => void; canDelete: boolean }) {
+function NodeMenu({ label, onDuplicate, onDelete, canDelete }: { label: string; onDuplicate?: () => void; onDelete: () => void; canDelete: boolean }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -36,10 +36,12 @@ function NodeMenu({ label, onDuplicate, onDelete, canDelete }: { label: string; 
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onSelect={onDuplicate}>
-          <Copy />
-          Duplicate
-        </DropdownMenuItem>
+        {onDuplicate && (
+          <DropdownMenuItem onSelect={onDuplicate}>
+            <Copy />
+            Duplicate
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onSelect={onDelete} disabled={!canDelete} className="text-red-11">
           <Trash2 />
           Delete
@@ -72,10 +74,12 @@ export function EditorTree(p: Props) {
               aria-current={selected.level === "adset" && selected.s === s.key ? "true" : undefined}
             >
               <LayoutGrid className="size-4 shrink-0 text-slate-11" aria-hidden />
-              <span className="min-w-0 flex-1 truncate">{s.name || "New ad set"}</span>
+              <span className="min-w-0 flex-1 truncate">{s.existing?.name ?? (s.name || "New ad set")}</span>
+              {s.existing && <span className="shrink-0 rounded-xs bg-slate-4 px-1 text-label text-slate-11">Existing</span>}
               <Dot node={s.key} issues={p.issues} />
             </button>
-            <NodeMenu label={s.name} onDuplicate={() => p.onDuplicateAdset(s.key)} onDelete={() => p.onDeleteAdset(s.key)} canDelete={doc.adsets.length > 1} />
+            {/* A copy of a live ad set would need its settings from Meta: use Duplicate in the Ads table. */}
+            <NodeMenu label={s.name} onDuplicate={s.existing ? undefined : () => p.onDuplicateAdset(s.key)} onDelete={() => p.onDeleteAdset(s.key)} canDelete={doc.adsets.length > 1} />
           </div>
           {s.ads.map((a) => {
             const active = selected.level === "ad" && selected.a === a.key;
