@@ -13,7 +13,7 @@ import type { CreativeItem } from "@/lib/server/creatives";
 import type { EditorAccount } from "@/lib/server/editor";
 import { cn } from "@/lib/utils";
 import type { EditorAd, EditorAdset, EditorCampaign, EditorIssue, ExistingCampaign } from "@fahd/shared/editor";
-import type { BidStrategy, Placement } from "@fahd/shared/launch-plan";
+import { parsePostId, type BidStrategy, type Placement } from "@fahd/shared/launch-plan";
 import { COPY_LIMITS, CONVERSION_EVENTS, CREATIVE_FEATURES, CTA_TYPES, label } from "@fahd/shared/meta-options";
 import { DateTimeInput, MoneyInput, Section, Segmented, TextOptions } from "./fields";
 
@@ -189,6 +189,27 @@ export function AdsetForm({
   const manual = Array.isArray(s.placements);
   const chosen = manual ? (s.placements as Placement[]) : [];
   const bidLabel = campaign.bidStrategy === "COST_CAP" ? "Cost per result goal" : campaign.bidStrategy === "LOWEST_COST_WITH_BID_CAP" ? "Bid cap" : "ROAS goal";
+  if (s.existing) {
+    return (
+      <div className="grid gap-4">
+        <Issues node={s.key} issues={issues} />
+        <Section title="Existing ad set" id="adset-existing" description="This ad set already runs on Meta. Its budget, audience and placements stay as they are; only the new ads are created, paused.">
+          <dl className="grid grid-cols-[140px_minmax(0,1fr)] gap-y-2 text-ui">
+            <dt className="text-slate-11">Ad set</dt>
+            <dd className="min-w-0 truncate">{s.existing.name}</dd>
+            <dt className="text-slate-11">Campaign</dt>
+            <dd className="min-w-0 truncate">{campaign.name}</dd>
+            <dt className="text-slate-11">New ads</dt>
+            <dd className="tabular-nums">{s.ads.length}</dd>
+          </dl>
+          <Button className="justify-self-start" onClick={onBulkAds}>
+            <ImagePlus />
+            Create ads from library
+          </Button>
+        </Section>
+      </div>
+    );
+  }
   return (
     <div className="grid gap-4">
       <Issues node={s.key} issues={issues} />
@@ -428,11 +449,7 @@ export function AdForm({
 
         <Section title="Ad setup" id="ad-setup">
           <Segmented name={`setup-${a.key}`} value={a.setup} onChange={(setup) => set({ setup })} options={[{ value: "create", label: "Create ad" }, { value: "existing_post", label: "Use existing post" }]} />
-          {a.setup === "existing_post" && (
-            <Field label="Post ID" htmlFor="post-id" hint="The post's ID from your Page (keeps its likes and comments).">
-              <Input id="post-id" value={a.postId ?? ""} onChange={(e) => set({ postId: e.target.value.trim() })} />
-            </Field>
-          )}
+          {a.setup === "existing_post" && <PostIdField value={a.postId ?? ""} onChange={(postId) => set({ postId })} />}
           {a.setup === "create" && <p className="text-ui text-slate-11">Format: Single image or video.</p>}
         </Section>
 
@@ -482,20 +499,29 @@ export function AdForm({
               </Field>
             </Section>
 
-            <Section title="Advantage+ creative" id="ad-enhancements" description="Optional enhancements Meta applies when they're likely to improve results.">
-              <ul className="grid gap-x-6 sm:grid-cols-2">
-                {CREATIVE_FEATURES.map((f) => (
-                  <li key={f.key} className="flex h-10 items-center justify-between gap-3 border-b border-slate-6 text-ui">
-                    <label htmlFor={`feature-${a.key}-${f.key}`} className="min-w-0 truncate">
-                      {f.label}
-                    </label>
-                    <Switch id={`feature-${a.key}-${f.key}`} checked={a.features[f.key] === "OPT_IN"} onCheckedChange={(on) => set({ features: { ...a.features, [f.key]: on ? "OPT_IN" : "OPT_OUT" } })} />
-                  </li>
-                ))}
-              </ul>
-            </Section>
           </>
         )}
+
+        {a.setup === "existing_post" && (
+          <Section title="Tracking" id="ad-tracking" description="The post's text, media, link and button stay as they are.">
+            <Field label="URL parameters" htmlFor="url-tags" hint="Added to the post's link when people click the ad. Meta fills {{campaign.name}} and {{ad.name}}.">
+              <Input id="url-tags" className="font-mono text-label" value={a.urlTags ?? ""} onChange={(e) => set({ urlTags: e.target.value || null })} />
+            </Field>
+          </Section>
+        )}
+
+        <Section title="Advantage+ creative" id="ad-enhancements" description="Optional enhancements Meta applies when they're likely to improve results.">
+          <ul className="grid gap-x-6 sm:grid-cols-2">
+            {CREATIVE_FEATURES.map((f) => (
+              <li key={f.key} className="flex h-10 items-center justify-between gap-3 border-b border-slate-6 text-ui">
+                <label htmlFor={`feature-${a.key}-${f.key}`} className="min-w-0 truncate">
+                  {f.label}
+                </label>
+                <Switch id={`feature-${a.key}-${f.key}`} checked={a.features[f.key] === "OPT_IN"} onCheckedChange={(on) => set({ features: { ...a.features, [f.key]: on ? "OPT_IN" : "OPT_OUT" } })} />
+              </li>
+            ))}
+          </ul>
+        </Section>
       </div>
 
       {a.setup === "create" && (
@@ -520,6 +546,24 @@ export function AdForm({
           setPicking(false);
         }}
       />
+    </div>
+  );
+}
+
+/**
+ * Ads Manager's "Use existing post": the ad runs the post itself, so it keeps the
+ * post's likes, comments and shares. Links pasted here are read for their ID.
+ */
+function PostIdField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const parsed = value.trim() ? parsePostId(value) : null;
+  return (
+    <div className="grid gap-1.5">
+      <Field label="Post ID" htmlFor="post-id" hint="Numbers like 123456789012345 or PageID_PostID, or the post's facebook.com link. The ad keeps the post's likes, comments and shares.">
+        <Input id="post-id" value={value} placeholder="123456789012345" aria-invalid={parsed?.ok === false || undefined} aria-describedby="post-id-status" onChange={(e) => onChange(e.target.value.trim())} />
+      </Field>
+      <p id="post-id-status" aria-live="polite" className={cn("text-label", parsed?.ok === false ? "text-red-11" : "text-slate-11")}>
+        {parsed?.ok === false ? parsed.message : parsed?.ok && parsed.id !== value.trim() ? `Post ID ${parsed.id}` : ""}
+      </p>
     </div>
   );
 }

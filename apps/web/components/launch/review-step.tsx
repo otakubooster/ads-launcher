@@ -90,7 +90,9 @@ export function ReviewStep({ data, library, plan }: StepProps) {
                             {x.placements.map((p) => `${p.ratio ?? "?"} → ${p.placements}`).join(" · ") || "Existing post"}
                           </span>
                           <span className="truncate text-label text-slate-11">
-                            {x.copy.primaryTexts.length} {x.copy.primaryTexts.length === 1 ? "text" : "texts"} · {x.copy.headlines.length} {x.copy.headlines.length === 1 ? "headline" : "headlines"} · {x.copy.cta.toLowerCase().replace(/_/g, " ")}
+                            {x.group.postId
+                              ? `Post ${x.group.postId} · its own text, link and button`
+                              : `${x.copy.primaryTexts.length} ${x.copy.primaryTexts.length === 1 ? "text" : "texts"} · ${x.copy.headlines.length} ${x.copy.headlines.length === 1 ? "headline" : "headlines"} · ${x.copy.cta.toLowerCase().replace(/_/g, " ")}`}
                           </span>
                           <Issues issues={x.issues} />
                         </span>
@@ -105,7 +107,15 @@ export function ReviewStep({ data, library, plan }: StepProps) {
         </div>
 
         <aside aria-label="Placement previews" className="grid content-start gap-3">
-          {ad ? (
+          {ad?.group.postId ? (
+            <div className="grid gap-2 rounded-card border border-slate-6 p-4 text-ui">
+              <p className="truncate text-label font-medium text-slate-11">Preview · {ad.name}</p>
+              <p>This ad runs the existing post as it is, with its likes, comments and shares.</p>
+              <a className="justify-self-start text-iris-11 underline underline-offset-2" href={`https://www.facebook.com/${ad.group.postId}`} target="_blank" rel="noopener noreferrer">
+                Open the post on Facebook
+              </a>
+            </div>
+          ) : ad ? (
             <>
               <p className="truncate text-label font-medium text-slate-11">Preview · {ad.name}</p>
               <div className="flex flex-wrap justify-start gap-4">

@@ -75,3 +75,35 @@ describe("ad sets into an existing campaign", () => {
     expect(validateEditor(abo, files).map((i) => i.message)).toContain("Set the ad set budget.");
   });
 });
+
+describe("ads into an existing ad set, from an existing post", () => {
+  function inAdset() {
+    const doc = ready();
+    doc.campaign.existing = { id: "c-uuid", metaId: "120001", name: "Lumen_US_Prospecting", campaignBudget: true, bidStrategy: "LOWEST_COST_WITHOUT_CAP" };
+    const s = doc.adsets[0]!;
+    s.existing = { id: "s-uuid", metaId: "130001", name: "Lumen_US_glow_1" };
+    s.countries = [];
+    const ad = s.ads[0]!;
+    ad.setup = "existing_post";
+    ad.postId = "https://www.facebook.com/300/posts/987654321098765/";
+    return doc;
+  }
+
+  it("skips the ad set's own checks and creates only the ads", () => {
+    const doc = inAdset();
+    expect(editorHasErrors(validateEditor(doc, files))).toBe(false);
+    const plan = editorToPlan(doc, files);
+    expect(plan.campaign.source).toBe("existing");
+    expect(plan.adsets[0]).toMatchObject({ source: "existing", existingMetaId: "130001", name: "Lumen_US_glow_1", dailyBudget: null, settings: undefined });
+    expect(plan.adsets[0]!.ads[0]!.group).toEqual({ key: doc.adsets[0]!.ads[0]!.key, creativeIds: [], postId: "300_987654321098765" });
+    expect(plan.adsets[0]!.ads[0]!.placements).toEqual([]);
+  });
+
+  it("explains a post link that hides the ID, and an existing ad set without its campaign", () => {
+    const doc = inAdset();
+    doc.adsets[0]!.ads[0]!.postId = "https://www.facebook.com/share/p/1AbCdEf/";
+    expect(validateEditor(doc, files).map((i) => i.message).join(" ")).toMatch(/doesn't show the post's ID/);
+    doc.campaign.existing = null;
+    expect(validateEditor(doc, files).map((i) => i.message)).toContain("This ad set belongs to an existing campaign. Choose that campaign, or remove the ad set.");
+  });
+});

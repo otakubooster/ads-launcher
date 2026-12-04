@@ -371,12 +371,12 @@ test("Create ad set on a campaign opens the editor with that campaign and publis
 
 /** Create ad set goes straight to the editor, or first asks for a preset when several fit the account. */
 async function pickPresetIfAsked(page: Page) {
-  const pick = page.getByRole("dialog").filter({ hasText: "Create ad set in" });
+  const pick = page.getByRole("dialog").filter({ hasText: /Create ad( set)? in/ });
   const editor = /\/create\/[0-9a-f-]{36}$/;
   await Promise.race([page.waitForURL(editor), pick.waitFor()]);
   if (await pick.isVisible()) {
     await pick.getByLabel("Preset").selectOption({ label: "Lumen · CA · en" });
-    await pick.getByRole("button", { name: "Create ad set" }).click();
+    await pick.getByRole("button", { name: /^Create ad( set)?$/ }).click();
   }
   await page.waitForURL(editor);
 }
@@ -392,4 +392,69 @@ test("on the Ad sets tab with one campaign selected, Create adds an ad set to th
   await page.getByRole("button", { name: "Create ad set", exact: true }).click();
   await pickPresetIfAsked(page);
   await expect(page.getByLabel("Choose campaign").locator("option:checked")).toHaveText(/Lumen_US_Prospecting/);
+});
+
+test("Create ad in a live ad set, using an existing post (Ads Manager's Use existing post)", async ({ page }) => {
+  test.setTimeout(180_000);
+  await signIn(page, "Fahd");
+  await ensurePreset(page);
+  await page.goto("/ads");
+  await syncNow(page);
+  await page.reload();
+  const table = page.getByRole("region", { name: "Ads table" });
+  await table.getByRole("button", { name: "Lumen_US_Prospecting", exact: true }).click();
+  await table.getByRole("button", { name: "Lumen_US_glow_1", exact: true }).click();
+  await expect(page).toHaveURL(/level=ads/);
+  await page.getByRole("button", { name: "Create ad", exact: true }).click();
+  await pickPresetIfAsked(page);
+
+  // Opens on the new ad; the ad set is the live one and keeps its settings.
+  const tree = page.getByRole("navigation", { name: "Campaign structure" });
+  await expect(tree.getByText("Existing")).toBeVisible();
+  await page.getByText("Use existing post").click();
+  const postId = page.getByLabel("Post ID");
+  await postId.fill("https://www.facebook.com/share/p/1AbCdEf/");
+  await expect(page.locator("#post-id-status")).toContainText("This link doesn't show the post's ID");
+  await postId.fill("https://www.facebook.com/300000000000001/posts/987654321098765/");
+  await expect(page.locator("#post-id-status")).toHaveText("Post ID 300000000000001_987654321098765");
+  await expect(page.getByText("Draft saved")).toBeVisible();
+
+  const before = new Set((await fakeObjects()).map((o) => o.id));
+  await page.getByRole("button", { name: "Publish" }).click();
+  await page.waitForURL(/\/launches\/[0-9a-f-]{36}$/);
+  await expect(page.getByTestId("launch-status")).toHaveText("Done", { timeout: 90_000 });
+  const all = (await fakeObjects()) as unknown as { id: string; type: string; name?: string; status?: string; adset_id?: string; object_story_id?: string; creative?: { id: string } }[];
+  const created = all.filter((o) => !before.has(o.id));
+  expect(created.filter((o) => o.type === "campaign" || o.type === "adset")).toHaveLength(0);
+  const liveSet = all.find((o) => o.type === "adset" && o.name === "Lumen_US_glow_1")!;
+  const ad = created.find((o) => o.type === "ad")!;
+  expect(ad).toMatchObject({ adset_id: liveSet.id, status: "PAUSED" });
+  expect(all.find((o) => o.id === ad.creative?.id)?.object_story_id).toBe("300000000000001_987654321098765");
+});
+
+test("the bulk launcher takes existing posts by Post ID", async ({ page }) => {
+  test.setTimeout(120_000);
+  await signIn(page, "Fahd");
+  await ensurePreset(page);
+  await page.goto("/launch");
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+  await page.getByRole("button", { name: "Bulk launch" }).click();
+  await page.waitForURL(/\/launch\/[0-9a-f-]{36}$/);
+  await page.getByLabel("Daily budget").fill("20");
+  await page.getByRole("button", { name: "Next: Creatives" }).click();
+  await page.getByRole("button", { name: "Use existing posts" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Post IDs").fill("111111111111111\nfacebook.com/pfbid0abc");
+  await expect(dialog.getByRole("button", { name: /^Add/ })).toBeDisabled();
+  await dialog.getByLabel("Post IDs").fill("111111111111111\nhttps://www.facebook.com/300000000000001/posts/222222222222222");
+  await dialog.getByRole("button", { name: "Add 2 posts" }).click();
+  await expect(page.getByRole("row").filter({ hasText: "Existing post" })).toHaveCount(2);
+
+  await page.getByRole("button", { name: "Next: Copy" }).click();
+  await expect(page.getByText("2 ads use existing posts")).toBeVisible();
+  await page.getByRole("button", { name: "Next: Structure & naming" }).click();
+  await page.getByRole("button", { name: "Review launch" }).click();
+  const tree = page.getByRole("tree", { name: "Objects to create" });
+  await expect(tree.getByText("Post 111111111111111 · its own text, link and button")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open the post on Facebook" })).toHaveAttribute("href", "https://www.facebook.com/111111111111111");
 });

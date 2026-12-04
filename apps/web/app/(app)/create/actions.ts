@@ -1,7 +1,7 @@
 "use server";
 
 import { checkSpend, createLaunchItems } from "@fahd/core";
-import { adAccounts, brands, creatives, launches, metaCampaigns, presets } from "@fahd/db/schema";
+import { adAccounts, brands, creatives, launches, metaAdsets, metaCampaigns, presets } from "@fahd/db/schema";
 import { editorHasErrors, editorToPlan, newEditorDoc, validateEditor, type EditorDoc } from "@fahd/shared/editor";
 import { EMPTY_DRAFT } from "@fahd/shared/launch-plan";
 import { and, eq, inArray } from "drizzle-orm";
@@ -34,22 +34,43 @@ export async function createCampaignDraft(presetId: string) {
   redirect(`/create/${draftId}`);
 }
 
+type PresetChoice = { presets: { id: string; label: string }[] };
+
 /**
  * Ads table → "Create ad set" on a campaign: an editor draft with that campaign chosen.
  * Needs a preset for the campaign's ad account; with several, returns them to pick from.
  */
-export async function createAdsetDraft(campaignId: string, presetId?: string): Promise<ActionResult<{ presets: { id: string; label: string }[] }>> {
+export async function createAdsetDraft(campaignId: string, presetId?: string): Promise<ActionResult<PresetChoice>> {
+  return draftInside({ campaignId: z.uuid().parse(campaignId) }, presetId);
+}
+
+/** Ads table → "Create ad" on an ad set: new ads (a new creative or an existing post) inside it. */
+export async function createAdDraft(adsetId: string, presetId?: string): Promise<ActionResult<PresetChoice>> {
+  return draftInside({ adsetId: z.uuid().parse(adsetId) }, presetId);
+}
+
+/** The draft's name in Drafts and the Launch log. */
+function draftName(doc: EditorDoc) {
+  if (doc.campaign.existing && doc.adsets.length > 0 && doc.adsets.every((s) => s.existing)) return `${doc.adsets[0]!.existing!.name} · new ads`;
+  if (doc.campaign.existing) return `${doc.campaign.existing.name} · new ad sets`;
+  return doc.campaign.name.trim();
+}
+
+async function draftInside(target: { campaignId: string } | { adsetId: string }, presetId?: string): Promise<ActionResult<PresetChoice>> {
   const session = await requireRole(...EDITORS);
-  const id = z.uuid().parse(campaignId);
+  const pid = presetId ? z.uuid().parse(presetId) : undefined;
   const result = await asUser(session.userId, async (tx) => {
-    const [c] = await tx.select().from(metaCampaigns).where(eq(metaCampaigns.id, id));
+    const [s] = "adsetId" in target ? await tx.select().from(metaAdsets).where(eq(metaAdsets.id, target.adsetId)) : [];
+    const campaignId = "adsetId" in target ? s?.campaignId : target.campaignId;
+    if ("adsetId" in target && (!s || s.status === "DELETED" || s.status === "ARCHIVED")) return { error: "Ad set not found" as const };
+    const [c] = campaignId ? await tx.select().from(metaCampaigns).where(eq(metaCampaigns.id, campaignId)) : [];
     if (!c) return { error: "Campaign not found" as const };
     const options = await tx
       .select({ id: presets.id, market: presets.market, language: presets.language, brand: brands.name })
       .from(presets)
       .innerJoin(brands, eq(brands.id, presets.brandId))
       .where(eq(presets.adAccountId, c.adAccountId));
-    const chosen = presetId ? options.find((p) => p.id === presetId) : options.length === 1 ? options[0] : undefined;
+    const chosen = pid ? options.find((p) => p.id === pid) : options.length === 1 ? options[0] : undefined;
     if (!chosen) return { presets: options.map((p) => ({ id: p.id, label: `${p.brand} · ${p.market} · ${p.language}` })) };
     const base = await editorDefaults(tx, chosen.id);
     if (!base) return { error: "Preset not found" as const };
@@ -57,9 +78,10 @@ export async function createAdsetDraft(campaignId: string, presetId?: string): P
     const existing = base.account.campaigns.find((x) => x.id === c.id);
     if (!existing) return { error: "Campaign not available" as const };
     doc.campaign = { ...doc.campaign, existing };
+    if (s) doc.adsets = [{ ...doc.adsets[0]!, name: s.name, existing: { id: s.id, metaId: s.metaId, name: s.name } }];
     const [row] = await tx
       .insert(launches)
-      .values({ name: `${c.name} · new ad sets`.slice(0, 120), presetId: chosen.id, createdBy: session.userId, mode: "new_campaign", structure: { ...EMPTY_DRAFT, editor: doc }, status: "draft" })
+      .values({ name: draftName(doc).slice(0, 120), presetId: chosen.id, createdBy: session.userId, mode: "new_campaign", structure: { ...EMPTY_DRAFT, editor: doc }, status: "draft" })
       .returning({ id: launches.id });
     return { draftId: row!.id };
   });
@@ -82,7 +104,7 @@ export async function saveEditor(id: string, doc: EditorDoc): Promise<ActionResu
     const updated = await asUser(session.userId, (tx) =>
       tx
         .update(launches)
-        .set({ name: (doc.campaign.existing ? `${doc.campaign.existing.name} · new ad sets` : doc.campaign.name.trim()).slice(0, 120) || "Untitled campaign", structure: { ...EMPTY_DRAFT, editor: doc } })
+        .set({ name: draftName(doc).slice(0, 120) || "Untitled campaign", structure: { ...EMPTY_DRAFT, editor: doc } })
         .where(and(eq(launches.id, launchId), eq(launches.status, "draft")))
         .returning({ id: launches.id }),
     );
@@ -112,6 +134,25 @@ export async function publishEditor(id: string): Promise<ActionResult> {
           throw new UserError("That campaign isn't available", "It was deleted, archived, or belongs to another ad account.", "Pick another campaign on the campaign level, or choose New campaign.");
         const bid = ["COST_CAP", "LOWEST_COST_WITH_BID_CAP", "LOWEST_COST_WITH_MIN_ROAS"].includes(live.bid ?? "") ? live.bid : "LOWEST_COST_WITHOUT_CAP";
         doc = { ...doc, campaign: { ...doc.campaign, existing: { id: live.id, metaId: live.metaId, name: live.name, campaignBudget: live.daily !== null || live.lifetime !== null, bidStrategy: bid as NonNullable<typeof doc.campaign.existing>["bidStrategy"] } } };
+      }
+      // Existing ad sets must still run inside that campaign; their names and IDs are read fresh.
+      const setIds = doc.adsets.flatMap((s) => (s.existing ? [s.existing.id] : []));
+      if (setIds.length) {
+        const live = await tx
+          .select({ id: metaAdsets.id, metaId: metaAdsets.metaId, name: metaAdsets.name, status: metaAdsets.status, campaignId: metaAdsets.campaignId })
+          .from(metaAdsets)
+          .where(inArray(metaAdsets.id, setIds));
+        const byId = new Map(live.map((s) => [s.id, s]));
+        doc = {
+          ...doc,
+          adsets: doc.adsets.map((s) => {
+            if (!s.existing) return s;
+            const l = byId.get(s.existing.id);
+            if (!l || l.status === "DELETED" || l.status === "ARCHIVED" || l.campaignId !== doc.campaign.existing?.id)
+              throw new UserError(`${s.existing.name} isn't available`, "The ad set was deleted, archived, or isn't in this campaign.", "Remove it from the left panel, or start again from the Ads table.");
+            return { ...s, existing: { id: l.id, metaId: l.metaId, name: l.name } };
+          }),
+        };
       }
       const [preset] = await tx
         .select({ adAccountId: presets.adAccountId, launchEnabled: adAccounts.launchEnabled, accountName: adAccounts.name })

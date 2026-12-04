@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_DRAFT, buildPlan, planHasErrors, type LaunchDraft, type PlanContext } from "../src";
+import { EMPTY_DRAFT, buildPlan, parsePostId, planHasErrors, type LaunchDraft, type PlanContext } from "../src";
 
 const ANGLES = ["glow", "routine", "results", "gift"];
 const HOOKS = ["h1", "h2", "h3", "h4", "h5"];
@@ -98,5 +98,25 @@ describe("Meta's 50 ads per ad set", () => {
     const split = buildPlan({ ...draft, structure: { ...draft.structure, grouping: "n_per_adset", perAdset: 30 } }, ctx);
     expect(split.adsets).toHaveLength(2);
     expect(planHasErrors(split)).toBe(false);
+  });
+});
+
+describe("parsePostId", () => {
+  it("takes IDs as they are", () => {
+    expect(parsePostId(" 123456789012345 ")).toEqual({ ok: true, id: "123456789012345" });
+    expect(parsePostId("111111111_222222222")).toEqual({ ok: true, id: "111111111_222222222" });
+  });
+  it("reads the ID out of post links", () => {
+    expect(parsePostId("https://www.facebook.com/104512345678901/posts/987654321098765/")).toEqual({ ok: true, id: "104512345678901_987654321098765" });
+    expect(parsePostId("facebook.com/lumenskin/posts/987654321098765")).toEqual({ ok: true, id: "987654321098765" });
+    expect(parsePostId("https://m.facebook.com/permalink.php?story_fbid=987654321098765&id=104512345678901")).toEqual({ ok: true, id: "104512345678901_987654321098765" });
+    expect(parsePostId("https://www.facebook.com/story.php?story_fbid=987654321098765")).toEqual({ ok: true, id: "987654321098765" });
+  });
+  it("explains links that hide the ID", () => {
+    for (const link of ["https://www.facebook.com/lumen/posts/pfbid02abcDEF", "https://www.facebook.com/share/p/1AbCdEf/", "https://www.facebook.com/lumen/videos/123456789012345", "https://www.instagram.com/p/C1abc/", "hello", "https://example.com/posts/123456789"]) {
+      const r = parsePostId(link);
+      expect(r.ok, link).toBe(false);
+    }
+    expect(parsePostId("")).toEqual({ ok: false, message: "Enter the post ID." });
   });
 });

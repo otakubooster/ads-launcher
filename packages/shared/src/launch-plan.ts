@@ -80,6 +80,36 @@ export type PlanContext = {
 /** Meta's hard limit on ads in one ad set. */
 export const MAX_ADS_PER_ADSET = 50;
 
+export type PostIdResult = { ok: true; id: string } | { ok: false; message: string };
+
+const NOT_A_POST_LINK = "This link doesn't show the post's ID. In Ads Manager, open an ad that uses the post → Preview → Share → \"Facebook post with comments\", or copy the Post ID (numbers) from Meta Business Suite.";
+
+/**
+ * Ads Manager's "Use existing post" takes a Post ID. Accepts what people paste:
+ * 123456789012345, PageID_PostID, facebook.com/<page>/posts/<id> and
+ * permalink.php?story_fbid=<id>&id=<page> links. Links that hide the ID
+ * (pfbid…, share/, videos/, reels) can't be turned into one without Meta.
+ */
+export function parsePostId(input: string): PostIdResult {
+  const raw = input.trim();
+  if (!raw) return { ok: false, message: "Enter the post ID." };
+  if (/^\d{5,}$/.test(raw) || /^\d{5,}_\d{5,}$/.test(raw)) return { ok: true, id: raw };
+  if (/instagram\.com|instagr\.am/i.test(raw)) return { ok: false, message: "Instagram posts aren't supported here yet. Use the Facebook post ID, or pick the Instagram post in Ads Manager." };
+  let url: URL;
+  try {
+    url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    return { ok: false, message: "Enter a post ID (numbers, like 123456789012345 or PageID_PostID) or a facebook.com/…/posts/… link." };
+  }
+  if (!/(^|\.)(facebook\.com|fb\.com)$/i.test(url.hostname)) return { ok: false, message: "Enter a post ID, or a link to the post on facebook.com." };
+  const story = url.searchParams.get("story_fbid");
+  const owner = url.searchParams.get("id");
+  if (story && /^\d+$/.test(story)) return { ok: true, id: owner && /^\d+$/.test(owner) ? `${owner}_${story}` : story };
+  const m = /^\/([^/]+)\/posts\/(\d+)\/?$/.exec(url.pathname);
+  if (m) return { ok: true, id: /^\d+$/.test(m[1]!) ? `${m[1]}_${m[2]}` : m[2]! };
+  return { ok: false, message: NOT_A_POST_LINK };
+}
+
 export type PlanIssue = { level: "error" | "warning"; message: string };
 
 export type PlannedAd = {
@@ -218,6 +248,7 @@ export function buildPlan(draft: LaunchDraft, ctx: PlanContext): LaunchPlan {
     const copy = copyFor(draft, g);
     const adIssues: PlanIssue[] = [];
     const files = g.creativeIds.map((id) => ({ id, ...ctx.creatives[id] }));
+    if (g.postId && !parsePostId(g.postId).ok) adIssues.push({ level: "error", message: `Post ID ${g.postId} isn't valid.` });
     if (!g.postId) {
       if (copy.primaryTexts.length === 0) adIssues.push({ level: "error", message: "Primary text is empty." });
       if (files.some((f) => !f.kind)) adIssues.push({ level: "error", message: "A creative is missing from the library." });
