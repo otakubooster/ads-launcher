@@ -189,3 +189,31 @@ def tile(ims, cols, pad=3):
     ims = [cv2.copyMakeBorder(i, 0, h - i.shape[0] + pad, 0, w - i.shape[1] + pad, cv2.BORDER_CONSTANT) for i in ims]
     while len(ims) % cols: ims.append(np.zeros_like(ims[0]))
     return np.vstack([np.hstack(ims[k:k + cols]) for k in range(0, len(ims), cols)])
+
+def _interp_residual(r, keep, sigma):
+    """smooth estimate of r inside the edited area, taken from the untouched pixels around it (normalised blur)"""
+    num = cv2.GaussianBlur(r * keep, (0, 0), sigma); den = cv2.GaussianBlur(keep, (0, 0), sigma)
+    fb = float((r * keep).sum() / keep.sum()) if keep.sum() > 0 else 0.0
+    return np.where(den > 0.02, num / np.maximum(den, 1e-6), fb).astype(np.float32)
+
+def apply_edit(Yp, Up, Vp, box, o, c):
+    """Write one cleaned crop into the source YUV planes (in place).
+    Untouched pixels (cleaned == original) keep the exact source values. Inside the cleaned area the output is the
+    cleaned value plus the source's own YUV<->RGB round-trip residual interpolated from the untouched pixels around it.
+    (Adding only cleaned-minus-original would carry over the residual of the removed letters wherever they were
+    clipped in RGB, i.e. a faint outline of the logo on very bright or saturated letters.)"""
+    x0, y0, x1, y1 = box
+    yo, uo, vo = bgr2yuv_f(o); yn, un, vn = bgr2yuv_f(c)
+    d = np.abs(c.astype(np.int16) - o.astype(np.int16)).max(axis=2).astype(np.float32)
+    w = np.clip(cv2.GaussianBlur(np.clip(d / 4.0, 0, 1), (5, 5), 0) * 1.5, 0, 1).astype(np.float32); w[d > 0] = np.maximum(w[d > 0], np.clip(d[d > 0] / 4.0, 0, 1))
+    bw, bh = x1 - x0, y1 - y0; sig = max(3.0, 0.25 * min(bw, bh))
+    s = Yp[y0:y1, x0:x1].astype(np.float32); r = s - yo
+    rb = _interp_residual(r, 1 - w, sig)
+    Yp[y0:y1, x0:x1] = np.clip(np.round(yn + (1 - w) * r + w * rb), 0, 255).astype(np.uint8)
+    cs = (slice(y0 // 2, y1 // 2), slice(x0 // 2, x1 // 2)); sz = (bw // 2, bh // 2)
+    w2 = cv2.resize(w, sz, interpolation=cv2.INTER_AREA)
+    for P, po, pn in ((Up, uo, un), (Vp, vo, vn)):
+        sc = P[cs].astype(np.float32); oh = cv2.resize(po, sz, interpolation=cv2.INTER_AREA); nh = cv2.resize(pn, sz, interpolation=cv2.INTER_AREA)
+        rc = sc - oh; rcb = _interp_residual(rc, 1 - w2, max(2.0, sig / 2))
+        P[cs] = np.clip(np.round(nh + (1 - w2) * rc + w2 * rcb), 0, 255).astype(np.uint8)
+    return w
