@@ -1,0 +1,47 @@
+{
+ "video": "kaven_batch/videos/rank016_8d_babe-as-a-barber-rate-these.mp4",
+ "W": 720,
+ "H": 1280,
+ "fps": "24",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": null,
+  "space": null,
+  "primaries": null,
+  "trc": null
+ },
+ "duration": 81.0,
+ "audio": true,
+ "nframes": 1941,
+ "instances": {
+  "A": {
+   "a": 1314,
+   "b": 1345,
+   "seed": 1320,
+   "r": [
+    372,
+    747,
+    138,
+    40,
+    6
+   ]
+  },
+  "C": {
+   "a": 1745,
+   "b": 1782,
+   "seed": 1760,
+   "r": [
+    356,
+    631,
+    210,
+    65,
+    2
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "A = bottle held in hand over a white sink (captions '5. KAVEN 10/10', '7 shades', 'so it's your real color' kept); C = bottle close-up in front of a man's face (caption 'It's buy one, get one free' kept). Pouring shot 1552-1596: label hidden in the gloved fist, nothing to remove."
+}

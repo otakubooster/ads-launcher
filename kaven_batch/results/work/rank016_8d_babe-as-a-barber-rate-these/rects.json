@@ -1,0 +1,776 @@
+{
+"A": {
+"1314": {
+"r": [
+365.9764324215439,
+757.4696755750474,
+140.0384,
+43.0,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001314.png"
+},
+"1315": {
+"r": [
+365.67007890682385,
+757.7690041916702,
+140.096,
+43.0,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001315.png"
+},
+"1316": {
+"r": [
+367.0497120346787,
+755.1283523931742,
+140.24,
+43.0,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001316.png"
+},
+"1317": {
+"r": [
+368.802739191346,
+752.3424660746427,
+140.6,
+43.0,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001317.png"
+},
+"1318": {
+"r": [
+368.64920701026136,
+752.4036407207724,
+140.0,
+43.0,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001318.png"
+},
+"1319": {
+"r": [
+369.5705146626635,
+749.2776301428812,
+140.0,
+43.0,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001319.png"
+},
+"1320": {
+"r": [
+370.75760168569917,
+747.3826831961592,
+140.0,
+43.0,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001320.png"
+},
+"1321": {
+"r": [
+371.74487254886344,
+745.2675699757417,
+140.6,
+42.4,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001321.png"
+},
+"1322": {
+"r": [
+371.66553445749787,
+745.3402984784075,
+140.24,
+42.16,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001322.png"
+},
+"1323": {
+"r": [
+373.51256475675484,
+744.320634123533,
+140.096,
+42.064,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001323.png"
+},
+"1324": {
+"r": [
+374.59190736732666,
+743.1072978863485,
+140.0384,
+41.4256,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001324.png"
+},
+"1325": {
+"r": [
+374.6248309210223,
+743.18569514649,
+139.41536,
+41.77024,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001325.png"
+},
+"1326": {
+"r": [
+376.22654772896783,
+742.72666741436,
+139.766144,
+41.908096,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001326.png"
+},
+"1327": {
+"r": [
+376.93408946575545,
+742.0630224327601,
+139.3064576,
+42.5632384,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001327.png"
+},
+"1328": {
+"r": [
+380.3319564098346,
+743.1662209707687,
+139.12258304,
+42.225295360000004,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001328.png"
+},
+"1329": {
+"r": [
+379.71052231652953,
+743.2087432314621,
+139.049033216,
+43.290118144000004,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001329.png"
+},
+"1330": {
+"r": [
+383.15208304375096,
+743.8018148389075,
+139.6196132864,
+42.5160472576,
+7.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001330.png"
+},
+"1331": {
+"r": [
+382.5516428704845,
+744.0580176413891,
+138.64784531456002,
+42.20641890304,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001331.png"
+},
+"1332": {
+"r": [
+382.4985750319744,
+743.4318738824676,
+138.259138125824,
+41.482567561216,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001332.png"
+},
+"1333": {
+"r": [
+384.33653261246286,
+745.0386432266866,
+137.5036552503296,
+41.7930270244864,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001333.png"
+},
+"1334": {
+"r": [
+389.9185036305234,
+748.7966742750999,
+137.20146210013183,
+41.91721080979456,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001334.png"
+},
+"1335": {
+"r": [
+395.11027153890865,
+752.4456809976615,
+135.88058484005273,
+40.76688432391782,
+8.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001335.png"
+},
+"1336": {
+"r": [
+395.2416460994724,
+752.0733925950306,
+134.75223393602107,
+40.306753729567134,
+7.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001336.png"
+},
+"1337": {
+"r": [
+395.7806800294894,
+749.9316758818113,
+134.90089357440843,
+40.722701491826854,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001337.png"
+},
+"1338": {
+"r": [
+396.4852482415401,
+746.0893022230994,
+134.96035742976338,
+40.889080596730736,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001338.png"
+},
+"1339": {
+"r": [
+398.9151241053188,
+744.1621319623293,
+133.78414297190534,
+40.95563223869229,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001339.png"
+},
+"1340": {
+"r": [
+398.8715710215355,
+743.9327385325415,
+133.91365718876213,
+42.18225289547692,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001340.png"
+},
+"1341": {
+"r": [
+399.9304097253629,
+742.6117825799222,
+132.16546287550486,
+42.07290115819077,
+5.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001341.png"
+},
+"1342": {
+"r": [
+401.5436771177258,
+742.7895794436329,
+129.66618515020195,
+42.029160463276305,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001342.png"
+},
+"1343": {
+"r": [
+401.31919924550994,
+742.7585355505458,
+129.26647406008078,
+42.01166418531052,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001343.png"
+},
+"1344": {
+"r": [
+402.70235068658917,
+744.8333917707469,
+127.30658962403231,
+42.00466567412421,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001344.png"
+},
+"1345": {
+"r": [
+401.45952226987464,
+745.9626715546437,
+123.52263584961293,
+42.00186626964968,
+3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_A_001345.png"
+}
+},
+"C": {
+"1745": {
+"r": [
+345.4883811550927,
+664.8139051706609,
+212.55648304349182,
+69.01098258579455,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001745.png"
+},
+"1746": {
+"r": [
+345.3340986538759,
+664.5773309440012,
+211.8912076087296,
+69.02745646448639,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001746.png"
+},
+"1747": {
+"r": [
+346.62664113097685,
+659.1772318099345,
+211.728019021824,
+69.068641161216,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001747.png"
+},
+"1748": {
+"r": [
+347.79118505015003,
+651.6303434959941,
+211.32004755456,
+69.17160290304,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001748.png"
+},
+"1749": {
+"r": [
+347.19102665633903,
+651.8578711615316,
+211.80011888639999,
+69.4290072576,
+3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001749.png"
+},
+"1750": {
+"r": [
+348.13882988025625,
+641.2390716424982,
+211.50029721599998,
+70.07251814400001,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001750.png"
+},
+"1751": {
+"r": [
+347.08810895098713,
+630.7319683325585,
+210.75074304,
+68.68129536000001,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001751.png"
+},
+"1752": {
+"r": [
+347.1078147235071,
+625.7529957064934,
+210.3768576,
+68.2032384,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001752.png"
+},
+"1753": {
+"r": [
+347.1063607035218,
+626.1173596006506,
+210.94214399999998,
+68.508096,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001753.png"
+},
+"1754": {
+"r": [
+347.4597319077305,
+623.7983599147401,
+210.85536,
+67.77024,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001754.png"
+},
+"1755": {
+"r": [
+347.4919564231018,
+622.9901929499395,
+210.6384,
+67.4256,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001755.png"
+},
+"1756": {
+"r": [
+347.371356910426,
+623.0740355168691,
+210.096,
+68.064,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001756.png"
+},
+"1757": {
+"r": [
+349.5014237578195,
+623.9689191574153,
+210.24,
+68.16,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001757.png"
+},
+"1758": {
+"r": [
+352.5893817915928,
+628.379374357229,
+210.6,
+68.4,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001758.png"
+},
+"1759": {
+"r": [
+356.92959219403224,
+633.033681013424,
+210.0,
+69.0,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001759.png"
+},
+"1760": {
+"r": [
+356.92959183361415,
+633.0336811507409,
+210.0,
+69.0,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001760.png"
+},
+"1761": {
+"r": [
+360.3633717418958,
+637.8564566451817,
+210.0,
+69.6,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001761.png"
+},
+"1762": {
+"r": [
+361.7670857922377,
+644.3248856133727,
+210.6,
+68.64,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001762.png"
+},
+"1763": {
+"r": [
+361.7212266993938,
+644.7038719861137,
+210.84,
+68.856,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001763.png"
+},
+"1764": {
+"r": [
+363.7516765919887,
+649.2411324016879,
+210.336,
+68.94239999999999,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001764.png"
+},
+"1765": {
+"r": [
+363.73044702133285,
+650.4944244832649,
+210.13440000000003,
+68.37696,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001765.png"
+},
+"1766": {
+"r": [
+362.7044144244144,
+648.1437060661137,
+210.05376,
+68.750784,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001766.png"
+},
+"1767": {
+"r": [
+361.99249462836815,
+648.1045731490581,
+210.021504,
+68.9003136,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001767.png"
+},
+"1768": {
+"r": [
+362.6464472551212,
+644.2576129174662,
+210.00860160000002,
+68.96012544,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001768.png"
+},
+"1769": {
+"r": [
+363.5686091208507,
+640.5226279832015,
+209.40344063999999,
+69.584050176,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001769.png"
+},
+"1770": {
+"r": [
+366.1548671560979,
+638.4588389006127,
+207.961376256,
+69.23362007040001,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001770.png"
+},
+"1771": {
+"r": [
+366.49860235192045,
+638.8390673646385,
+207.9845505024,
+69.09344802816,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001771.png"
+},
+"1772": {
+"r": [
+374.13770714129873,
+634.620078419826,
+206.19382020096,
+68.437379211264,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001772.png"
+},
+"1773": {
+"r": [
+383.60986392139284,
+633.561092120083,
+204.277528080384,
+68.1749516845056,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001773.png"
+},
+"1774": {
+"r": [
+382.92625174814964,
+633.4968024941222,
+203.5110112321536,
+68.06998067380223,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001774.png"
+},
+"1775": {
+"r": [
+391.2380972182161,
+638.0831582692446,
+202.60440449286142,
+68.62799226952089,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001775.png"
+},
+"1776": {
+"r": [
+399.84208885863484,
+642.019932094797,
+201.04176179714457,
+68.25119690780835,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001776.png"
+},
+"1777": {
+"r": [
+410.5998503062525,
+643.7486645747632,
+199.8167047188578,
+67.50047876312334,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001777.png"
+},
+"1778": {
+"r": [
+410.7582476682943,
+643.7595702292206,
+199.32668188754312,
+67.20019150524934,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001778.png"
+},
+"1779": {
+"r": [
+416.57103571483515,
+640.6634834196464,
+197.33067275501725,
+67.08007660209972,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001779.png"
+},
+"1780": {
+"r": [
+418.96336680543493,
+638.6665787432983,
+194.7322691020069,
+67.03203064083988,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001780.png"
+},
+"1781": {
+"r": [
+419.11457509047307,
+638.8981953869279,
+193.09290764080276,
+67.61281225633596,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001781.png"
+},
+"1782": {
+"r": [
+422.9513796505403,
+635.6505084039511,
+190.6371630563211,
+67.84512490253438,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank016_8d_babe-as-a-barber-rate-these/m/m_C_001782.png"
+}
+}
+}
