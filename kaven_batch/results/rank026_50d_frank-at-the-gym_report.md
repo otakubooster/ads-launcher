@@ -55,11 +55,23 @@ Edited runs as `check.py` lists them: 2315-2390, 2517-2553, 3615-3750, 3877-3914
 
 None found. The hardest frames were A's motion-blurred start (2315-2325), and they come out clean at 2.5x zoom.
 
-## check.py output
+## Re-render with the fixed renderer
+
+The video was re-rendered after merging the kit update from `kaven-logo-batch` (`render.py` now writes cleaned pixels
+through `klib.apply_edit`, so no outline of the removed letters can survive).
+- The old render already passed the new letter-outline test (median 0.17, worst 0.61). The new one is median 0.05,
+  worst 0.69 at frame 2327 (a hand-held, motion-blurred frame of shot A), against a limit of 2.0. With heavy contrast
+  stretching, the rendered frames (2318, 2327, 2345, 2375, 3730, 4040) show no letter outline.
+- The gym-bench shot (E) is effectively a still image: most consecutive source frames are identical. It now uses
+  `"still": ["E"]` (the same grain on every frame). On identical source frames the cleaned area changes by 0.06 grey
+  levels (median), down from about 0.3. The other shots move (the end card zooms), so their grain stays per frame.
+
+## check.py output (re-render)
 
 ```
 frames: source 4077  output 4077   audio track: source 135.91s  output 135.91s   (container duration: source 136.02s, output 135.91s - informational)
 outside edits mean |dY|: median 0.53, worst 1.26 at frame 1500  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.05, worst 0.69 at frame 2327  (must be < 2.0)
 edited runs (frames / time):
   2315-2390  (1:17.2 - 1:19.7)  76 frames
   2517-2553  (1:23.9 - 1:25.1)  37 frames

@@ -151,5 +151,8 @@
  "blur": {},
  "exclude": {},
  "captions": [],
- "notes": "A = Frank holds bottle in locker room; B = hand-held close-up; C = bathroom counter next to phone; D = lab product shot; E = gym bench; F = pedestal; G/H/I = end card left/middle/right bottles"
+ "notes": "A = Frank holds bottle in locker room; B = hand-held close-up; C = bathroom counter next to phone; D = lab product shot; E = gym bench; F = pedestal; G/H/I = end card left/middle/right bottles",
+ "still": [
+  "E"
+ ]
 }
