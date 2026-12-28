@@ -1,0 +1,5423 @@
+{
+"B": {
+"836": {
+"r": [
+387.20883311823354,
+428.0243961908405,
+126.4,
+44.0,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000836.png"
+},
+"837": {
+"r": [
+387.5000951923396,
+427.0218163387459,
+127.0,
+44.0,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000837.png"
+},
+"838": {
+"r": [
+387.70008752488854,
+427.0200710343182,
+126.4,
+44.0,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000838.png"
+},
+"839": {
+"r": [
+387.5513663878551,
+426.02133070029055,
+126.76,
+44.0,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000839.png"
+},
+"840": {
+"r": [
+387.87375457912344,
+424.9184752471209,
+126.90400000000001,
+44.6,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000840.png"
+},
+"841": {
+"r": [
+387.8501049005746,
+423.85864130104665,
+127.5616,
+44.84,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000841.png"
+},
+"842": {
+"r": [
+388.02819872571274,
+422.9610529281392,
+127.82464,
+44.336,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000842.png"
+},
+"843": {
+"r": [
+388.09720911477035,
+422.9188489394336,
+127.929856,
+44.1344,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000843.png"
+},
+"844": {
+"r": [
+387.9956276430697,
+422.19314762595985,
+127.9719424,
+44.653760000000005,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000844.png"
+},
+"845": {
+"r": [
+388.2557239453572,
+421.27426693610164,
+128.58877696,
+44.861504000000004,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000845.png"
+},
+"846": {
+"r": [
+388.17934090036806,
+420.43269980399236,
+128.835510784,
+44.344601600000004,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000846.png"
+},
+"847": {
+"r": [
+388.1770387246886,
+419.41045761072365,
+128.3342043136,
+44.13784064,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000847.png"
+},
+"848": {
+"r": [
+388.18179573585644,
+419.59032798684956,
+128.73368172544,
+44.055136256,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000848.png"
+},
+"849": {
+"r": [
+388.3105196153235,
+418.1143872180572,
+129.493472690176,
+44.622054502400005,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000849.png"
+},
+"850": {
+"r": [
+388.3485774513688,
+417.796104499636,
+129.1973890760704,
+44.84882180096,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000850.png"
+},
+"851": {
+"r": [
+388.0782983937926,
+415.8343924949656,
+129.67895563042816,
+44.939528720384004,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000851.png"
+},
+"852": {
+"r": [
+388.2058513263887,
+414.7455473724771,
+129.87158225217127,
+44.9758114881536,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000852.png"
+},
+"853": {
+"r": [
+388.40699769128696,
+415.1274749966519,
+129.94863290086852,
+44.99032459526144,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000853.png"
+},
+"854": {
+"r": [
+388.5609510123149,
+413.87079775685834,
+129.97945316034742,
+45.596129838104574,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000854.png"
+},
+"855": {
+"r": [
+388.6727377751975,
+413.22243123111286,
+129.99178126413898,
+45.23845193524183,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000855.png"
+},
+"856": {
+"r": [
+388.24410422212,
+412.48004572699466,
+130.5967125056556,
+45.09538077409673,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000856.png"
+},
+"857": {
+"r": [
+388.94423445126705,
+411.38316458114423,
+130.83868500226225,
+45.63815230963869,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000857.png"
+},
+"858": {
+"r": [
+389.11424229831346,
+411.2700104819958,
+130.9354740009049,
+45.855260923855475,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000858.png"
+},
+"859": {
+"r": [
+388.3631572674097,
+409.92662259247925,
+131.57418960036196,
+45.34210436954219,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000859.png"
+},
+"860": {
+"r": [
+388.4912354521535,
+408.60236327033823,
+131.82967584014477,
+45.136841747816874,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_B_000860.png"
+}
+},
+"I": {
+"1961": {
+"r": [
+387.2002741400196,
+687.0209415586464,
+119.0,
+41.0,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001961.png"
+},
+"1962": {
+"r": [
+386.6204994720803,
+687.0369960901229,
+118.4,
+41.0,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001962.png"
+},
+"1963": {
+"r": [
+386.7123665693574,
+687.0312733587747,
+118.16,
+41.0,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001963.png"
+},
+"1964": {
+"r": [
+386.92339206491533,
+687.0223953848811,
+118.66399999999999,
+41.0,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001964.png"
+},
+"1965": {
+"r": [
+386.75258791742147,
+687.0274550857944,
+118.86559999999999,
+41.0,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001965.png"
+},
+"1966": {
+"r": [
+386.6710517362471,
+687.0297597969058,
+118.34624,
+41.0,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001966.png"
+},
+"1967": {
+"r": [
+386.6279713656604,
+687.5312434667561,
+118.738496,
+41.6,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001967.png"
+},
+"1968": {
+"r": [
+386.2237383846293,
+687.4451029303611,
+118.89539839999999,
+41.84,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001968.png"
+},
+"1969": {
+"r": [
+386.4834144102792,
+687.616027217883,
+118.95815936,
+41.936,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001969.png"
+},
+"1970": {
+"r": [
+386.06312028998946,
+687.3344534303615,
+118.983263744,
+42.5744,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001970.png"
+},
+"1971": {
+"r": [
+385.74833739365175,
+687.8064845368673,
+119.5933054976,
+41.62976,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001971.png"
+},
+"1972": {
+"r": [
+385.90975138508253,
+687.6325603721223,
+119.83732219904,
+41.851904,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001972.png"
+},
+"1973": {
+"r": [
+386.1606735870297,
+687.7451046298586,
+119.934928879616,
+41.9407616,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001973.png"
+},
+"1974": {
+"r": [
+385.87316122575413,
+687.9168402414765,
+120.5739715518464,
+41.97630464,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001974.png"
+},
+"1975": {
+"r": [
+385.68532938951864,
+688.0559814187714,
+120.82958862073855,
+41.990521856,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001975.png"
+},
+"1976": {
+"r": [
+385.3266469716034,
+688.1622819884005,
+120.93183544829542,
+41.9962087424,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001976.png"
+},
+"1977": {
+"r": [
+385.2728853907763,
+688.226115234492,
+121.57273417931818,
+41.99848349696,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001977.png"
+},
+"1978": {
+"r": [
+385.3251959511747,
+688.2637382603533,
+121.22909367172727,
+41.999393398784,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001978.png"
+},
+"1979": {
+"r": [
+384.750798865908,
+688.3083764327221,
+121.0916374686909,
+41.9997573595136,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001979.png"
+},
+"1980": {
+"r": [
+384.9233848643506,
+688.3174615835588,
+121.03665498747637,
+41.99990294380544,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001980.png"
+},
+"1981": {
+"r": [
+385.0939103915728,
+688.3207199198469,
+121.61466199499056,
+41.999961177522174,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001981.png"
+},
+"1982": {
+"r": [
+384.7782068910635,
+689.3379403439332,
+121.84586479799623,
+41.99998447100887,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001982.png"
+},
+"1983": {
+"r": [
+384.89240250444016,
+688.9370834963808,
+121.9383459191985,
+41.99999378840355,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001983.png"
+},
+"1984": {
+"r": [
+384.2168615314246,
+688.7225613354616,
+121.9753383676794,
+41.99999751536142,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001984.png"
+},
+"1985": {
+"r": [
+384.5332917578923,
+688.5686470483488,
+122.59013534707177,
+41.99999900614457,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001985.png"
+},
+"1986": {
+"r": [
+383.9099834815555,
+689.0050009373787,
+122.8360541388287,
+42.59999960245783,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001986.png"
+},
+"1987": {
+"r": [
+383.96931838246564,
+688.8514386309632,
+123.53442165553147,
+42.83999984098313,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001987.png"
+},
+"1988": {
+"r": [
+384.33212221245606,
+688.9880214050295,
+123.21376866221259,
+42.93599993639326,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001988.png"
+},
+"1989": {
+"r": [
+383.66130755537426,
+689.19705669984,
+123.68550746488503,
+42.9743999745573,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001989.png"
+},
+"1990": {
+"r": [
+383.9427871109106,
+689.3370166666966,
+123.87420298595401,
+42.98975998982292,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001990.png"
+},
+"1991": {
+"r": [
+383.62572376948503,
+689.4533314081372,
+123.9496811943816,
+42.99590399592917,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001991.png"
+},
+"1992": {
+"r": [
+383.88071543441,
+689.5137202367512,
+123.97987247775264,
+42.99836159837167,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001992.png"
+},
+"1993": {
+"r": [
+383.45226638270833,
+689.5727175256222,
+123.99194899110105,
+42.99934463934867,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001993.png"
+},
+"1994": {
+"r": [
+383.6022298701828,
+689.5948854224519,
+123.99677959644042,
+42.99973785573947,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001994.png"
+},
+"1995": {
+"r": [
+383.09548276401006,
+689.629417413661,
+123.99871183857616,
+42.999895142295784,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001995.png"
+},
+"1996": {
+"r": [
+382.6926592062981,
+689.653743586384,
+124.59948473543047,
+42.99995805691832,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001996.png"
+},
+"1997": {
+"r": [
+382.8112115676307,
+689.6558219226331,
+124.83979389417219,
+42.99998322276733,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001997.png"
+},
+"1998": {
+"r": [
+383.0264424199995,
+689.6520624683068,
+124.93591755766889,
+42.99999328910693,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001998.png"
+},
+"1999": {
+"r": [
+382.7135258579581,
+689.6652537067248,
+125.57436702306755,
+42.99999731564277,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_001999.png"
+},
+"2000": {
+"r": [
+382.5088564696803,
+689.6737637253963,
+125.82974680922702,
+42.999998926257106,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002000.png"
+},
+"2001": {
+"r": [
+382.1568819870506,
+690.1871787368078,
+125.93189872369081,
+43.599999570502845,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002001.png"
+},
+"2002": {
+"r": [
+382.6100751830347,
+690.5720891653488,
+125.97275948947632,
+43.239999828201135,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002002.png"
+},
+"2003": {
+"r": [
+382.4941723390602,
+690.4563590815127,
+125.98910379579053,
+43.09599993128046,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002003.png"
+},
+"2004": {
+"r": [
+382.04709979988434,
+690.7563214949445,
+125.9956415183162,
+43.63839997251218,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002004.png"
+},
+"2005": {
+"r": [
+381.86674628855576,
+690.4753513481892,
+126.59825660732649,
+43.85535998900487,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002005.png"
+},
+"2006": {
+"r": [
+381.8276377599928,
+690.521448752298,
+126.2393026429306,
+43.942143995601946,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002006.png"
+},
+"2007": {
+"r": [
+381.6918983506173,
+690.6398646511766,
+126.69572105717225,
+43.97685759824078,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002007.png"
+},
+"2008": {
+"r": [
+381.08583693597313,
+690.7639685898729,
+126.8782884228689,
+43.990743039296305,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002008.png"
+},
+"2009": {
+"r": [
+381.0320362231861,
+690.8415050802703,
+126.95131536914757,
+43.99629721571852,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002009.png"
+},
+"2010": {
+"r": [
+381.243618199416,
+690.8850686920279,
+126.98052614765903,
+43.99851888628741,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002010.png"
+},
+"2011": {
+"r": [
+381.08834392139084,
+690.9232856165235,
+127.59221045906361,
+43.99940755451496,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002011.png"
+},
+"2012": {
+"r": [
+381.17956853708455,
+691.4409706941432,
+127.83688418362544,
+44.599763021805984,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002012.png"
+},
+"2013": {
+"r": [
+380.66749696604535,
+691.3714872895653,
+127.33475367345018,
+44.8399052087224,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002013.png"
+},
+"2014": {
+"r": [
+380.7520374388984,
+691.0595913117252,
+127.73390146938007,
+44.33596208348896,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002014.png"
+},
+"2015": {
+"r": [
+380.8552225749244,
+691.3673069975005,
+127.89356058775203,
+44.134384833395586,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002015.png"
+},
+"2016": {
+"r": [
+380.3078593818875,
+691.3662447576867,
+128.55742423510083,
+44.05375393335824,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002016.png"
+},
+"2017": {
+"r": [
+380.2755469325782,
+691.2771948118381,
+128.22296969404033,
+44.02150157334329,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002017.png"
+},
+"2018": {
+"r": [
+380.3676971696785,
+691.6887522436965,
+128.68918787761612,
+44.60860062933732,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002018.png"
+},
+"2019": {
+"r": [
+380.1051084179385,
+692.0311392153815,
+128.87567515104644,
+44.243440251734924,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002019.png"
+},
+"2020": {
+"r": [
+379.94988464360625,
+691.8712244570198,
+129.55027006041857,
+44.097376100693964,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002020.png"
+},
+"2021": {
+"r": [
+380.27063376947126,
+692.118494864789,
+129.82010802416744,
+44.63895044027758,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002021.png"
+},
+"2022": {
+"r": [
+379.6263618028862,
+692.3303557772273,
+129.92804320966698,
+44.25558017611103,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002022.png"
+},
+"2023": {
+"r": [
+379.30759091769085,
+692.5723670640851,
+129.9712172838668,
+44.70223207044441,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002023.png"
+},
+"2024": {
+"r": [
+379.1277385593022,
+692.1637373764265,
+129.98848691354672,
+44.880892828177764,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002024.png"
+},
+"2025": {
+"r": [
+379.0348616565168,
+692.0968881089199,
+129.9953947654187,
+44.95235713127111,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002025.png"
+},
+"2026": {
+"r": [
+378.98514993476505,
+692.1281096114731,
+129.99815790616748,
+44.98094285250845,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002026.png"
+},
+"2027": {
+"r": [
+378.45789963096445,
+692.1884635005437,
+130.599263162467,
+44.99237714100338,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002027.png"
+},
+"2028": {
+"r": [
+378.60235419840745,
+692.2240472132801,
+130.2397052649868,
+44.996950856401355,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002028.png"
+},
+"2029": {
+"r": [
+378.47348520044903,
+692.2556168469132,
+130.09588210599472,
+44.99878034256054,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002029.png"
+},
+"2030": {
+"r": [
+378.8097766135443,
+692.2655575195137,
+130.6383528423979,
+44.99951213702422,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002030.png"
+},
+"2031": {
+"r": [
+378.437249322425,
+692.28729297606,
+131.45534113695916,
+44.99980485480969,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002031.png"
+},
+"2032": {
+"r": [
+377.9171277113046,
+692.8085656577153,
+131.78213645478365,
+45.599921941923874,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_I_002032.png"
+}
+},
+"E": {
+"1709": {
+"r": [
+260.7064669743064,
+688.0291306977424,
+74.0,
+25.0,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001709.png"
+},
+"1710": {
+"r": [
+257.3906869034465,
+687.4084694460031,
+74.0,
+24.4,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001710.png"
+},
+"1711": {
+"r": [
+252.9186189653803,
+685.691938324408,
+74.0,
+24.759999999999998,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001711.png"
+},
+"1712": {
+"r": [
+249.21490249065135,
+683.9016098741367,
+73.4,
+24.904,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001712.png"
+},
+"1713": {
+"r": [
+245.59620179960882,
+681.3035318647143,
+73.16,
+24.3616,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001713.png"
+},
+"1714": {
+"r": [
+245.89890382316088,
+681.4935824376422,
+73.064,
+24.14464,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001714.png"
+},
+"1715": {
+"r": [
+243.7048205872193,
+678.0991631310626,
+72.4256,
+24.057856,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001715.png"
+},
+"1716": {
+"r": [
+241.73217275463514,
+671.3712884991538,
+72.17024,
+24.6231424,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001716.png"
+},
+"1717": {
+"r": [
+239.82050786255567,
+665.3043794386152,
+72.068096,
+24.249256959999997,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001717.png"
+},
+"1718": {
+"r": [
+238.96686040899056,
+660.314883136103,
+70.8272384,
+24.099702783999998,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001718.png"
+},
+"1719": {
+"r": [
+239.262093142835,
+660.8068419838316,
+70.33089536,
+23.4398811136,
+7.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001719.png"
+},
+"1720": {
+"r": [
+240.44371168928535,
+655.02128427361,
+69.532358144,
+22.57595244544,
+7.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001720.png"
+},
+"1721": {
+"r": [
+242.53161193331647,
+651.9186675434922,
+68.6129432576,
+22.230380978176,
+9.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001721.png"
+},
+"1722": {
+"r": [
+244.83864865183673,
+653.5060971306207,
+67.64517730303999,
+21.492152391270402,
+12.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001722.png"
+},
+"1723": {
+"r": [
+250.5515914702709,
+658.0061512152492,
+66.658070921216,
+21.19686095650816,
+15.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001723.png"
+},
+"1724": {
+"r": [
+250.7456781841285,
+657.4274852021209,
+66.26322836848641,
+21.078744382603265,
+15.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001724.png"
+},
+"1725": {
+"r": [
+255.86872601431764,
+662.2629489507902,
+66.10529134739457,
+19.231497753041303,
+18.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001725.png"
+},
+"1726": {
+"r": [
+258.4718016513495,
+660.4043910614649,
+65.44211653895783,
+21.49259910121652,
+19.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001726.png"
+},
+"1727": {
+"r": [
+258.14917241887207,
+660.5157837159351,
+65.17684661558313,
+21.79703964048661,
+18.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001727.png"
+},
+"1728": {
+"r": [
+258.01916954878897,
+659.8719196616946,
+65.07073864623325,
+20.718815856194645,
+18.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001728.png"
+},
+"1729": {
+"r": [
+258.53118143974916,
+659.0653493989264,
+65.62829545849331,
+22.087526342477858,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001729.png"
+},
+"1730": {
+"r": [
+258.63928312538224,
+657.3324419158179,
+66.45131818339732,
+22.035010536991145,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001730.png"
+},
+"1731": {
+"r": [
+258.2864825777792,
+656.6384548179367,
+66.78052727335893,
+22.61400421479646,
+16.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001731.png"
+},
+"1732": {
+"r": [
+255.64394374680927,
+657.2243443642056,
+67.51221090934357,
+22.84560168591858,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001732.png"
+},
+"1733": {
+"r": [
+252.6728763661029,
+658.0293124946619,
+68.40488436373742,
+22.338240674367434,
+12.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001733.png"
+},
+"1734": {
+"r": [
+252.49785042570812,
+657.8113668280913,
+68.16195374549497,
+22.735296269746975,
+11.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001734.png"
+},
+"1735": {
+"r": [
+250.50617039245662,
+657.7511098715922,
+68.66478149819798,
+22.89411850789879,
+10.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001735.png"
+},
+"1736": {
+"r": [
+249.7088836954403,
+656.4183231507468,
+69.46591259927919,
+22.357647403159515,
+8.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001736.png"
+},
+"1737": {
+"r": [
+249.28604091733325,
+655.0847115181048,
+70.38636503971168,
+22.143058961263804,
+8.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001737.png"
+},
+"1738": {
+"r": [
+250.42789841813737,
+652.2146328447939,
+70.75454601588467,
+22.057223584505522,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001738.png"
+},
+"1739": {
+"r": [
+249.74029901162464,
+652.273016477147,
+70.90181840635387,
+22.022889433802206,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001739.png"
+},
+"1740": {
+"r": [
+252.36357507033858,
+647.9986165753832,
+70.96072736254155,
+22.609155773520882,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001740.png"
+},
+"1741": {
+"r": [
+255.60030473157184,
+645.1498256468169,
+72.18429094501661,
+22.84366230940835,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_E_001741.png"
+}
+},
+"J": {
+"2033": {
+"r": [
+384.9460924038481,
+650.5286182106822,
+115.0,
+35.0,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002033.png"
+},
+"2034": {
+"r": [
+386.3495883006928,
+648.4640124999744,
+115.0,
+35.599999999999994,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002034.png"
+},
+"2035": {
+"r": [
+387.1812298978671,
+647.3247016177083,
+115.0,
+35.239999999999995,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002035.png"
+},
+"2036": {
+"r": [
+387.8223733304445,
+645.2885661952344,
+115.0,
+35.096,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002036.png"
+},
+"2037": {
+"r": [
+388.0653198092004,
+645.4154564358762,
+115.0,
+35.6384,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002037.png"
+},
+"2038": {
+"r": [
+388.57250392014083,
+642.052931351282,
+115.0,
+34.65536,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002038.png"
+},
+"2039": {
+"r": [
+388.82726437782503,
+640.5499975734124,
+115.0,
+34.862144,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002039.png"
+},
+"2040": {
+"r": [
+390.4533972768006,
+639.9978368327327,
+114.39999999999999,
+34.9448576,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002040.png"
+},
+"2041": {
+"r": [
+391.5088903470625,
+639.255009022597,
+114.16,
+34.37794304,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002041.png"
+},
+"2042": {
+"r": [
+391.36010332172765,
+639.1690952202432,
+114.064,
+34.151177216,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002042.png"
+},
+"2043": {
+"r": [
+393.672105285051,
+638.6186349339754,
+114.0256,
+34.6604708864,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002043.png"
+},
+"2044": {
+"r": [
+394.8837017468047,
+638.7820022591669,
+113.41024,
+34.86418835456,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002044.png"
+},
+"2045": {
+"r": [
+396.12231605997954,
+638.1331316352588,
+113.164096,
+34.945675341824,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002045.png"
+},
+"2046": {
+"r": [
+398.38475206017085,
+639.005392365946,
+113.0656384,
+34.9782701367296,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002046.png"
+},
+"2047": {
+"r": [
+397.49397080904396,
+639.3053990736171,
+113.02625536,
+34.99130805469184,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002047.png"
+},
+"2048": {
+"r": [
+398.28279429787324,
+639.1460604193961,
+112.410502144,
+34.396523221876734,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002048.png"
+},
+"2049": {
+"r": [
+400.41579679222593,
+640.6538618016909,
+112.16420085760001,
+34.1586092887507,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002049.png"
+},
+"2050": {
+"r": [
+400.894044630086,
+640.2212955543248,
+112.06568034304001,
+34.06344371550028,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002050.png"
+},
+"2051": {
+"r": [
+400.7217565130949,
+640.8201202720753,
+112.626272137216,
+34.025377486200114,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002051.png"
+},
+"2052": {
+"r": [
+384.60936140264056,
+650.3882724634684,
+114.0505088548864,
+35.210150994480045,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002052.png"
+},
+"2053": {
+"r": [
+385.7310304065625,
+648.4861684960808,
+114.62020354195457,
+35.68406039779202,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002053.png"
+},
+"2054": {
+"r": [
+387.85338032266856,
+646.4773104615315,
+114.84808141678184,
+35.27362415911681,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002054.png"
+},
+"2055": {
+"r": [
+387.0955481245421,
+646.640411624234,
+114.93923256671275,
+35.10944966364672,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002055.png"
+},
+"2056": {
+"r": [
+388.4132414490736,
+644.7484639426739,
+115.57569302668509,
+35.04377986545869,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002056.png"
+},
+"2057": {
+"r": [
+388.85222764146596,
+642.0020436870079,
+115.23027721067405,
+34.417511946183474,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002057.png"
+},
+"2058": {
+"r": [
+389.91682206561774,
+640.3044855493346,
+115.09211088426963,
+34.76700477847339,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002058.png"
+},
+"2059": {
+"r": [
+390.48748593065613,
+639.1281914016653,
+115.03684435370786,
+34.30680191138936,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002059.png"
+},
+"2060": {
+"r": [
+390.19951970602466,
+639.4063229237012,
+114.41473774148314,
+34.722720764555746,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002060.png"
+},
+"2061": {
+"r": [
+392.14804787377676,
+638.6883661596017,
+114.16589509659325,
+34.2890883058223,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002061.png"
+},
+"2062": {
+"r": [
+393.062643638805,
+638.2997586853627,
+113.4663580386373,
+34.71563532232892,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002062.png"
+},
+"2063": {
+"r": [
+393.94904490050465,
+638.5276266099171,
+113.18654321545492,
+34.88625412893157,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002063.png"
+},
+"2064": {
+"r": [
+396.63658062110187,
+638.5784442706242,
+113.67461728618196,
+34.354501651572626,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002064.png"
+},
+"2065": {
+"r": [
+396.4005575702266,
+638.8695952284944,
+113.26984691447278,
+34.14180066062905,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002065.png"
+},
+"2066": {
+"r": [
+399.3801535960183,
+638.7094689973012,
+113.70793876578911,
+34.65672026425162,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002066.png"
+},
+"2067": {
+"r": [
+398.22822758450906,
+639.2749873217259,
+113.28317550631564,
+34.26268810570065,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002067.png"
+},
+"2068": {
+"r": [
+398.94708488031324,
+640.8880712352327,
+113.11327020252625,
+34.70507524228026,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002068.png"
+},
+"2069": {
+"r": [
+404.37975638428526,
+643.8774747564162,
+112.44530808101051,
+33.6820300969121,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002069.png"
+},
+"2070": {
+"r": [
+404.63157368068767,
+643.795522328564,
+112.1781232324042,
+33.87281203876484,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_J_002070.png"
+}
+},
+"C": {
+"861": {
+"r": [
+391.3,
+333.0,
+149.0,
+52.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000861.png"
+},
+"862": {
+"r": [
+391.78,
+331.2,
+149.0,
+52.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000862.png"
+},
+"863": {
+"r": [
+391.46799999999996,
+331.12,
+149.0,
+52.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000863.png"
+},
+"864": {
+"r": [
+391.6808,
+330.072,
+149.0,
+52.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000864.png"
+},
+"865": {
+"r": [
+391.70848,
+328.4432,
+149.6,
+52.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000865.png"
+},
+"866": {
+"r": [
+391.58508800000004,
+326.96592,
+149.24,
+52.599999999999994,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000866.png"
+},
+"867": {
+"r": [
+391.6950528000001,
+325.179552,
+150.296,
+52.239999999999995,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000867.png"
+},
+"868": {
+"r": [
+391.9946316800001,
+325.2477312,
+150.7184,
+52.696,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000868.png"
+},
+"869": {
+"r": [
+391.5278190080001,
+323.24463871999995,
+150.28736,
+53.4784,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000869.png"
+},
+"870": {
+"r": [
+392.4891074048001,
+321.3251832319999,
+150.714944,
+53.19136,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000870.png"
+},
+"871": {
+"r": [
+391.9224308428801,
+319.3864699391999,
+150.8859776,
+53.676544,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000871.png"
+},
+"872": {
+"r": [
+392.2850450657281,
+317.2084259635199,
+150.95439104,
+53.270617599999994,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000872.png"
+},
+"873": {
+"r": [
+392.64366166343694,
+317.49567317811193,
+151.58175641600002,
+53.108247039999995,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000873.png"
+},
+"874": {
+"r": [
+392.4352508476622,
+316.00565094686715,
+151.83270256640003,
+53.643298816,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000874.png"
+},
+"875": {
+"r": [
+392.6607720484373,
+314.6466893841203,
+151.93308102656002,
+53.8573195264,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000875.png"
+},
+"876": {
+"r": [
+392.5563118449984,
+312.5453331568722,
+152.573232410624,
+53.34292781056,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000876.png"
+},
+"877": {
+"r": [
+392.6777265533734,
+310.2701277046833,
+152.8292929642496,
+53.737171124224,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000877.png"
+},
+"878": {
+"r": [
+392.70421171057376,
+310.299247747034,
+152.93171718569982,
+53.894868449689596,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000878.png"
+},
+"879": {
+"r": [
+393.0815573377641,
+308.97441709790996,
+153.57268687427992,
+54.55794737987584,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000879.png"
+},
+"880": {
+"r": [
+393.0925465272263,
+306.8425976386218,
+153.82907474971196,
+54.82317895195034,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000880.png"
+},
+"881": {
+"r": [
+392.65297276616286,
+304.8287375351234,
+153.9316298998848,
+54.92927158078014,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000881.png"
+},
+"882": {
+"r": [
+393.35076159962847,
+303.2265141018542,
+154.57265195995393,
+54.37170863231206,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000882.png"
+},
+"883": {
+"r": [
+393.1540481357493,
+303.2076170934246,
+154.82906078398156,
+54.74868345292482,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000883.png"
+},
+"884": {
+"r": [
+393.6898653518384,
+301.57325370897956,
+155.53162431359263,
+54.899473381169926,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000884.png"
+},
+"885": {
+"r": [
+394.03289379925855,
+299.74342560655765,
+155.81264972543704,
+54.95978935246797,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_C_000885.png"
+}
+},
+"G": {
+"1831": {
+"r": [
+390.27885655120997,
+682.5310094603645,
+107.0,
+38.0,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001831.png"
+},
+"1832": {
+"r": [
+391.0450275250937,
+682.1972714710455,
+107.0,
+38.0,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001832.png"
+},
+"1833": {
+"r": [
+390.7273020721716,
+682.5314482846968,
+107.0,
+38.6,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001833.png"
+},
+"1834": {
+"r": [
+390.74083927538777,
+682.8231346352567,
+107.0,
+38.24,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001834.png"
+},
+"1835": {
+"r": [
+389.9340190599426,
+682.6733846522449,
+107.0,
+38.096000000000004,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001835.png"
+},
+"1836": {
+"r": [
+390.64250261884575,
+682.3873282013028,
+107.0,
+38.0384,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001836.png"
+},
+"1837": {
+"r": [
+390.28765122678124,
+682.692568938159,
+107.0,
+38.61536,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001837.png"
+},
+"1838": {
+"r": [
+390.25609645693913,
+682.4443520372674,
+107.0,
+38.846144,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001838.png"
+},
+"1839": {
+"r": [
+390.44704039721546,
+682.5172618514313,
+107.0,
+38.9384576,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001839.png"
+},
+"1840": {
+"r": [
+390.76544188032403,
+682.644509985396,
+107.0,
+38.97538304,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001840.png"
+},
+"1841": {
+"r": [
+390.65837777435814,
+682.7708349667008,
+107.6,
+38.990153215999996,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001841.png"
+},
+"1842": {
+"r": [
+390.75463179235607,
+682.8544072843696,
+107.84,
+38.9960612864,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001842.png"
+},
+"1843": {
+"r": [
+390.7566956245213,
+682.9128955250509,
+107.936,
+38.99842451456,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001843.png"
+},
+"1844": {
+"r": [
+390.61577212248596,
+682.956560886426,
+107.9744,
+38.999369805824,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001844.png"
+},
+"1845": {
+"r": [
+390.3544664618024,
+682.9914234719632,
+107.98976,
+38.999747922329604,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001845.png"
+},
+"1846": {
+"r": [
+390.0070976720474,
+683.0210410774789,
+107.995904,
+38.99989916893184,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001846.png"
+},
+"1847": {
+"r": [
+390.6016041702278,
+683.0039064038701,
+107.9983616,
+38.99995966757274,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001847.png"
+},
+"1848": {
+"r": [
+390.7599730584019,
+683.0023458388581,
+107.99934464,
+38.999983867029094,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001848.png"
+},
+"1849": {
+"r": [
+390.6557753001716,
+683.0101312132758,
+107.999737856,
+38.99999354681164,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001849.png"
+},
+"1850": {
+"r": [
+390.3936818634752,
+683.0235259438697,
+107.99989514239999,
+38.999997418724654,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001850.png"
+},
+"1851": {
+"r": [
+390.5362350448013,
+683.0184764434496,
+108.59995805695999,
+38.99999896748986,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001851.png"
+},
+"1852": {
+"r": [
+390.38203337054756,
+683.0259152130135,
+108.83998322278399,
+38.99999958699594,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001852.png"
+},
+"1853": {
+"r": [
+390.85481866890916,
+683.5061739598052,
+108.93599328911358,
+38.39999983479838,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001853.png"
+},
+"1854": {
+"r": [
+390.59225096901986,
+683.7180834616726,
+108.97439731564543,
+38.75999993391935,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001854.png"
+},
+"1855": {
+"r": [
+390.8294343553076,
+683.1873860828467,
+108.98975892625816,
+38.90399997356774,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001855.png"
+},
+"1856": {
+"r": [
+390.3878052801383,
+683.0386000635752,
+108.99590357050326,
+38.9615999894271,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001856.png"
+},
+"1857": {
+"r": [
+390.55045203795737,
+683.4887894339482,
+108.99836142820129,
+38.38463999577084,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001857.png"
+},
+"1858": {
+"r": [
+390.54625128208096,
+683.6863139612625,
+109.59934457128051,
+38.75385599830834,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001858.png"
+},
+"1859": {
+"r": [
+390.3769398246811,
+683.1807260499214,
+109.2397378285122,
+38.90154239932333,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001859.png"
+},
+"1860": {
+"r": [
+390.00995051819507,
+684.037741114127,
+109.69589513140488,
+38.960616959729336,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001860.png"
+},
+"1861": {
+"r": [
+390.0221486383226,
+683.5999822013732,
+109.87835805256196,
+38.984246783891734,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001861.png"
+},
+"1862": {
+"r": [
+390.1616808580233,
+683.8556835035095,
+109.95134322102479,
+39.59369871355669,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001862.png"
+},
+"1863": {
+"r": [
+390.29392426789525,
+684.1165415259421,
+109.98053728840992,
+39.237479485422675,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001863.png"
+},
+"1864": {
+"r": [
+390.375231356543,
+683.9164116827114,
+109.99221491536397,
+39.09499179416907,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001864.png"
+},
+"1865": {
+"r": [
+389.92527652945694,
+683.6754855746276,
+110.59688596614558,
+39.037996717667625,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001865.png"
+},
+"1866": {
+"r": [
+390.136988731229,
+683.9533260517736,
+110.23875438645823,
+39.61519868706705,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001866.png"
+},
+"1867": {
+"r": [
+389.5313741856818,
+683.7288169537508,
+110.69550175458329,
+39.84607947482682,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001867.png"
+},
+"1868": {
+"r": [
+390.05129264572014,
+683.7866468131501,
+110.87820070183332,
+39.93843178993073,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001868.png"
+},
+"1869": {
+"r": [
+390.0771675920039,
+683.9262756811199,
+110.95128028073333,
+39.97537271597229,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001869.png"
+},
+"1870": {
+"r": [
+389.738489839168,
+684.0624934627402,
+110.98051211229333,
+39.99014908638892,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001870.png"
+},
+"1871": {
+"r": [
+389.6533548620864,
+684.1538592443578,
+111.59220484491733,
+39.996059634555564,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001871.png"
+},
+"1872": {
+"r": [
+389.6694835156533,
+684.2116600421402,
+111.23688193796693,
+39.998423853822224,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001872.png"
+},
+"1873": {
+"r": [
+389.56617794711696,
+684.2536402778007,
+111.69475277518677,
+39.99936954152889,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001873.png"
+},
+"1874": {
+"r": [
+389.47898326895864,
+684.2808751794222,
+111.27790111007471,
+39.99974781661156,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001874.png"
+},
+"1875": {
+"r": [
+389.27671374090636,
+684.3041418003161,
+111.71116044402989,
+39.99989912664462,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001875.png"
+},
+"1876": {
+"r": [
+389.6148758738428,
+684.2981905357565,
+111.88446417761196,
+39.99995965065785,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001876.png"
+},
+"1877": {
+"r": [
+389.12242062878784,
+684.325040387394,
+111.95378567104478,
+39.99998386026314,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001877.png"
+},
+"1878": {
+"r": [
+389.5678366718538,
+684.3088260809853,
+112.58151426841792,
+39.99999354410526,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001878.png"
+},
+"1879": {
+"r": [
+389.5120327457463,
+684.3132118932941,
+112.23260570736717,
+39.999997417642106,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001879.png"
+},
+"1880": {
+"r": [
+389.0133089982738,
+685.3371126225545,
+112.69304228294686,
+39.99999896705684,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001880.png"
+},
+"1881": {
+"r": [
+388.74664375019375,
+684.9490801743337,
+112.87721691317874,
+39.99999958682274,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001881.png"
+},
+"1882": {
+"r": [
+388.9967592654395,
+684.6983551184392,
+113.55088676527149,
+39.999999834729095,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001882.png"
+},
+"1883": {
+"r": [
+388.95121717154433,
+684.5564605470884,
+113.82035470610859,
+39.99999993389164,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001883.png"
+},
+"1884": {
+"r": [
+388.9855144254808,
+684.4686332961828,
+113.32814188244343,
+39.999999973556655,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001884.png"
+},
+"1885": {
+"r": [
+389.0107598789645,
+684.4157336673188,
+113.73125675297737,
+39.99999998942266,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001885.png"
+},
+"1886": {
+"r": [
+388.68992757884524,
+684.8991395533094,
+113.89250270119095,
+40.59999999576907,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001886.png"
+},
+"1887": {
+"r": [
+388.9980637913039,
+685.2674204765376,
+113.95700108047637,
+40.239999998307624,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001887.png"
+},
+"1888": {
+"r": [
+388.60647518485416,
+685.1532156125161,
+113.98280043219054,
+40.095999999323055,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001888.png"
+},
+"1889": {
+"r": [
+388.80213363710857,
+685.4222308741403,
+113.99312017287622,
+40.63839999972922,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001889.png"
+},
+"1890": {
+"r": [
+388.30632644545614,
+685.1523769371,
+113.99724806915049,
+40.85535999989169,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001890.png"
+},
+"1891": {
+"r": [
+388.42039886134233,
+685.1896626492548,
+113.99889922766019,
+40.94214399995667,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001891.png"
+},
+"1892": {
+"r": [
+388.39371260494426,
+685.3030536923679,
+114.59955969106409,
+40.976857599982665,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001892.png"
+},
+"1893": {
+"r": [
+387.7402198536823,
+685.4336686698816,
+114.83982387642564,
+40.99074303999306,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001893.png"
+},
+"1894": {
+"r": [
+388.4917999923734,
+685.4760019297124,
+114.93592955057025,
+40.996297215997224,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001894.png"
+},
+"1895": {
+"r": [
+388.00155056248644,
+685.5480549634332,
+114.9743718202281,
+40.998518886398884,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001895.png"
+},
+"1896": {
+"r": [
+387.73054026651715,
+685.5925001131284,
+114.98974872809124,
+40.99940755455955,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001896.png"
+},
+"1897": {
+"r": [
+388.0767154838078,
+685.5978427820363,
+115.5958994912365,
+40.999763021823824,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001897.png"
+},
+"1898": {
+"r": [
+387.7486359013172,
+685.6247971707642,
+115.23835979649459,
+40.99990520872953,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001898.png"
+},
+"1899": {
+"r": [
+387.8369978934255,
+685.6286595875094,
+115.69534391859784,
+40.99996208349181,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001899.png"
+},
+"1900": {
+"r": [
+387.8079469802697,
+686.6355697992411,
+115.87813756743913,
+40.999984833396724,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001900.png"
+},
+"1901": {
+"r": [
+387.45684924508856,
+686.2533546843705,
+115.95125502697564,
+40.99999393335869,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001901.png"
+},
+"1902": {
+"r": [
+387.4117332625341,
+686.5172830654556,
+116.58050201079027,
+41.59999757334347,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001902.png"
+},
+"1903": {
+"r": [
+387.4446896358204,
+686.2726423092172,
+116.23220080431611,
+41.83999902933739,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001903.png"
+},
+"1904": {
+"r": [
+387.3660553379907,
+686.3703851666003,
+116.69288032172645,
+41.93599961173496,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001904.png"
+},
+"1905": {
+"r": [
+387.29949305837204,
+686.5259693082464,
+116.27715212869057,
+41.974399844693984,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001905.png"
+},
+"1906": {
+"r": [
+387.1119358249964,
+686.6642016672488,
+116.71086085147624,
+41.989759937877594,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001906.png"
+},
+"1907": {
+"r": [
+386.9603349866298,
+686.7642209818005,
+117.4843443405905,
+41.99590397515104,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_G_001907.png"
+}
+},
+"F": {
+"1798": {
+"r": [
+136.29807321892747,
+687.9292474855345,
+82.0,
+26.0,
+19.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001798.png"
+},
+"1799": {
+"r": [
+138.50337914113214,
+688.9380747317344,
+81.4,
+25.4,
+20.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001799.png"
+},
+"1800": {
+"r": [
+140.08639385819944,
+689.5337531405517,
+81.16,
+25.759999999999998,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001800.png"
+},
+"1801": {
+"r": [
+140.11172172633565,
+689.3863214253456,
+81.66399999999999,
+25.304000000000002,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001801.png"
+},
+"1802": {
+"r": [
+142.15973207208833,
+689.5897434934536,
+81.2656,
+25.1216,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001802.png"
+},
+"1803": {
+"r": [
+144.14925578641615,
+688.7372887561431,
+81.10624000000001,
+25.04864,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001803.png"
+},
+"1804": {
+"r": [
+144.97718604975256,
+686.4005346821184,
+81.642496,
+24.419455999999997,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001804.png"
+},
+"1805": {
+"r": [
+145.28291395008654,
+682.663125408366,
+81.2569984,
+24.7677824,
+20.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001805.png"
+},
+"1806": {
+"r": [
+145.16439681321773,
+682.2810748388629,
+81.10279936,
+24.307112959999998,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001806.png"
+},
+"1807": {
+"r": [
+147.16561261146833,
+678.0693118441567,
+81.04111974400001,
+24.122845184,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001807.png"
+},
+"1808": {
+"r": [
+147.46335434457256,
+673.9137218964527,
+81.01644789760002,
+24.049138073599998,
+21.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001808.png"
+},
+"1809": {
+"r": [
+148.21348363123434,
+671.5662640084021,
+81.00657915904,
+24.019655229439998,
+21.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001809.png"
+},
+"1810": {
+"r": [
+148.39539293723266,
+671.0952553571815,
+80.402631663616,
+24.007862091775998,
+21.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001810.png"
+},
+"1811": {
+"r": [
+147.98844533024064,
+671.1340783952827,
+80.1610526654464,
+23.403144836710396,
+21.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001811.png"
+},
+"1812": {
+"r": [
+149.75477494496576,
+673.9324894412013,
+80.06442106617857,
+23.76125793468416,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001812.png"
+},
+"1813": {
+"r": [
+152.5390081847742,
+679.7296290608448,
+80.02576842647143,
+23.904503173873664,
+18.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001813.png"
+},
+"1814": {
+"r": [
+155.69368828426315,
+685.3068003790021,
+78.81030737058856,
+24.561801269549466,
+15.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001814.png"
+},
+"1815": {
+"r": [
+156.62687480990954,
+686.5276551782183,
+77.72412294823542,
+24.224720507819786,
+13.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001815.png"
+},
+"1816": {
+"r": [
+156.45679022112057,
+686.2240450576469,
+76.68964917929418,
+24.689888203127914,
+13.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001816.png"
+},
+"1817": {
+"r": [
+157.36040550690444,
+684.2091446854768,
+76.87585967171768,
+24.275955281251164,
+15.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001817.png"
+},
+"1818": {
+"r": [
+157.01831654126408,
+680.1903216494568,
+76.95034386868707,
+24.110382112500467,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001818.png"
+},
+"1819": {
+"r": [
+158.0551815506538,
+677.9629524613661,
+76.98013754747483,
+24.044152845000184,
+16.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001819.png"
+},
+"1820": {
+"r": [
+160.14109402491235,
+677.9228056532389,
+76.39205501898994,
+24.017661138000072,
+13.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001820.png"
+},
+"1821": {
+"r": [
+160.44010134753083,
+678.6779217862315,
+76.15682200759598,
+24.00706445520003,
+13.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001821.png"
+},
+"1822": {
+"r": [
+159.34519781087417,
+677.7996147831817,
+76.0627288030384,
+24.00282578208001,
+13.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001822.png"
+},
+"1823": {
+"r": [
+158.02431003701577,
+676.0550600847293,
+76.62509152121535,
+24.001130312832004,
+15.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001823.png"
+},
+"1824": {
+"r": [
+158.7172408570446,
+675.4046006885136,
+76.85003660848614,
+24.000452125132803,
+15.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001824.png"
+},
+"1825": {
+"r": [
+161.03589342044182,
+677.033991699642,
+76.94001464339445,
+24.60018085005312,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001825.png"
+},
+"1826": {
+"r": [
+160.95072379955428,
+676.7156988612006,
+76.97600585735778,
+24.24007234002125,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001826.png"
+},
+"1827": {
+"r": [
+162.65849945943708,
+678.653353784994,
+76.9904023429431,
+24.0960289360085,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001827.png"
+},
+"1828": {
+"r": [
+164.40428944298074,
+677.7860634081507,
+76.99616093717724,
+24.038411574403398,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001828.png"
+},
+"1829": {
+"r": [
+164.81377856854328,
+676.5319328521327,
+76.99846437487089,
+24.61536462976136,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001829.png"
+},
+"1830": {
+"r": [
+166.20332633576186,
+676.1547576126953,
+76.99938574994835,
+24.246145851904544,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_F_001830.png"
+}
+},
+"H": {
+"1908": {
+"r": [
+386.5417098532714,
+650.6122422572787,
+120.0,
+37.0,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001908.png"
+},
+"1909": {
+"r": [
+387.4280597759664,
+648.4932817354148,
+120.0,
+37.6,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001909.png"
+},
+"1910": {
+"r": [
+389.04846916393655,
+646.431364316605,
+120.0,
+37.24,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001910.png"
+},
+"1911": {
+"r": [
+388.854766258155,
+646.7207006165194,
+120.0,
+37.096000000000004,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001911.png"
+},
+"1912": {
+"r": [
+389.51217718372845,
+644.3170494620571,
+120.6,
+36.4384,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001912.png"
+},
+"1913": {
+"r": [
+390.4328436899445,
+642.2689451559552,
+120.24000000000001,
+36.17536,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001913.png"
+},
+"1914": {
+"r": [
+390.8433737726408,
+640.2598542067984,
+120.096,
+36.670144,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001914.png"
+},
+"1915": {
+"r": [
+391.99958405810696,
+639.1367723138026,
+120.0384,
+36.2680576,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001915.png"
+},
+"1916": {
+"r": [
+392.60160453299306,
+639.0547729438783,
+120.01536,
+36.107223039999994,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001916.png"
+},
+"1917": {
+"r": [
+393.9598661946494,
+638.9399986809997,
+120.006144,
+36.04288921599999,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001917.png"
+},
+"1918": {
+"r": [
+394.82340997212236,
+638.3088696752503,
+120.00245760000001,
+36.6171556864,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001918.png"
+},
+"1919": {
+"r": [
+395.82883270241314,
+638.0560863094443,
+119.40098304,
+36.24686227456,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001919.png"
+},
+"1920": {
+"r": [
+398.3868094459091,
+638.7609080876057,
+119.16039321599999,
+36.098744909824,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001920.png"
+},
+"1921": {
+"r": [
+398.7020051261787,
+638.8957703444437,
+119.6641572864,
+36.0394979639296,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001921.png"
+},
+"1922": {
+"r": [
+401.3053095708627,
+638.2059120478167,
+119.86566291456,
+36.01579918557184,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001922.png"
+},
+"1923": {
+"r": [
+400.7613508903106,
+639.5245645406608,
+118.746265165824,
+36.006319674228735,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001923.png"
+},
+"1924": {
+"r": [
+401.5005528149844,
+640.930858361808,
+118.2985060663296,
+35.4025278696915,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001924.png"
+},
+"1925": {
+"r": [
+407.281809558473,
+643.7880353885713,
+118.11940242653183,
+35.1610111478766,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001925.png"
+},
+"1926": {
+"r": [
+406.61133147939535,
+643.7811884434025,
+118.04776097061273,
+35.06440445915064,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001926.png"
+},
+"1927": {
+"r": [
+411.75211958117166,
+645.8716166093454,
+116.81910438824508,
+34.425761783660256,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001927.png"
+},
+"1928": {
+"r": [
+411.9834152169735,
+644.6208457581984,
+116.32764175529803,
+34.7703047134641,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001928.png"
+},
+"1929": {
+"r": [
+412.6877221474096,
+641.7681775593671,
+116.13105670211921,
+35.508121885385634,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001929.png"
+},
+"1930": {
+"r": [
+414.1723244955516,
+639.4104626829062,
+115.45242268084769,
+35.20324875415425,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001930.png"
+},
+"1931": {
+"r": [
+414.46663085235855,
+639.6339707634271,
+115.18096907233908,
+35.081299501661704,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001931.png"
+},
+"1932": {
+"r": [
+416.0902922678513,
+638.7920399296216,
+114.47238762893562,
+35.03251980066468,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001932.png"
+},
+"1933": {
+"r": [
+416.9962069049627,
+638.7336144377568,
+111.78895505157425,
+35.61300792026587,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001933.png"
+},
+"1934": {
+"r": [
+418.28856003927126,
+640.3505956444484,
+108.9155820206297,
+35.84520316810635,
+5.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001934.png"
+},
+"1935": {
+"r": [
+417.5676730633258,
+640.5002599349336,
+105.36623280825188,
+35.93808126724254,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001935.png"
+},
+"1936": {
+"r": [
+417.8008432743572,
+640.7120906530632,
+103.94649312330075,
+35.975232506897015,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001936.png"
+},
+"1937": {
+"r": [
+417.84371029277224,
+641.8730922338892,
+102.17859724932029,
+35.990093002758805,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001937.png"
+},
+"1938": {
+"r": [
+418.4212078888612,
+642.0988365708886,
+100.27143889972811,
+36.59603720110352,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001938.png"
+},
+"1939": {
+"r": [
+420.03329552254934,
+641.8732330824079,
+98.30857555989124,
+36.838414880441405,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001939.png"
+},
+"1940": {
+"r": [
+420.9794575775038,
+642.9802694234896,
+95.12343022395649,
+36.93536595217656,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001940.png"
+},
+"1941": {
+"r": [
+420.96795508333,
+642.7206659441166,
+94.4493720895826,
+36.97414638087062,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001941.png"
+},
+"1942": {
+"r": [
+422.9294589415433,
+644.1382772270066,
+92.97974883583304,
+37.589658552348254,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001942.png"
+},
+"1943": {
+"r": [
+425.9048417722519,
+646.1359188190817,
+90.59189953433321,
+37.2358634209393,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001943.png"
+},
+"1944": {
+"r": [
+429.1196824955826,
+649.5059896583497,
+89.03675981373328,
+37.69434536837572,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001944.png"
+},
+"1945": {
+"r": [
+431.41550309722106,
+651.9865141093469,
+86.61470392549332,
+37.877738147350286,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001945.png"
+},
+"1946": {
+"r": [
+431.8239453183596,
+651.6666091902044,
+85.04588157019732,
+37.951095258940114,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001946.png"
+},
+"1947": {
+"r": [
+434.04615150754194,
+652.513675548387,
+81.41835262807894,
+37.98043810357605,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001947.png"
+},
+"1948": {
+"r": [
+436.0946336328677,
+652.5387035673198,
+79.36734105123156,
+38.59217524143042,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001948.png"
+},
+"1949": {
+"r": [
+436.37775553932966,
+651.6818342644411,
+77.94693642049262,
+38.23687009657217,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001949.png"
+},
+"1950": {
+"r": [
+437.86471475780087,
+650.2658928482347,
+76.17877456819704,
+38.694748038628866,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001950.png"
+},
+"1951": {
+"r": [
+438.21231482586927,
+649.8935022694614,
+76.07150982727882,
+38.87789921545155,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001951.png"
+},
+"1952": {
+"r": [
+440.46166868100977,
+649.7820644194343,
+74.22860393091153,
+38.95115968618062,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001952.png"
+},
+"1953": {
+"r": [
+441.11514733488826,
+651.8277901297486,
+71.69144157236461,
+38.98046387447225,
+-3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001953.png"
+},
+"1954": {
+"r": [
+442.0248056366238,
+654.5715008491462,
+68.27657662894585,
+38.392185549788906,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001954.png"
+},
+"1955": {
+"r": [
+443.18273621536474,
+657.6040668915343,
+64.51063065157834,
+38.156874219915565,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001955.png"
+},
+"1956": {
+"r": [
+443.20170787823133,
+657.2206444897664,
+63.604252260631334,
+38.06274968796623,
+-3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001956.png"
+},
+"1957": {
+"r": [
+444.17012483512536,
+659.8366409465784,
+61.441700904252535,
+38.0250998751865,
+-4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001957.png"
+},
+"1958": {
+"r": [
+443.9618345938293,
+661.8824376881876,
+58.77668036170101,
+37.4100399500746,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001958.png"
+},
+"1959": {
+"r": [
+443.9337707670087,
+662.9914012266414,
+57.11067214468041,
+37.76401598002984,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001959.png"
+},
+"1960": {
+"r": [
+442.98474908898436,
+663.0587223756861,
+53.44426885787216,
+37.90560639201193,
+-3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_H_001960.png"
+}
+},
+"A": {
+"776": {
+"r": [
+393.7174454556096,
+664.4981785390287,
+127.0,
+41.0,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000776.png"
+},
+"777": {
+"r": [
+393.52177986374477,
+664.20254962583,
+127.6,
+41.6,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000777.png"
+},
+"778": {
+"r": [
+393.56610183185995,
+664.1223647966755,
+127.84,
+41.239999999999995,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000778.png"
+},
+"779": {
+"r": [
+392.5392987297732,
+664.2326620925303,
+127.936,
+41.696,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000779.png"
+},
+"780": {
+"r": [
+392.2712685107957,
+663.748682357249,
+128.5744,
+41.8784,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000780.png"
+},
+"781": {
+"r": [
+391.8967064189116,
+663.6444530858134,
+128.82976,
+41.95136,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000781.png"
+},
+"782": {
+"r": [
+391.72645049660787,
+663.6539356169947,
+129.531904,
+41.980544,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000782.png"
+},
+"783": {
+"r": [
+392.04602882814197,
+663.6814522467008,
+129.8127616,
+41.992217600000004,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000783.png"
+},
+"784": {
+"r": [
+391.40662119672106,
+663.7241452311429,
+129.92510464,
+41.996887040000004,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000784.png"
+},
+"785": {
+"r": [
+391.0991799623902,
+664.2531772580097,
+129.970041856,
+42.598754816,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000785.png"
+},
+"786": {
+"r": [
+390.43480086010607,
+664.1807803296517,
+130.5880167424,
+42.839501926400004,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000786.png"
+},
+"787": {
+"r": [
+390.0111646231795,
+664.3785623116165,
+130.83520669696,
+42.93580077056001,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000787.png"
+},
+"788": {
+"r": [
+390.50686314683696,
+664.5804559004258,
+130.934082678784,
+42.97432030822401,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000788.png"
+},
+"789": {
+"r": [
+389.96440802549097,
+664.7547776657681,
+131.5736330715136,
+42.98972812328961,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000789.png"
+},
+"790": {
+"r": [
+389.21427121560896,
+664.3821174576502,
+131.82945322860544,
+43.59589124931584,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000790.png"
+},
+"791": {
+"r": [
+389.1194804150757,
+664.2584990269104,
+131.93178129144218,
+43.238356499726336,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000791.png"
+},
+"792": {
+"r": [
+388.81779930027426,
+663.8310116212423,
+132.57271251657687,
+43.095342599890536,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000792.png"
+},
+"793": {
+"r": [
+388.8275514392826,
+663.9282297246677,
+132.82908500663075,
+43.63813703995621,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000793.png"
+},
+"794": {
+"r": [
+388.279329861242,
+663.5389567892917,
+133.5316340026523,
+43.855254815982484,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000794.png"
+},
+"795": {
+"r": [
+387.78255409489043,
+664.5240219959508,
+133.8126536010609,
+43.94210192639299,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000795.png"
+},
+"796": {
+"r": [
+388.0494734360552,
+664.696962024488,
+133.92506144042437,
+43.376840770557195,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000796.png"
+},
+"797": {
+"r": [
+387.1765396079761,
+664.7444780027204,
+134.57002457616974,
+43.750736308222876,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000797.png"
+},
+"798": {
+"r": [
+387.54298603376117,
+665.139128574862,
+134.2280098304679,
+43.90029452328915,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000798.png"
+},
+"799": {
+"r": [
+387.4502352821652,
+664.5281728788808,
+134.69120393218716,
+43.96011780931566,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000799.png"
+},
+"800": {
+"r": [
+386.6730506485043,
+664.2277218229376,
+134.87648157287487,
+43.98404712372626,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000800.png"
+},
+"801": {
+"r": [
+386.822455503113,
+664.5660270658673,
+135.55059262914995,
+43.39361884949051,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000801.png"
+},
+"802": {
+"r": [
+386.4114317719277,
+664.1829288031585,
+136.42023705165997,
+44.357447539796205,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000802.png"
+},
+"803": {
+"r": [
+385.89066244938454,
+664.4193087820781,
+136.76809482066398,
+44.142979015918485,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000803.png"
+},
+"804": {
+"r": [
+385.98502820838803,
+664.3431096203005,
+136.9072379282656,
+44.0571916063674,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000804.png"
+},
+"805": {
+"r": [
+385.82439338024494,
+664.2134954745297,
+137.56289517130625,
+44.02287664254696,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000805.png"
+},
+"806": {
+"r": [
+380.9256535349165,
+664.6433394365141,
+152.2251580685225,
+45.80915065701878,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000806.png"
+},
+"807": {
+"r": [
+380.9817881549121,
+664.6613715051776,
+158.09006322740902,
+46.52366026280751,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000807.png"
+},
+"808": {
+"r": [
+381.2319124358771,
+664.3848006380816,
+161.0360252909636,
+46.809464105123006,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000808.png"
+},
+"809": {
+"r": [
+380.94956424258885,
+665.0046619601396,
+162.21441011638544,
+46.3237856420492,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000809.png"
+},
+"810": {
+"r": [
+380.77858432469077,
+664.390876432318,
+163.28576404655416,
+46.729514256819684,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000810.png"
+},
+"811": {
+"r": [
+379.71880873205316,
+664.4283337303956,
+163.71430561862167,
+46.89180570272787,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000811.png"
+},
+"812": {
+"r": [
+372.2400683197111,
+665.1130995551504,
+156.08572224744864,
+46.35672228109115,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000812.png"
+},
+"813": {
+"r": [
+372.7756740496021,
+664.9888756283665,
+153.03428889897947,
+46.142688912436455,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000813.png"
+},
+"814": {
+"r": [
+371.8661774784552,
+665.2003079036415,
+151.8137155595918,
+46.65707556497458,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000814.png"
+},
+"815": {
+"r": [
+371.6881355321344,
+665.3415539213447,
+151.92548622383674,
+46.26283022598983,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000815.png"
+},
+"816": {
+"r": [
+370.84837276288886,
+665.0320561929818,
+151.97019448953472,
+46.10513209039593,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000816.png"
+},
+"817": {
+"r": [
+370.5713400607603,
+664.6886594203702,
+151.9880777958139,
+46.04205283615837,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000817.png"
+},
+"818": {
+"r": [
+370.61585042325066,
+664.9195421025656,
+151.99523111832556,
+46.61682113446335,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000818.png"
+},
+"819": {
+"r": [
+370.34684863425184,
+665.1328400101879,
+152.59809244733023,
+46.24672845378534,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000819.png"
+},
+"820": {
+"r": [
+369.3471643582553,
+664.3907260740833,
+152.8392369789321,
+46.69869138151414,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000820.png"
+},
+"821": {
+"r": [
+369.19204051161853,
+664.3974206401493,
+153.53569479157284,
+46.87947655260565,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000821.png"
+},
+"822": {
+"r": [
+368.9168408912209,
+664.5822225508805,
+153.81427791662912,
+46.951790621042264,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000822.png"
+},
+"823": {
+"r": [
+368.31887099401604,
+664.7654177657558,
+153.92571116665164,
+46.980716248416904,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000823.png"
+},
+"824": {
+"r": [
+368.42694900570666,
+664.9042605220557,
+153.97028446666064,
+46.99228649936676,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000824.png"
+},
+"825": {
+"r": [
+367.91853979272645,
+664.9991364267854,
+153.98811378666426,
+46.9969145997467,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000825.png"
+},
+"826": {
+"r": [
+367.0241918569405,
+665.0606900700031,
+153.9952455146657,
+46.99876583989868,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000826.png"
+},
+"827": {
+"r": [
+366.39186213226975,
+665.0994734960857,
+154.59809820586628,
+46.999506335959474,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000827.png"
+},
+"828": {
+"r": [
+366.37417591218764,
+665.123484047796,
+154.8392392823465,
+46.99980253438379,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000828.png"
+},
+"829": {
+"r": [
+366.5082488260265,
+664.6381865772464,
+154.9356957129386,
+47.599921013753516,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000829.png"
+},
+"830": {
+"r": [
+366.14656643268506,
+664.4471265742864,
+155.57427828517544,
+47.23996840550141,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000830.png"
+},
+"831": {
+"r": [
+365.4127065400223,
+664.4725379642582,
+155.2297113140702,
+47.69598736220056,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000831.png"
+},
+"832": {
+"r": [
+364.7656504217615,
+664.9438037549405,
+156.29188452562806,
+47.87839494488023,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000832.png"
+},
+"833": {
+"r": [
+364.71472067773976,
+664.4089708120296,
+156.11675381025123,
+47.951357977952085,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000833.png"
+},
+"834": {
+"r": [
+364.6790844021006,
+665.1610340793549,
+156.64670152410048,
+47.98054319118083,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000834.png"
+},
+"835": {
+"r": [
+364.1756712650267,
+665.1414572529787,
+156.8586806096402,
+47.39221727647233,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_A_000835.png"
+}
+},
+"D": {
+"1634": {
+"r": [
+397.0870485958559,
+641.5106421168355,
+129.0,
+43.0,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001634.png"
+},
+"1635": {
+"r": [
+396.7393381866038,
+641.2205168619926,
+129.6,
+44.2,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001635.png"
+},
+"1636": {
+"r": [
+396.89747232030106,
+641.2337556664805,
+129.84,
+44.68000000000001,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001636.png"
+},
+"1637": {
+"r": [
+396.6184219106631,
+640.7344394964495,
+130.536,
+44.872,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001637.png"
+},
+"1638": {
+"r": [
+396.4752807483365,
+640.6261185166823,
+130.8144,
+44.948800000000006,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001638.png"
+},
+"1639": {
+"r": [
+395.65956387455947,
+640.6634593491037,
+131.52576,
+44.97952000000001,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001639.png"
+},
+"1640": {
+"r": [
+395.7976404362619,
+640.6946896256464,
+131.810304,
+44.991808000000006,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001640.png"
+},
+"1641": {
+"r": [
+395.25202453488725,
+640.7476698823789,
+131.9241216,
+44.996723200000005,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001641.png"
+},
+"1642": {
+"r": [
+395.2278523858115,
+641.7743977760692,
+131.96964864,
+44.99868928000001,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001642.png"
+},
+"1643": {
+"r": [
+394.92345004073815,
+641.9022204874314,
+132.587859456,
+45.599475712,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001643.png"
+},
+"1644": {
+"r": [
+394.4329017298848,
+642.5908192753708,
+133.4351437824,
+45.8397902848,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001644.png"
+},
+"1645": {
+"r": [
+394.037936664349,
+642.747649392007,
+133.77405751295998,
+45.33591611392001,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001645.png"
+},
+"1646": {
+"r": [
+394.4038035230118,
+642.8168193291039,
+133.909623005184,
+45.734366445568,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001646.png"
+},
+"1647": {
+"r": [
+393.60173887825863,
+642.7923841665781,
+134.56384920207358,
+45.2937465782272,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001647.png"
+},
+"1648": {
+"r": [
+393.0151740765099,
+642.840817952787,
+135.42553968082944,
+45.71749863129088,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001648.png"
+},
+"1649": {
+"r": [
+392.26037220666393,
+642.3073474339335,
+136.37021587233178,
+45.88699945251635,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001649.png"
+},
+"1650": {
+"r": [
+391.5803551004253,
+642.1648011793609,
+136.7480863489327,
+45.95479978100654,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001650.png"
+},
+"1651": {
+"r": [
+391.6011729726243,
+642.1321396454734,
+136.8992345395731,
+45.98191991240262,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001651.png"
+},
+"1652": {
+"r": [
+390.9311124587171,
+643.6518097042957,
+136.95969381582924,
+45.39276796496105,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001652.png"
+},
+"1653": {
+"r": [
+390.2369317592048,
+643.4817366996069,
+137.5838775263317,
+45.757107185984424,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001653.png"
+},
+"1654": {
+"r": [
+389.5176706917016,
+644.2522565556565,
+138.43355101053265,
+46.50284287439377,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001654.png"
+},
+"1655": {
+"r": [
+388.4894653081846,
+644.4758409768654,
+139.37342040421305,
+46.80113714975751,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001655.png"
+},
+"1656": {
+"r": [
+388.4309905916365,
+644.3935929082696,
+139.74936816168523,
+46.320454859903,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001656.png"
+},
+"1657": {
+"r": [
+387.6222456242091,
+644.3838273729239,
+139.8997472646741,
+46.728181943961204,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001657.png"
+},
+"1658": {
+"r": [
+386.22512184327184,
+644.3095416948211,
+141.15989890586962,
+46.29127277758448,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001658.png"
+},
+"1659": {
+"r": [
+385.3446055656178,
+644.3291887234296,
+141.66395956234786,
+46.716509111033794,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001659.png"
+},
+"1660": {
+"r": [
+384.3038564396662,
+643.7794346329093,
+141.86558382493916,
+46.88660364441352,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001660.png"
+},
+"1661": {
+"r": [
+384.01781249082836,
+644.1110451077287,
+141.94623352997567,
+47.554641457765406,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001661.png"
+},
+"1662": {
+"r": [
+383.08614410952686,
+643.9978379554706,
+143.17849341199025,
+47.82185658310616,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001662.png"
+},
+"1663": {
+"r": [
+382.68191521186657,
+645.6958452924991,
+143.6713973647961,
+47.32874263324246,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001663.png"
+},
+"1664": {
+"r": [
+381.1179864724811,
+645.7444496849268,
+143.86855894591844,
+47.731497053296984,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001664.png"
+},
+"1665": {
+"r": [
+379.69630222883006,
+645.684788381868,
+145.14742357836738,
+47.29259882131879,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001665.png"
+},
+"1666": {
+"r": [
+379.71154482171744,
+645.6949472710439,
+145.05896943134695,
+47.717039528527515,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001666.png"
+},
+"1667": {
+"r": [
+378.17526181771257,
+646.1525237432455,
+145.62358777253877,
+47.886815811411005,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001667.png"
+},
+"1668": {
+"r": [
+376.67785921004645,
+645.606766924982,
+146.4494351090155,
+47.954726324564405,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001668.png"
+},
+"1669": {
+"r": [
+375.4798936720093,
+645.8498588903607,
+146.7797740436062,
+47.38189052982576,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001669.png"
+},
+"1670": {
+"r": [
+374.1587049025967,
+645.9281325965318,
+146.9119096174425,
+47.752756211930304,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001670.png"
+},
+"1671": {
+"r": [
+374.1397531425673,
+645.3391860810736,
+147.564763846977,
+47.901102484772125,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001671.png"
+},
+"1672": {
+"r": [
+372.8301653354457,
+646.1455375837547,
+148.4259055387908,
+47.96044099390885,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001672.png"
+},
+"1673": {
+"r": [
+370.96165686562244,
+646.698138237616,
+148.77036221551631,
+47.98417639756354,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001673.png"
+},
+"1674": {
+"r": [
+369.4430844038229,
+646.5568844890146,
+148.90814488620651,
+48.59367055902541,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001674.png"
+},
+"1675": {
+"r": [
+367.51996825967166,
+647.0904810583062,
+149.5632579544826,
+48.837468223610166,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001675.png"
+},
+"1676": {
+"r": [
+367.7525142952286,
+646.6423087178787,
+149.82530318179303,
+48.93498728944407,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001676.png"
+},
+"1677": {
+"r": [
+366.05455342310756,
+646.9869825364796,
+149.9301212727172,
+49.57399491577763,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001677.png"
+},
+"1678": {
+"r": [
+364.5955341868132,
+646.8366225580554,
+150.57204850908687,
+49.829597966311056,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001678.png"
+},
+"1679": {
+"r": [
+363.19870472699256,
+647.497488043098,
+151.42881940363475,
+49.33183918652442,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001679.png"
+},
+"1680": {
+"r": [
+361.07469877220865,
+647.8850267881376,
+151.7715277614539,
+48.53273567460977,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001680.png"
+},
+"1681": {
+"r": [
+361.21284012929175,
+647.3307432068532,
+151.90861110458155,
+48.21309426984391,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001681.png"
+},
+"1682": {
+"r": [
+359.07212218485324,
+647.6591525570145,
+152.56344444183262,
+48.085237707937566,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001682.png"
+},
+"1683": {
+"r": [
+357.97733657871385,
+648.2300108032344,
+152.82537777673303,
+48.634095083175026,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001683.png"
+},
+"1684": {
+"r": [
+356.27723842900133,
+648.6122808860947,
+152.9301511106932,
+48.25363803327001,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001684.png"
+},
+"1685": {
+"r": [
+354.6233876168664,
+648.4556404505281,
+153.57206044427727,
+49.301455213308,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001685.png"
+},
+"1686": {
+"r": [
+354.41577535558446,
+648.416323184628,
+153.82882417771089,
+49.7205820853232,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001686.png"
+},
+"1687": {
+"r": [
+352.846027285657,
+648.2992447963696,
+153.93152967108435,
+49.28823283412928,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001687.png"
+},
+"1688": {
+"r": [
+351.365231936266,
+648.2919478048584,
+153.97261186843372,
+49.71529313365171,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001688.png"
+},
+"1689": {
+"r": [
+349.4020817463852,
+648.2052486815624,
+154.5890447473735,
+49.28611725346069,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001689.png"
+},
+"1690": {
+"r": [
+347.5841856020354,
+648.7129690944046,
+154.8356178989494,
+49.11444690138428,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001690.png"
+},
+"1691": {
+"r": [
+346.5738617049343,
+648.9596548347449,
+154.98246137876532,
+48.75176763620707,
+1.0
+],
+"src": "interp",
+"mask": null
+},
+"1692": {
+"r": [
+345.56353780783326,
+649.2063405750853,
+155.12930485858126,
+48.38908837102986,
+1.0
+],
+"src": "interp",
+"mask": null
+},
+"1693": {
+"r": [
+344.55321391073215,
+649.4530263154256,
+155.2761483383972,
+48.02640910585265,
+1.0
+],
+"src": "interp",
+"mask": null
+},
+"1694": {
+"r": [
+343.5428900136311,
+649.6997120557659,
+155.42299181821312,
+47.663729840675444,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001694.png"
+},
+"1695": {
+"r": [
+341.3715860715545,
+649.440163832205,
+155.16919672728525,
+49.06549193627018,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001695.png"
+},
+"1696": {
+"r": [
+341.4093094804846,
+649.7096565758459,
+155.6676786909141,
+49.626196774508074,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001696.png"
+},
+"1697": {
+"r": [
+339.33029298763347,
+649.8953818231906,
+155.86707147636565,
+50.45047870980323,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001697.png"
+},
+"1698": {
+"r": [
+337.81435470174546,
+649.3263087464464,
+155.94682859054626,
+51.380191483921294,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001698.png"
+},
+"1699": {
+"r": [
+336.5415180565558,
+649.405212493604,
+155.9787314362185,
+51.152076593568516,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001699.png"
+},
+"1700": {
+"r": [
+334.9032315198771,
+649.2014602270314,
+155.39149257448742,
+51.0608306374274,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001700.png"
+},
+"1701": {
+"r": [
+335.05682345989885,
+649.5178650489961,
+155.75659702979496,
+50.42433225497096,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001701.png"
+},
+"1702": {
+"r": [
+332.9723616248766,
+649.5141658343658,
+155.902638811918,
+50.769732901988384,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001702.png"
+},
+"1703": {
+"r": [
+331.90020419631776,
+649.8621401764543,
+156.5610555247672,
+50.90789316079535,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001703.png"
+},
+"1704": {
+"r": [
+330.33556472763894,
+650.6851778638136,
+156.2244222099069,
+51.56315726431814,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001704.png"
+},
+"1705": {
+"r": [
+328.8246491759992,
+650.313770084126,
+156.08976888396276,
+51.225262905727256,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001705.png"
+},
+"1706": {
+"r": [
+328.41388499493667,
+650.770748144187,
+156.0359075535851,
+51.0901051622909,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001706.png"
+},
+"1707": {
+"r": [
+328.73948034636373,
+650.9296716674136,
+156.01436302143404,
+51.03604206491636,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001707.png"
+},
+"1708": {
+"r": [
+328.5240491134168,
+650.9565844235153,
+156.00574520857361,
+51.01441682596654,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank017_23d_hair-transplants-start-with-a-cut/m/m_D_001708.png"
+}
+}
+}

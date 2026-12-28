@@ -1,0 +1,148 @@
+{
+ "video": "/home/user/ads-launcher/kaven_batch/videos/rank017_23d_hair-transplants-start-with-a-cut.mp4",
+ "W": 720,
+ "H": 1280,
+ "fps": "30",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": null,
+  "space": null,
+  "primaries": null,
+  "trc": null
+ },
+ "duration": 69.14,
+ "audio": true,
+ "nframes": 2071,
+ "instances": {
+  "A": {
+   "a": 776,
+   "b": 835,
+   "seed": 776,
+   "r": [
+    393.5,
+    662.5,
+    127,
+    41,
+    0
+   ]
+  },
+  "B": {
+   "a": 836,
+   "b": 860,
+   "seed": 837,
+   "r": [
+    390,
+    427,
+    130,
+    42,
+    -1
+   ]
+  },
+  "C": {
+   "a": 861,
+   "b": 885,
+   "seed": 861,
+   "r": [
+    394.5,
+    331,
+    153,
+    50,
+    -1
+   ]
+  },
+  "D": {
+   "a": 1634,
+   "b": 1708,
+   "seed": 1634,
+   "r": [
+    397.5,
+    642,
+    131,
+    42,
+    -1
+   ]
+  },
+  "E": {
+   "a": 1709,
+   "b": 1741,
+   "seed": 1709,
+   "r": [
+    260.5,
+    686,
+    74,
+    27,
+    2
+   ]
+  },
+  "F": {
+   "a": 1798,
+   "b": 1830,
+   "seed": 1798,
+   "r": [
+    135,
+    688,
+    82,
+    23,
+    19
+   ]
+  },
+  "G": {
+   "a": 1831,
+   "b": 1907,
+   "seed": 1831,
+   "r": [
+    391,
+    683,
+    108,
+    37,
+    -1
+   ]
+  },
+  "H": {
+   "a": 1908,
+   "b": 1960,
+   "seed": 1908,
+   "r": [
+    385.5,
+    650,
+    121,
+    36,
+    6
+   ]
+  },
+  "I": {
+   "a": 1961,
+   "b": 2032,
+   "seed": 1961,
+   "r": [
+    388,
+    687,
+    117,
+    39,
+    -1
+   ]
+  },
+  "J": {
+   "a": 2033,
+   "b": 2070,
+   "seed": 2033,
+   "r": [
+    384.7,
+    650,
+    118,
+    36,
+    6
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "A = lightning podium 776-835 (glow knob: clean with kit/fill_glow.py); B = cream-dish podium 836-860; C = same set, closer (jump cut) 861-885; D = turntable with shade swatches 1634-1708 (track.json 1691-1693 set to miss: detector dropped the k ascender there, rects interpolated from 1690/1694); E = barbershop, man holds bottle 1709-1741; F = bathroom, man holds tilted bottle 1798-1830; G = stage-light podium 1831-1907; H = hand-held bottle turning, logo slides off the bottle edge 1908-1960; I = stage-light podium 1961-2032; J = hand-held bottle 2033-2070. Kept: burned-in caption word 'KAVEN' 794-800, all other captions, badges and product text.",
+ "glow": {
+  "A": [
+   "776-835"
+  ]
+ }
+}
