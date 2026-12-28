@@ -1,0 +1,47 @@
+{
+ "video": "kaven_batch/videos/rank018_35d_pov-cap-off.mp4",
+ "W": 720,
+ "H": 1276,
+ "fps": "30",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": "tv",
+  "space": "bt709",
+  "primaries": "bt709",
+  "trc": "bt709"
+ },
+ "duration": 15.69,
+ "audio": true,
+ "nframes": 467,
+ "instances": {
+  "P": {
+   "a": 122,
+   "b": 141,
+   "seed": 132,
+   "r": [
+    331,
+    564,
+    90,
+    27,
+    -3
+   ]
+  },
+  "E": {
+   "a": 436,
+   "b": 466,
+   "seed": 436,
+   "r": [
+    260,
+    684,
+    75,
+    28,
+    3
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "P = gloved product close-up on wood floor; E = end card bottle (caption 'Buy 2, Get 1 FREE' / trykaven.com kept)"
+}
