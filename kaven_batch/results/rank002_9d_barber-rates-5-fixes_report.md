@@ -36,7 +36,7 @@ the bottle's highlights, the "4.6/5" rating and the man in the footage are untou
 - "DENSITY CREAM" and all other product text on the packshot.
 - Other logo appearances (end card, screenshot, clothing, standalone graphic): **none** in this video.
 
-## Method (differs from the standard kit in three ways)
+## Method (differs from the standard kit in two ways)
 
 1. **Constant rects.** The packshot is static, but the tracker jittered by about +-2 degrees. Each instance uses
    constant keyframes at its first and last frame (in `config.json`), refined by `rects.py`. `track.json` was not used.
@@ -45,12 +45,10 @@ the bottle's highlights, the "4.6/5" rating and the man in the footage are untou
    are frozen (0.02). freeze.py gives every frame of a GOP the same cleaned pixels:
    `cleaned_i = cleaned_ref + (1 - A)(original_i - original_ref)`, where A is fill.py's own feathered mask. This also
    removes a letter ghost on the frames where the encoder is still settling a newly appeared overlay (1570, 1699).
-3. **Exact YUV render** (`render_exact.py`, next to freeze.py, used instead of `render.py`). render.py rebuilds the
-   change from 8-bit BGR crops. Here the white letters (luma up to 255) sit on a near-black bottle, so the BGR values
-   clip and the luma change needed (about -230) is beyond what render.py can express. The result was faint letter
-   outlines of up to about 20 levels. freeze.py also stores the exact change of the Y/U/V planes per frame, and
-   render_exact.py adds those directly to the source planes. Same pipeline otherwise: same x264 settings and colour
-   tags, audio copied unchanged, every unedited pixel decoded straight from the source.
+   It writes ordinary o_/c_ edit crops.
+
+Rendered with the kit's updated `render.py` (`klib.apply_edit`), which has no letter outlines on white-on-black
+letters. My earlier custom renderer, written for the same problem, has been removed.
 
 Reproduce with `WD=kaven_batch/work/rank002_9d_barber-rates-5-fixes`. Put the config.json and rects.json from
 `results/work/rank002_9d_barber-rates-5-fixes/` in WD. Do not run `track.py`: there must be no `WD/track.json`. The
@@ -60,7 +58,7 @@ rects in rects.json are final. To rebuild them instead, run `rects.py $WD` after
 python3 kaven_batch/kit/dump.py $WD 1570 2322
 python3 kaven_batch/kit/fill.py $WD 1575 1685 1750 1800 1940 2000 2100 2200 2300
 python3 kaven_batch/results/work/rank002_9d_barber-rates-5-fixes/freeze.py $WD 1570-1679:1575 1680-1698:1685 1699-1799:1750 1800-1919:1800 1920-1971:1940 1972-2039:2000 2040-2159:2100 2160-2279:2200 2280-2322:2300
-python3 kaven_batch/results/work/rank002_9d_barber-rates-5-fixes/render_exact.py $WD kaven_batch/results/rank002_9d_barber-rates-5-fixes.mp4
+python3 kaven_batch/kit/render.py $WD kaven_batch/results/rank002_9d_barber-rates-5-fixes.mp4
 python3 kaven_batch/kit/check.py $WD kaven_batch/results/rank002_9d_barber-rates-5-fixes.mp4 $WD/sheets/final.jpg
 ```
 
@@ -72,15 +70,16 @@ python3 kaven_batch/kit/check.py $WD kaven_batch/results/rank002_9d_barber-rates
   1699, 1702, 1800, 1946, 1971, 1972, 1976, 2040, 2161, 2281 and 2322: no letter remnant or patch edge, even at x4
   contrast.
 - Numbers over all 753 edited frames of the rendered file, inside each wordmark box:
-  - Letter pixels minus background pixels: within +-2.3 levels (source: +165 to +182). Shifting the mask by 3-6 px
+  - Letter pixels minus background pixels: within +-2.4 levels (source: +165 to +182). Shifting the mask by 3-6 px
     gives the same value, so what remains is the bottle's own shading, not letter-shaped.
-  - Mean frame-to-frame change: 0.005-0.009 levels (source: 0.02-0.05). The largest single step is 0.4-0.95 levels at
-    keyframe frames (1680, 1800, 2040), where the source itself jumps 3.5-4.2.
+  - Mean frame-to-frame change: 0.005-0.009 levels (source: 0.02-0.05). The largest single step is 0.4-1.0 levels at
+    keyframe frames (1680, 1800, 2040, 2118), where the source itself jumps 3.5-4.2.
 - `check.py`:
 
 ```
 frames: source 2323  output 2323   audio track: source 96.81s  output 96.81s   (container duration: source 96.92s, output 96.81s - informational)
 outside edits mean |dY|: median 0.51, worst 0.74 at frame 726  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.06, worst 0.13 at frame 1972  (must be < 2.0)
 edited runs (frames / time):
   1570-2322  (1:05.4 - 1:36.8)  753 frames
 RESULT: OK
