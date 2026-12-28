@@ -1,0 +1,95 @@
+{
+ "video": "kaven_batch/videos/rank040_50d_i-cant-breathe-hair-follicle.mp4",
+ "W": 720,
+ "H": 1280,
+ "fps": "24",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": null,
+  "space": null,
+  "primaries": null,
+  "trc": null
+ },
+ "duration": 55.15,
+ "audio": true,
+ "nframes": 1321,
+ "instances": {
+  "A": {
+   "a": 628,
+   "b": 816,
+   "seed": 700,
+   "r": [
+    537,
+    336,
+    118,
+    40,
+    3
+   ]
+  },
+  "V1": {
+   "a": 1195,
+   "b": 1222,
+   "seed": 1210,
+   "r": [
+    502,
+    705,
+    113,
+    33,
+    0
+   ]
+  },
+  "V2": {
+   "a": 1223,
+   "b": 1235,
+   "seed": 1229,
+   "r": [
+    521,
+    714,
+    131,
+    40,
+    0
+   ]
+  },
+  "V3": {
+   "a": 1236,
+   "b": 1258,
+   "seed": 1247,
+   "r": [
+    501,
+    705,
+    114,
+    35,
+    0
+   ]
+  },
+  "EL": {
+   "a": 1259,
+   "b": 1320,
+   "seed": 1259,
+   "r": [
+    271,
+    607.5,
+    62,
+    19,
+    0
+   ]
+  },
+  "ER": {
+   "a": 1259,
+   "b": 1320,
+   "seed": 1259,
+   "r": [
+    425,
+    607.5,
+    62,
+    19,
+    0
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "A = bottle on skin cross-section (628-816); V1/V2/V3 = bottle on vanity next to hair character, three cuts (1195-1222, 1223-1235, 1236-1258); EL/ER = two bottles on end card (1259-1320). Kept: 'kaven' on review cards 1070-1194 (graphic overlay), captions 'Kaven's tinted cream grips', 'get Kaven', end-card 'trykaven.com'."
+}

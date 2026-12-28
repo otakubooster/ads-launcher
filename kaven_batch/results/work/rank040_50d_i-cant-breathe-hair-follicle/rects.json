@@ -1,0 +1,4161 @@
+{
+"V1": {
+"1195": {
+"r": [
+499.8538009503336,
+705.2244982856089,
+113.05169004544,
+34.744236717670404,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001195.png"
+},
+"1196": {
+"r": [
+500.42710980362256,
+704.7731774857216,
+113.1292251136,
+34.360591794176,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001196.png"
+},
+"1197": {
+"r": [
+499.18878688870416,
+705.619496667136,
+113.323062784,
+34.90147948544,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001197.png"
+},
+"1198": {
+"r": [
+499.64032118784013,
+704.77632992256,
+113.80765695999999,
+34.7536987136,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001198.png"
+},
+"1199": {
+"r": [
+500.5147262464001,
+705.6534718976,
+113.51914239999999,
+34.384246784,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001199.png"
+},
+"1200": {
+"r": [
+500.026687744,
+705.3214248959999,
+114.297856,
+34.960616959999996,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001200.png"
+},
+"1201": {
+"r": [
+500.26650624,
+705.69980416,
+114.74464,
+34.9015424,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001201.png"
+},
+"1202": {
+"r": [
+500.2159104,
+704.9099136,
+114.3616,
+34.753856,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001202.png"
+},
+"1203": {
+"r": [
+501.089184,
+705.875456,
+114.904,
+34.38464,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001203.png"
+},
+"1204": {
+"r": [
+500.18863999999996,
+705.68976,
+114.75999999999999,
+34.9616,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001204.png"
+},
+"1205": {
+"r": [
+500.71439999999996,
+706.3095999999999,
+114.39999999999999,
+34.903999999999996,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001205.png"
+},
+"1206": {
+"r": [
+500.82399999999996,
+705.9159999999999,
+115.0,
+34.76,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001206.png"
+},
+"1207": {
+"r": [
+501.84,
+705.86,
+115.0,
+34.4,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001207.png"
+},
+"1208": {
+"r": [
+500.2,
+705.6,
+115.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001208.png"
+},
+"1209": {
+"r": [
+500.8,
+706.0,
+115.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001209.png"
+},
+"1210": {
+"r": [
+501.8,
+705.0,
+115.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001210.png"
+},
+"1211": {
+"r": [
+501.68,
+706.0,
+115.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001211.png"
+},
+"1212": {
+"r": [
+501.108,
+705.6,
+115.6,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001212.png"
+},
+"1213": {
+"r": [
+501.72479999999996,
+706.36,
+115.84,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001213.png"
+},
+"1214": {
+"r": [
+502.8388799999999,
+705.816,
+115.936,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001214.png"
+},
+"1215": {
+"r": [
+502.16492799999986,
+706.4896,
+115.9744,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001215.png"
+},
+"1216": {
+"r": [
+502.38359679999985,
+706.8937599999999,
+115.98975999999999,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001216.png"
+},
+"1217": {
+"r": [
+502.6240140799998,
+706.1362559999999,
+116.595904,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001217.png"
+},
+"1218": {
+"r": [
+502.8319508479998,
+706.6817535999999,
+116.23836159999999,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001218.png"
+},
+"1219": {
+"r": [
+502.3421874687998,
+706.5090521599999,
+116.09534464,
+35.599999999999994,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001219.png"
+},
+"1220": {
+"r": [
+503.0625192652798,
+707.005431296,
+116.638137856,
+35.839999999999996,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001220.png"
+},
+"1221": {
+"r": [
+503.5203942727677,
+706.5432587776,
+116.25525514239999,
+35.93599999999999,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001221.png"
+},
+"1222": {
+"r": [
+503.66538964910046,
+707.3619552665601,
+116.70210205696,
+35.974399999999996,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V1_001222.png"
+}
+},
+"V2": {
+"1223": {
+"r": [
+519.0777919999998,
+714.6,
+130.5216,
+39.16,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001223.png"
+},
+"1224": {
+"r": [
+520.0923199999997,
+714.5,
+131.304,
+39.4,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001224.png"
+},
+"1225": {
+"r": [
+519.8271999999997,
+715.0,
+131.76,
+40.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001225.png"
+},
+"1226": {
+"r": [
+520.9119999999998,
+715.0,
+131.4,
+40.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001226.png"
+},
+"1227": {
+"r": [
+520.6199999999999,
+715.0,
+132.0,
+40.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001227.png"
+},
+"1228": {
+"r": [
+521.3,
+715.0,
+132.0,
+40.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001228.png"
+},
+"1229": {
+"r": [
+521.1,
+715.0,
+132.0,
+40.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001229.png"
+},
+"1230": {
+"r": [
+521.3600000000001,
+715.1,
+132.0,
+40.599999999999994,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001230.png"
+},
+"1231": {
+"r": [
+522.7160000000001,
+715.2600000000001,
+132.0,
+40.239999999999995,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001231.png"
+},
+"1232": {
+"r": [
+522.2296000000001,
+714.9960000000001,
+132.6,
+40.096000000000004,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001232.png"
+},
+"1233": {
+"r": [
+523.0977600000001,
+715.1936000000001,
+132.84,
+40.638400000000004,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001233.png"
+},
+"1234": {
+"r": [
+522.5626560000001,
+715.35456,
+132.936,
+40.25536,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001234.png"
+},
+"1235": {
+"r": [
+524.0991936,
+715.5680959999999,
+132.9744,
+40.702144000000004,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V2_001235.png"
+}
+},
+"V3": {
+"1236": {
+"r": [
+498.09036073984,
+703.6706263039998,
+113.0231424,
+34.004096,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001236.png"
+},
+"1237": {
+"r": [
+498.32607856639993,
+704.6006438399999,
+113.057856,
+34.010239999999996,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001237.png"
+},
+"1238": {
+"r": [
+499.9654909439999,
+704.4584064,
+113.14464,
+34.0256,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001238.png"
+},
+"1239": {
+"r": [
+498.8142182399999,
+704.157344,
+113.3616,
+34.064,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001239.png"
+},
+"1240": {
+"r": [
+499.35303039999985,
+705.16224,
+113.904,
+34.16,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001240.png"
+},
+"1241": {
+"r": [
+500.22838399999983,
+704.7704,
+113.75999999999999,
+34.4,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001241.png"
+},
+"1242": {
+"r": [
+499.38063999999986,
+704.784,
+113.4,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001242.png"
+},
+"1243": {
+"r": [
+499.5343999999999,
+705.64,
+114.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001243.png"
+},
+"1244": {
+"r": [
+499.6239999999999,
+705.4,
+114.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001244.png"
+},
+"1245": {
+"r": [
+500.43999999999994,
+705.0,
+114.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001245.png"
+},
+"1246": {
+"r": [
+500.79999999999995,
+706.0,
+114.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001246.png"
+},
+"1247": {
+"r": [
+500.4,
+706.0,
+114.0,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001247.png"
+},
+"1248": {
+"r": [
+500.93999999999994,
+705.6,
+114.6,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001248.png"
+},
+"1249": {
+"r": [
+500.6239999999999,
+706.36,
+114.84,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001249.png"
+},
+"1250": {
+"r": [
+501.5783999999999,
+705.816,
+114.936,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001250.png"
+},
+"1251": {
+"r": [
+502.20863999999983,
+705.4896,
+114.9744,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001251.png"
+},
+"1252": {
+"r": [
+501.1098239999998,
+706.29376,
+115.58976,
+35.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001252.png"
+},
+"1253": {
+"r": [
+501.91975039999977,
+706.276256,
+115.235904,
+35.599999999999994,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001253.png"
+},
+"1254": {
+"r": [
+502.69339263999973,
+706.3657536,
+115.69436160000001,
+35.239999999999995,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001254.png"
+},
+"1255": {
+"r": [
+502.0326525439997,
+707.0594521599999,
+115.87774464,
+35.096,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001255.png"
+},
+"1256": {
+"r": [
+502.84623831039966,
+706.3316712959999,
+116.55109785600001,
+35.038399999999996,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001256.png"
+},
+"1257": {
+"r": [
+502.4384016998396,
+706.3374027775999,
+116.22043914240001,
+35.615359999999995,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001257.png"
+},
+"1258": {
+"r": [
+503.0953045053435,
+707.4178016665599,
+116.68817565696001,
+35.246144,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_V3_001258.png"
+}
+},
+"ER": {
+"1259": {
+"r": [
+425.17375451668727,
+608.5048927146373,
+62.0,
+19.0,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001259.png"
+},
+"1260": {
+"r": [
+425.47799979293075,
+609.1095735822835,
+62.0,
+19.0,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001260.png"
+},
+"1261": {
+"r": [
+425.86490287312085,
+608.9741463970489,
+62.0,
+19.6,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001261.png"
+},
+"1262": {
+"r": [
+426.2918011253829,
+609.4946125363151,
+62.0,
+19.84,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001262.png"
+},
+"1263": {
+"r": [
+426.25252326423515,
+609.5416960430388,
+62.599999999999994,
+19.336,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001263.png"
+},
+"1264": {
+"r": [
+426.37154958235516,
+610.5685870751873,
+62.839999999999996,
+19.7344,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001264.png"
+},
+"1265": {
+"r": [
+427.38859424997446,
+611.0996122834493,
+62.93599999999999,
+19.29376,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001265.png"
+},
+"1266": {
+"r": [
+426.8642850168904,
+610.9577170847847,
+62.974399999999996,
+19.117504,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001266.png"
+},
+"1267": {
+"r": [
+427.3582374380633,
+611.7105622923639,
+62.98976,
+19.0470016,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001267.png"
+},
+"1268": {
+"r": [
+427.9644285594701,
+612.094468146395,
+62.395903999999994,
+19.018800640000002,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001268.png"
+},
+"1269": {
+"r": [
+427.6724220729593,
+612.2851605305083,
+62.7583616,
+19.007520256,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001269.png"
+},
+"1270": {
+"r": [
+427.988634309918,
+613.4015025559949,
+63.50334464,
+19.003008102400003,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001270.png"
+},
+"1271": {
+"r": [
+428.54282945779494,
+613.073004177128,
+63.201337855999995,
+19.001203240960002,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001271.png"
+},
+"1272": {
+"r": [
+428.47677980754554,
+613.8672955210357,
+63.080535142399995,
+19.000481296384002,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001272.png"
+},
+"1273": {
+"r": [
+429.1732964201476,
+613.8559213423815,
+63.03221405696,
+19.6001925185536,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001273.png"
+},
+"1274": {
+"r": [
+429.35178263413326,
+614.4447200633826,
+63.012885622784,
+19.840077007421442,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001274.png"
+},
+"1275": {
+"r": [
+430.251696416333,
+614.5516831367695,
+63.0051542491136,
+19.33603080296858,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001275.png"
+},
+"1276": {
+"r": [
+429.58272363060985,
+615.1012834648196,
+63.00206169964544,
+19.134412321187433,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001276.png"
+},
+"1277": {
+"r": [
+429.97685008468403,
+615.7363788933143,
+63.00082467985817,
+19.653764928474974,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001277.png"
+},
+"1278": {
+"r": [
+430.5124034295594,
+616.1393995749132,
+63.600329871943266,
+19.26150597138999,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001278.png"
+},
+"1279": {
+"r": [
+430.59159504776375,
+616.4847427767436,
+63.840131948777305,
+19.704602388555998,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001279.png"
+},
+"1280": {
+"r": [
+430.6834862245828,
+616.6354303083334,
+63.33605277951092,
+19.2818409554224,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001280.png"
+},
+"1281": {
+"r": [
+431.23548034733636,
+616.8074203969958,
+63.13442111180437,
+19.71273638216896,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001281.png"
+},
+"1282": {
+"r": [
+431.2375868129336,
+617.8386733621294,
+63.05376844472175,
+19.285094552867584,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001282.png"
+},
+"1283": {
+"r": [
+431.9941620635444,
+618.0363584408426,
+63.021507377888696,
+19.114037821147036,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001283.png"
+},
+"1284": {
+"r": [
+432.22588838092173,
+618.4819858950439,
+63.00860295115548,
+19.645615128458815,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001284.png"
+},
+"1285": {
+"r": [
+432.1569141032777,
+618.7791255560096,
+63.00344118046219,
+19.258246051383527,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001285.png"
+},
+"1286": {
+"r": [
+432.91141914951464,
+619.0769901008059,
+63.00137647218487,
+19.70329842055341,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001286.png"
+},
+"1287": {
+"r": [
+433.1590074985722,
+619.6989880155828,
+63.00055058887395,
+19.881319368221362,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001287.png"
+},
+"1288": {
+"r": [
+433.1098825292936,
+619.7484703794216,
+63.00022023554958,
+19.352527747288548,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001288.png"
+},
+"1289": {
+"r": [
+433.37193956101237,
+620.2545285592502,
+63.60008809421983,
+19.14101109891542,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001289.png"
+},
+"1290": {
+"r": [
+433.7840202325138,
+620.8511391059056,
+63.240035237687934,
+19.656404439566167,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001290.png"
+},
+"1291": {
+"r": [
+434.1148052275261,
+621.2266912224284,
+63.69601409507517,
+19.26256177582647,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001291.png"
+},
+"1292": {
+"r": [
+433.9711081400624,
+622.049427974716,
+63.87840563803007,
+19.10502471033059,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001292.png"
+},
+"1293": {
+"r": [
+434.39827462592973,
+622.3989224608413,
+63.951362255212025,
+19.042009884132234,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001293.png"
+},
+"1294": {
+"r": [
+434.6081834232117,
+622.0447088523307,
+63.38054490208481,
+19.616803953652894,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001294.png"
+},
+"1295": {
+"r": [
+435.1815365917695,
+622.4148718142782,
+64.35221796083393,
+19.846721581461157,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001295.png"
+},
+"1296": {
+"r": [
+435.6045269526302,
+622.8683009094837,
+64.14088718433356,
+19.938688632584462,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001296.png"
+},
+"1297": {
+"r": [
+435.62995258977367,
+623.2283534844192,
+63.456354873733424,
+19.975475453033784,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001297.png"
+},
+"1298": {
+"r": [
+436.03415284561254,
+623.484567567208,
+63.18254194949337,
+19.990190181213514,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001298.png"
+},
+"1299": {
+"r": [
+436.40338173257385,
+624.1553008693471,
+63.67301677979735,
+19.396076072485407,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001299.png"
+},
+"1300": {
+"r": [
+436.31216680986654,
+624.9582296443623,
+63.86920671191894,
+19.158430428994166,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001300.png"
+},
+"1301": {
+"r": [
+436.7792207258856,
+625.2114126700909,
+63.94768268476758,
+19.063372171597667,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001301.png"
+},
+"1302": {
+"r": [
+437.5081299060646,
+625.2760815126522,
+63.97907307390703,
+19.025348868639067,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001302.png"
+},
+"1303": {
+"r": [
+437.3563355126551,
+625.766646592623,
+63.99162922956281,
+19.610139547455628,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001303.png"
+},
+"1304": {
+"r": [
+437.66252429498354,
+626.6527996963968,
+63.99665169182512,
+19.844055818982252,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001304.png"
+},
+"1305": {
+"r": [
+437.76263612934895,
+626.4168316032967,
+64.59866067673005,
+19.9376223275929,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001305.png"
+},
+"1306": {
+"r": [
+438.1734947528264,
+626.8750309397827,
+64.83946427069202,
+19.375048931037163,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001306.png"
+},
+"1307": {
+"r": [
+438.05691230808367,
+627.581105821883,
+64.3357857082768,
+19.150019572414866,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001307.png"
+},
+"1308": {
+"r": [
+438.58859213617234,
+627.7901884837233,
+64.73431428331072,
+19.060007828965947,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001308.png"
+},
+"1309": {
+"r": [
+438.639601826767,
+628.321010988987,
+64.29372571332429,
+19.624003131586377,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001309.png"
+},
+"1310": {
+"r": [
+439.30464119508554,
+628.7145838124794,
+64.71749028532972,
+19.24960125263455,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001310.png"
+},
+"1311": {
+"r": [
+439.4557692976802,
+629.0720175589331,
+64.28699611413188,
+19.69984050105382,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001311.png"
+},
+"1312": {
+"r": [
+439.6889968897747,
+629.2391976764569,
+64.11479844565275,
+19.27993620042153,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001312.png"
+},
+"1313": {
+"r": [
+440.11544509743345,
+629.9246911565909,
+64.0459193782611,
+19.111974480168612,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001313.png"
+},
+"1314": {
+"r": [
+440.7358020143787,
+629.6711809856299,
+64.01836775130444,
+19.644789792067446,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001314.png"
+},
+"1315": {
+"r": [
+440.48685928582256,
+630.0464898547841,
+64.00734710052177,
+19.85791591682698,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001315.png"
+},
+"1316": {
+"r": [
+440.72900635938294,
+630.4882260943302,
+64.00293884020871,
+19.943166366730793,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001316.png"
+},
+"1317": {
+"r": [
+440.7709098596622,
+630.8376192776258,
+64.60117553608349,
+19.977266546692316,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001317.png"
+},
+"1318": {
+"r": [
+441.1503193437589,
+631.5844673585465,
+64.8404702144334,
+20.590906618676925,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001318.png"
+},
+"1319": {
+"r": [
+441.5205448345227,
+632.1474649228934,
+64.93618808577335,
+20.23636264747077,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001319.png"
+},
+"1320": {
+"r": [
+441.80320284157494,
+632.1312342004558,
+64.97447523430934,
+20.09454505898831,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_ER_001320.png"
+}
+},
+"EL": {
+"1259": {
+"r": [
+271.182517132594,
+608.503338176444,
+62.0,
+19.0,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001259.png"
+},
+"1260": {
+"r": [
+271.4919970481525,
+609.1088316466,
+62.0,
+19.0,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001260.png"
+},
+"1261": {
+"r": [
+271.8776541718188,
+609.475618410268,
+62.0,
+19.0,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001261.png"
+},
+"1262": {
+"r": [
+271.80909393088245,
+609.690454904251,
+62.599999999999994,
+19.0,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001262.png"
+},
+"1263": {
+"r": [
+271.9279515114358,
+609.8207531629015,
+62.839999999999996,
+19.0,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001263.png"
+},
+"1264": {
+"r": [
+271.9389048690862,
+610.3984243801447,
+62.93599999999999,
+19.6,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001264.png"
+},
+"1265": {
+"r": [
+272.3012776838743,
+610.8512530708363,
+62.374399999999994,
+19.240000000000002,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001265.png"
+},
+"1266": {
+"r": [
+272.3650343936208,
+611.7591456151507,
+62.14975999999999,
+19.096000000000004,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001266.png"
+},
+"1267": {
+"r": [
+272.4797340618687,
+611.6611173801568,
+62.059903999999996,
+19.6384,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001267.png"
+},
+"1268": {
+"r": [
+273.16713186966706,
+612.6612558134865,
+62.6239616,
+19.255360000000003,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001268.png"
+},
+"1269": {
+"r": [
+272.7257439188501,
+612.3708141140488,
+62.84958464,
+19.702144,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001269.png"
+},
+"1270": {
+"r": [
+272.89236937938847,
+612.6471154230999,
+62.339833856,
+19.8808576,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001270.png"
+},
+"1271": {
+"r": [
+273.3849193647817,
+612.9950426022451,
+62.7359335424,
+19.95234304,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001271.png"
+},
+"1272": {
+"r": [
+272.7175219686175,
+613.2668837224218,
+62.89437341695999,
+19.980937216,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001272.png"
+},
+"1273": {
+"r": [
+273.7027098140827,
+613.982849389215,
+63.557749366783995,
+19.3923748864,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001273.png"
+},
+"1274": {
+"r": [
+273.58477417952815,
+614.8115526379293,
+63.2230997467136,
+19.156949954559998,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001274.png"
+},
+"1275": {
+"r": [
+274.11724053451996,
+615.0838432637441,
+63.089239898685435,
+19.062779981824,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001275.png"
+},
+"1276": {
+"r": [
+274.1580901819194,
+615.1481700589444,
+63.03569595947417,
+19.0251119927296,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001276.png"
+},
+"1277": {
+"r": [
+273.9253622686262,
+616.1426923686649,
+63.014278383789666,
+19.01004479709184,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001277.png"
+},
+"1278": {
+"r": [
+274.58174380069147,
+616.2381544700006,
+63.00571135351586,
+19.604017918836735,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001278.png"
+},
+"1279": {
+"r": [
+274.76882331398565,
+616.3858101155569,
+63.00228454140634,
+19.241607167534696,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001279.png"
+},
+"1280": {
+"r": [
+274.6766448429612,
+616.6084454001015,
+63.00091381656253,
+19.69664286701388,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001280.png"
+},
+"1281": {
+"r": [
+275.41245175184554,
+617.2109405321967,
+63.00036552662501,
+19.87865714680555,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001281.png"
+},
+"1282": {
+"r": [
+275.1359941493663,
+618.23588552789,
+63.60014621065,
+19.351462858722222,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001282.png"
+},
+"1283": {
+"r": [
+275.2299879982937,
+617.8236582372226,
+63.240058484260004,
+19.74058514348889,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001283.png"
+},
+"1284": {
+"r": [
+275.86691350355545,
+617.9705252315237,
+63.096023393704,
+19.896234057395557,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001284.png"
+},
+"1285": {
+"r": [
+275.4569562344504,
+618.7074067756216,
+63.6384093574816,
+19.35849362295822,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001285.png"
+},
+"1286": {
+"r": [
+275.4370377837406,
+619.1157355810976,
+63.25536374299264,
+19.743397449183288,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001286.png"
+},
+"1287": {
+"r": [
+275.9884547420579,
+619.7555290786764,
+63.10214549719706,
+19.897358979673314,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001287.png"
+},
+"1288": {
+"r": [
+276.03345762079346,
+619.7883245045914,
+63.04085819887882,
+19.358943591869327,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001288.png"
+},
+"1289": {
+"r": [
+276.31559079487596,
+620.2741100936545,
+63.61634327955153,
+19.143577436747734,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001289.png"
+},
+"1290": {
+"r": [
+276.72515632388854,
+620.8544529848712,
+63.24653731182061,
+19.657430974699093,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001290.png"
+},
+"1291": {
+"r": [
+277.0487580001724,
+621.2178736279824,
+63.69861492472825,
+19.262972389879636,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001291.png"
+},
+"1292": {
+"r": [
+276.9123734672701,
+621.5357137980893,
+63.8794459698913,
+19.705188955951854,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001292.png"
+},
+"1293": {
+"r": [
+277.33997277994683,
+621.6775179147704,
+63.95177838795652,
+19.28207558238074,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001293.png"
+},
+"1294": {
+"r": [
+277.02994805697307,
+622.3296852173777,
+63.980711355182606,
+19.112830232952298,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001294.png"
+},
+"1295": {
+"r": [
+277.264183572418,
+622.5590499644292,
+63.992284542073044,
+19.045132093180918,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001295.png"
+},
+"1296": {
+"r": [
+277.8040618701142,
+623.1360069929854,
+63.99691381682922,
+19.618052837272366,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001296.png"
+},
+"1297": {
+"r": [
+277.5295846706169,
+623.5446678461226,
+63.99876552673169,
+19.247221134908948,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001297.png"
+},
+"1298": {
+"r": [
+277.76369384151195,
+623.9260133282841,
+63.99950621069267,
+19.69888845396358,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001298.png"
+},
+"1299": {
+"r": [
+278.2966605272073,
+624.6134081307955,
+63.99980248427707,
+19.879555381585433,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001299.png"
+},
+"1300": {
+"r": [
+278.02379084501393,
+624.2013086396703,
+63.99992099371083,
+19.951822152634172,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001300.png"
+},
+"1301": {
+"r": [
+278.25076766067775,
+625.0297660531302,
+63.99996839748433,
+19.98072886105367,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001301.png"
+},
+"1302": {
+"r": [
+278.7864170370585,
+625.56272410871,
+63.999987358993735,
+19.99229154442147,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001302.png"
+},
+"1303": {
+"r": [
+278.51643397564254,
+625.3836645643706,
+63.99999494359749,
+19.39691661776859,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001303.png"
+},
+"1304": {
+"r": [
+278.73860016460844,
+626.1876974034548,
+63.999997977438994,
+19.758766647107436,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001304.png"
+},
+"1305": {
+"r": [
+279.27425161195015,
+626.5389693907891,
+63.9999991909756,
+19.303506658842977,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001305.png"
+},
+"1306": {
+"r": [
+278.99495417656965,
+626.7839943600102,
+63.99999967639024,
+19.72140266353719,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001306.png"
+},
+"1307": {
+"r": [
+279.71994600449636,
+627.364549111025,
+64.5999998705561,
+19.888561065414876,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001307.png"
+},
+"1308": {
+"r": [
+280.0120453747286,
+627.8775716295186,
+64.23999994822245,
+19.95542442616595,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001308.png"
+},
+"1309": {
+"r": [
+279.87018587407886,
+628.2467231472334,
+64.69599997928898,
+19.98216977046638,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001309.png"
+},
+"1310": {
+"r": [
+280.05816151685457,
+628.4997304009837,
+64.8783999917156,
+19.992867908186554,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001310.png"
+},
+"1311": {
+"r": [
+280.2714576033867,
+629.1640648836324,
+64.95135999668624,
+19.397147163274624,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001311.png"
+},
+"1312": {
+"r": [
+280.4448754557358,
+629.4677232435696,
+64.98054399867449,
+19.75885886530985,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001312.png"
+},
+"1313": {
+"r": [
+281.06877093382207,
+629.5206829362337,
+64.3922175994698,
+19.30354354612394,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001313.png"
+},
+"1314": {
+"r": [
+280.9806748014858,
+630.0891544801185,
+64.75688703978793,
+19.121417418449575,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001314.png"
+},
+"1315": {
+"r": [
+281.14976399196814,
+630.2519574792694,
+64.90275481591517,
+19.04856696737983,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001315.png"
+},
+"1316": {
+"r": [
+281.32254332995086,
+631.2781750042049,
+64.96110192636607,
+19.019426786951932,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001316.png"
+},
+"1317": {
+"r": [
+281.47044890460785,
+631.3654569527099,
+64.98444077054643,
+19.607770714780774,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001317.png"
+},
+"1318": {
+"r": [
+281.0630019187968,
+631.9975984264722,
+64.39377630821858,
+19.843108285912308,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001318.png"
+},
+"1319": {
+"r": [
+281.36867110301637,
+632.1217830958392,
+64.75751052328744,
+19.337243314364926,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001319.png"
+},
+"1320": {
+"r": [
+281.77038217551933,
+632.1942388088372,
+64.90300420931497,
+19.73489732574597,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_EL_001320.png"
+}
+},
+"A": {
+"628": {
+"r": [
+534.4202405633093,
+338.63663291338213,
+118.05481030444304,
+36.24384014150739,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000628.png"
+},
+"629": {
+"r": [
+534.5148162454686,
+338.3286254831322,
+118.13702576110758,
+36.609600353768485,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000629.png"
+},
+"630": {
+"r": [
+534.1249308235825,
+337.9200116025786,
+118.34256440276894,
+36.024000884421206,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000630.png"
+},
+"631": {
+"r": [
+534.238666573529,
+338.0675988390725,
+118.85641100692237,
+36.06000221105302,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000631.png"
+},
+"632": {
+"r": [
+534.4872876227524,
+338.16733764928995,
+118.64102751730596,
+36.15000552763254,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000632.png"
+},
+"633": {
+"r": [
+534.4673981181355,
+337.9272749040657,
+118.10256879326492,
+36.375013819081346,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000633.png"
+},
+"634": {
+"r": [
+534.7286902565833,
+338.27867401513254,
+118.25642198316231,
+36.93753454770336,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000634.png"
+},
+"635": {
+"r": [
+534.4951972258648,
+338.13873762520484,
+118.64105495790578,
+36.8438363692584,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000635.png"
+},
+"636": {
+"r": [
+534.4496550538802,
+338.3209005037926,
+118.10263739476446,
+36.609590923146,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000636.png"
+},
+"637": {
+"r": [
+534.7671289824501,
+337.95968428845515,
+118.25659348691116,
+36.02397730786501,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000637.png"
+},
+"638": {
+"r": [
+534.5258296490063,
+338.0790606000378,
+118.64148371727791,
+36.05994326966254,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000638.png"
+},
+"639": {
+"r": [
+534.5043208864231,
+338.1544125322951,
+118.10370929319478,
+36.14985817415635,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000639.png"
+},
+"640": {
+"r": [
+534.8382032520822,
+337.93029002073814,
+118.25927323298697,
+36.37464543539089,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000640.png"
+},
+"641": {
+"r": [
+534.6232646099952,
+338.2346464774171,
+118.64818308246741,
+36.936613588477236,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000641.png"
+},
+"642": {
+"r": [
+534.6722901630927,
+338.0938674435908,
+118.12045770616854,
+36.841533971193094,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000642.png"
+},
+"643": {
+"r": [
+535.0448998574396,
+338.2767092181587,
+118.30114426542136,
+36.60383492798273,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000643.png"
+},
+"644": {
+"r": [
+534.9299522437061,
+337.8520738628369,
+118.75286066355338,
+36.009587319956836,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000644.png"
+},
+"645": {
+"r": [
+534.8854583593699,
+337.96597304084673,
+118.38215165888346,
+36.023968299892104,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000645.png"
+},
+"646": {
+"r": [
+534.7424312834262,
+338.0909246596989,
+118.95537914720863,
+36.05992074973027,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000646.png"
+},
+"647": {
+"r": [
+534.4150105286797,
+338.1427808850611,
+118.8884478680216,
+36.149801874325675,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000647.png"
+},
+"648": {
+"r": [
+534.7273975013107,
+337.91378955319163,
+118.72111967005401,
+36.37450468581419,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000648.png"
+},
+"649": {
+"r": [
+534.616829200193,
+338.22018437537326,
+118.30279917513505,
+36.93626171453548,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000649.png"
+},
+"650": {
+"r": [
+534.5252531070777,
+338.06169406869583,
+118.75699793783764,
+36.840654286338705,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000650.png"
+},
+"651": {
+"r": [
+534.5421938031908,
+338.20873938408846,
+118.3924948445941,
+36.60163571584677,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000651.png"
+},
+"652": {
+"r": [
+534.5286925861932,
+337.7785027442144,
+118.98123711148524,
+36.004089289616914,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000652.png"
+},
+"653": {
+"r": [
+534.3105871273845,
+337.8728850179733,
+118.95309277871313,
+36.0102232240423,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000653.png"
+},
+"654": {
+"r": [
+534.6840914458398,
+338.0561051250733,
+118.88273194678283,
+36.02555806010575,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000654.png"
+},
+"655": {
+"r": [
+534.488965045454,
+338.2402485997652,
+118.70682986695708,
+36.06389515026439,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000655.png"
+},
+"656": {
+"r": [
+535.2786238547486,
+338.4649824596378,
+118.26707466739272,
+36.15973787566099,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000656.png"
+},
+"657": {
+"r": [
+535.059116959511,
+338.33183779865277,
+118.66768666848179,
+36.39934468915247,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000657.png"
+},
+"658": {
+"r": [
+534.9776484205465,
+338.7997555707398,
+118.16921667120448,
+36.99836172288117,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000658.png"
+},
+"659": {
+"r": [
+535.1452882044266,
+338.76957194845824,
+118.42304167801119,
+36.995904307202935,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000659.png"
+},
+"660": {
+"r": [
+536.121041516441,
+338.7782264973875,
+119.05760419502798,
+36.98976076800734,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000660.png"
+},
+"661": {
+"r": [
+535.8304476113295,
+338.68427075232734,
+119.14401048756997,
+36.97440192001835,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000661.png"
+},
+"662": {
+"r": [
+535.7912143850642,
+338.6229511005423,
+119.36002621892493,
+36.936004800045886,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000662.png"
+},
+"663": {
+"r": [
+535.8409854597522,
+338.6891829802049,
+118.40006554731234,
+36.84001200011472,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000663.png"
+},
+"664": {
+"r": [
+536.627486806094,
+339.24971365795733,
+119.00016386828085,
+36.6000300002868,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000664.png"
+},
+"665": {
+"r": [
+536.2719808074347,
+337.72829971447425,
+119.00040967070214,
+36.000075000717004,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000665.png"
+},
+"666": {
+"r": [
+536.1695240515525,
+337.7327967021921,
+119.00102417675537,
+36.00018750179251,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000666.png"
+},
+"667": {
+"r": [
+536.662306034257,
+337.7862229246114,
+119.00256044188842,
+36.00046875448129,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000667.png"
+},
+"668": {
+"r": [
+536.4822956706853,
+337.80407176050426,
+119.00640110472105,
+36.00117188620324,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000668.png"
+},
+"669": {
+"r": [
+536.837946175755,
+337.876729936062,
+119.01600276180264,
+36.00292971550809,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000669.png"
+},
+"670": {
+"r": [
+536.4096986402106,
+337.9190878022931,
+119.0400069045066,
+36.00732428877023,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000670.png"
+},
+"671": {
+"r": [
+536.3024093139103,
+338.01373777668294,
+119.10001726126652,
+36.01831072192557,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000671.png"
+},
+"672": {
+"r": [
+536.642169439428,
+338.1618593260473,
+119.2500431531663,
+36.04577680481394,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000672.png"
+},
+"673": {
+"r": [
+535.8447057427235,
+338.1986435297401,
+119.62510788291578,
+36.11444201203484,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000673.png"
+},
+"674": {
+"r": [
+535.9278287269572,
+338.0718961947168,
+119.06276970728946,
+36.28610503008712,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000674.png"
+},
+"675": {
+"r": [
+535.8560744831316,
+337.12893582843157,
+119.15692426822366,
+36.71526257521781,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000675.png"
+},
+"676": {
+"r": [
+536.058927635474,
+337.12883128477523,
+119.39231067055917,
+36.288156438044524,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000676.png"
+},
+"677": {
+"r": [
+536.4671495036077,
+337.2467826727192,
+119.98077667639792,
+36.72039109511132,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000677.png"
+},
+"678": {
+"r": [
+536.3543492136386,
+337.25326294700494,
+119.9519416909948,
+36.3009777377783,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000678.png"
+},
+"679": {
+"r": [
+536.2326172878487,
+337.3497862436724,
+119.87985422748699,
+36.752444344445756,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000679.png"
+},
+"680": {
+"r": [
+536.2244706571838,
+337.3093100861016,
+119.69963556871744,
+36.38111086111439,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000680.png"
+},
+"681": {
+"r": [
+536.6686757467743,
+337.15412566368525,
+119.24908892179361,
+36.95277715278597,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000681.png"
+},
+"682": {
+"r": [
+536.8036681010118,
+337.80686528409217,
+119.62272230448406,
+36.88194288196492,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000682.png"
+},
+"683": {
+"r": [
+536.8575637882336,
+337.5079311549661,
+119.05680576121011,
+36.704857204912294,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000683.png"
+},
+"684": {
+"r": [
+536.6446569543099,
+337.72819926685975,
+119.1420144030253,
+36.26214301228073,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000684.png"
+},
+"685": {
+"r": [
+536.8461970111541,
+336.6418918063717,
+119.35503600756326,
+36.65535753070182,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000685.png"
+},
+"686": {
+"r": [
+537.1976500689995,
+336.5315465087507,
+119.88759001890816,
+36.13839382675456,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000686.png"
+},
+"687": {
+"r": [
+537.0863108690027,
+336.7874295329856,
+119.71897504727039,
+36.3459845668864,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000687.png"
+},
+"688": {
+"r": [
+537.3815928765697,
+336.38045447204314,
+119.29743761817599,
+36.864961417216,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000688.png"
+},
+"689": {
+"r": [
+537.1807206021897,
+336.8274895073679,
+119.74359404544,
+36.66240354304,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000689.png"
+},
+"690": {
+"r": [
+536.455688441759,
+336.7205769239918,
+119.3589851136,
+36.1560088576,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000690.png"
+},
+"691": {
+"r": [
+536.1755582460202,
+337.0516915308883,
+119.897462784,
+36.390022144,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000691.png"
+},
+"692": {
+"r": [
+536.7614266011112,
+336.69972860335236,
+119.74365696000001,
+36.97505536,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000692.png"
+},
+"693": {
+"r": [
+536.3963641975723,
+336.9171978217309,
+119.3591424,
+36.9376384,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000693.png"
+},
+"694": {
+"r": [
+536.8522579694474,
+335.83962290789873,
+119.897856,
+36.844096,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000694.png"
+},
+"695": {
+"r": [
+536.7901712104168,
+336.0476375423311,
+119.74464,
+36.61024,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000695.png"
+},
+"696": {
+"r": [
+537.1170911138585,
+335.730470733121,
+119.3616,
+36.0256,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000696.png"
+},
+"697": {
+"r": [
+536.900953730066,
+335.91985770138604,
+119.904,
+36.06399999999999,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000697.png"
+},
+"698": {
+"r": [
+537.5268391663914,
+336.14406435651415,
+119.75999999999999,
+36.16,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000698.png"
+},
+"699": {
+"r": [
+537.2943999863962,
+336.0275659095242,
+119.39999999999999,
+36.4,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000699.png"
+},
+"700": {
+"r": [
+537.7583043191225,
+336.5612259434489,
+120.0,
+37.0,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000700.png"
+},
+"701": {
+"r": [
+537.2555980676941,
+336.3210460686661,
+120.0,
+36.4,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000701.png"
+},
+"702": {
+"r": [
+537.9585142205948,
+336.1469378582582,
+120.0,
+36.76,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000702.png"
+},
+"703": {
+"r": [
+537.856370046125,
+336.36671881019106,
+120.6,
+36.903999999999996,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000703.png"
+},
+"704": {
+"r": [
+537.8497714246126,
+335.14309879619873,
+120.84,
+36.361599999999996,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000704.png"
+},
+"705": {
+"r": [
+538.0224197232433,
+335.38121382036206,
+120.33600000000001,
+36.74464,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000705.png"
+},
+"706": {
+"r": [
+537.8673820465389,
+334.8875293342436,
+120.1344,
+36.897856,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000706.png"
+},
+"707": {
+"r": [
+537.573249094779,
+335.7332881461748,
+120.05376000000001,
+36.9591424,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000707.png"
+},
+"708": {
+"r": [
+537.4139852640417,
+335.30094000801716,
+120.02150400000001,
+36.98365696,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000708.png"
+},
+"709": {
+"r": [
+537.2974106748726,
+335.06463639531637,
+120.0086016,
+36.993462784,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000709.png"
+},
+"710": {
+"r": [
+537.1493026892564,
+335.929659348943,
+120.00344064000001,
+36.997385113600004,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000710.png"
+},
+"711": {
+"r": [
+537.6256134668595,
+335.48968498086384,
+120.60137625600001,
+36.99895404544,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000711.png"
+},
+"712": {
+"r": [
+537.835274555732,
+335.7231724553625,
+120.84055050239999,
+36.399581618176,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000712.png"
+},
+"713": {
+"r": [
+537.7121314176127,
+335.74624313803065,
+120.93622020096,
+36.7598326472704,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000713.png"
+},
+"714": {
+"r": [
+537.8747677692257,
+334.6340927710646,
+120.374488080384,
+37.50393305890816,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000714.png"
+},
+"715": {
+"r": [
+538.6166673925901,
+334.2565540307364,
+120.1497952321536,
+37.201573223563265,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000715.png"
+},
+"716": {
+"r": [
+537.8810908422025,
+334.6468092929388,
+120.05991809286144,
+37.0806292894253,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000716.png"
+},
+"717": {
+"r": [
+538.391949891581,
+334.82630693380247,
+120.02396723714457,
+37.03225171577012,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000717.png"
+},
+"718": {
+"r": [
+538.1815389783293,
+334.84936136817305,
+120.60958689485783,
+37.01290068630805,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000718.png"
+},
+"719": {
+"r": [
+538.5069142766325,
+334.87537585349526,
+120.24383475794313,
+37.00516027452322,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000719.png"
+},
+"720": {
+"r": [
+537.9849811513544,
+334.8330759933785,
+120.69753390317726,
+37.00206410980929,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000720.png"
+},
+"721": {
+"r": [
+538.5421329235386,
+334.8654509513098,
+120.87901356127091,
+37.00082564392372,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000721.png"
+},
+"722": {
+"r": [
+538.5861080792466,
+334.86333495236227,
+120.95160542450836,
+37.00033025756949,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000722.png"
+},
+"723": {
+"r": [
+538.7557328056043,
+334.871585435753,
+120.38064216980334,
+37.000132103027795,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000723.png"
+},
+"724": {
+"r": [
+538.5855337404496,
+333.85487867488825,
+120.15225686792134,
+37.000052841211115,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000724.png"
+},
+"725": {
+"r": [
+537.778183069514,
+334.1979036281881,
+120.66090274716854,
+37.00002113648445,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000725.png"
+},
+"726": {
+"r": [
+537.6979752554176,
+334.4319521516486,
+120.26436109886743,
+37.00000845459378,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000726.png"
+},
+"727": {
+"r": [
+537.9461667238927,
+334.0918686797151,
+120.70574443954698,
+36.40000338183751,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000727.png"
+},
+"728": {
+"r": [
+537.9672168204727,
+333.7786273668523,
+120.88229777581878,
+36.760001352735,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000728.png"
+},
+"729": {
+"r": [
+538.1601640430356,
+333.9641678635619,
+120.35291911032752,
+36.904000541094,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000729.png"
+},
+"730": {
+"r": [
+538.4478166499686,
+334.23186175123266,
+120.741167644131,
+36.9616002164376,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000730.png"
+},
+"731": {
+"r": [
+538.4497469383065,
+334.438283602642,
+120.89646705765239,
+36.98464008657504,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000731.png"
+},
+"732": {
+"r": [
+538.1432248293934,
+334.5637161686098,
+120.95858682306095,
+36.993856034630014,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000732.png"
+},
+"733": {
+"r": [
+538.5943882290635,
+334.6926245832147,
+120.98343472922437,
+36.997542413852,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000733.png"
+},
+"734": {
+"r": [
+538.5853099239321,
+333.2504365045725,
+120.99337389168974,
+37.5990169655408,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000734.png"
+},
+"735": {
+"r": [
+539.1075158610339,
+333.5261869890542,
+120.99734955667589,
+37.23960678621632,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000735.png"
+},
+"736": {
+"r": [
+539.0492654878542,
+333.3053665859881,
+120.99893982267035,
+37.09584271448653,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000736.png"
+},
+"737": {
+"r": [
+538.5913923248096,
+333.5004045347315,
+120.99957592906813,
+37.63833708579462,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000737.png"
+},
+"738": {
+"r": [
+539.4114056174706,
+333.73657817449157,
+120.39983037162725,
+37.25533483431785,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000738.png"
+},
+"739": {
+"r": [
+539.0723787046321,
+333.4362311878072,
+120.7599321486509,
+37.10213393372714,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000739.png"
+},
+"740": {
+"r": [
+539.6588434752412,
+333.6589031768843,
+120.90397285946037,
+37.64085357349086,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000740.png"
+},
+"741": {
+"r": [
+539.6952100432437,
+333.80925639132295,
+120.96158914378415,
+37.25634142939634,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000741.png"
+},
+"742": {
+"r": [
+539.3793126352545,
+333.4904009509323,
+120.98463565751365,
+37.102536571758534,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000742.png"
+},
+"743": {
+"r": [
+538.7455162196471,
+334.11628468202565,
+120.99385426300546,
+37.041014628703415,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000743.png"
+},
+"744": {
+"r": [
+538.6143174007652,
+332.44267651749954,
+121.59754170520219,
+37.016405851481366,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000744.png"
+},
+"745": {
+"r": [
+538.5296188238921,
+332.41586756808886,
+121.23901668208087,
+37.006562340592545,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000745.png"
+},
+"746": {
+"r": [
+538.8634336691954,
+332.4168094071246,
+121.09560667283235,
+37.00262493623702,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000746.png"
+},
+"747": {
+"r": [
+538.5791362142244,
+332.3795420078477,
+121.03824266913293,
+37.001049974494805,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000747.png"
+},
+"748": {
+"r": [
+538.9728712352578,
+332.3950626027984,
+121.01529706765317,
+37.00041998979792,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000748.png"
+},
+"749": {
+"r": [
+538.7266412005953,
+333.3724480454707,
+121.00611882706127,
+37.00016799591917,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000749.png"
+},
+"750": {
+"r": [
+539.2417231118944,
+333.00253258723376,
+121.0024475308245,
+37.00006719836767,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000750.png"
+},
+"751": {
+"r": [
+539.1495559520816,
+332.75242587412276,
+121.0009790123298,
+37.00002687934707,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000751.png"
+},
+"752": {
+"r": [
+539.691917480972,
+332.644115244163,
+121.0003916049319,
+37.00001075173883,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000752.png"
+},
+"753": {
+"r": [
+539.583080303615,
+333.0499676649193,
+121.00015664197275,
+37.60000430069553,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000753.png"
+},
+"754": {
+"r": [
+539.1813935664137,
+332.367753803327,
+121.0000626567891,
+37.240001720278215,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000754.png"
+},
+"755": {
+"r": [
+539.5639768474229,
+331.6411507259533,
+121.00002506271564,
+37.09600068811129,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000755.png"
+},
+"756": {
+"r": [
+540.3323320431974,
+332.10095562559485,
+121.00001002508625,
+37.03840027524451,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000756.png"
+},
+"757": {
+"r": [
+540.3983279928816,
+332.2914759385441,
+121.0000040100345,
+37.0153601100978,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000757.png"
+},
+"758": {
+"r": [
+540.0405038338247,
+332.354901137184,
+121.00000160401379,
+37.00614404403912,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000758.png"
+},
+"759": {
+"r": [
+540.424988368243,
+332.4256166509988,
+121.00000064160551,
+37.00245761761565,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000759.png"
+},
+"760": {
+"r": [
+540.2569102464922,
+332.43646438186965,
+121.00000025664221,
+37.00098304704626,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000760.png"
+},
+"761": {
+"r": [
+539.2583576435658,
+332.37872092843156,
+121.60000010265689,
+37.0003932188185,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000761.png"
+},
+"762": {
+"r": [
+539.2179037937414,
+332.3825490888893,
+121.84000004106277,
+37.0001572875274,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000762.png"
+},
+"763": {
+"r": [
+539.5368106506297,
+332.40860883120865,
+121.93600001642511,
+37.00006291501096,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000763.png"
+},
+"764": {
+"r": [
+539.0573269889176,
+331.3747996758691,
+121.97440000657005,
+37.000025166004384,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000764.png"
+},
+"765": {
+"r": [
+539.4560401022533,
+331.30369412403473,
+121.38976000262801,
+37.60001006640175,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000765.png"
+},
+"766": {
+"r": [
+539.9369012830495,
+331.3781576817195,
+121.1559040010512,
+37.2400040265607,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000766.png"
+},
+"767": {
+"r": [
+539.6766540150217,
+331.524799408211,
+121.06236160042047,
+37.69600161062428,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000767.png"
+},
+"768": {
+"r": [
+539.567343390883,
+331.57194962062,
+121.6249446401682,
+37.278400644249714,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000768.png"
+},
+"769": {
+"r": [
+540.0322502937133,
+331.7199347604751,
+121.84997785606728,
+37.71136025769989,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000769.png"
+},
+"770": {
+"r": [
+540.1512921078705,
+331.7303386504399,
+121.33999114242691,
+37.28454410307995,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000770.png"
+},
+"771": {
+"r": [
+540.0121212994434,
+331.7952172526918,
+121.73599645697077,
+37.713817641231984,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000771.png"
+},
+"772": {
+"r": [
+540.3700890596026,
+331.79411796450654,
+121.89439858278831,
+37.285527056492796,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000772.png"
+},
+"773": {
+"r": [
+540.3754080430379,
+331.8506938194122,
+121.35775943311532,
+37.714210822597124,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000773.png"
+},
+"774": {
+"r": [
+540.7655484871956,
+330.33654409303216,
+121.14310377324612,
+37.88568432903885,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000774.png"
+},
+"775": {
+"r": [
+540.8891906127939,
+330.5946654792476,
+121.65724150929846,
+37.954273731615544,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000775.png"
+},
+"776": {
+"r": [
+540.4682715676764,
+330.78367391454253,
+121.86289660371939,
+37.98170949264622,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000776.png"
+},
+"777": {
+"r": [
+540.5712887595355,
+330.44822613033614,
+121.94515864148777,
+37.39268379705849,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000777.png"
+},
+"778": {
+"r": [
+540.8531801596974,
+330.674323612027,
+121.97806345659511,
+37.157073518823395,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000778.png"
+},
+"779": {
+"r": [
+540.2255146688867,
+331.01929809646924,
+121.99122538263805,
+37.66282940752936,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000779.png"
+},
+"780": {
+"r": [
+540.0907832370582,
+330.74774323698125,
+121.99649015305522,
+37.865131763011746,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000780.png"
+},
+"781": {
+"r": [
+540.1636180926782,
+331.29957324095244,
+121.99859606122209,
+37.3460527052047,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000781.png"
+},
+"782": {
+"r": [
+539.945519775651,
+331.09201663144205,
+121.39943842448884,
+37.13842108208188,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000782.png"
+},
+"783": {
+"r": [
+540.532966717821,
+331.310795572467,
+121.75977536979553,
+37.65536843283275,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000783.png"
+},
+"784": {
+"r": [
+540.4065127062546,
+329.92189913867605,
+121.90391014791822,
+37.8621473731331,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000784.png"
+},
+"785": {
+"r": [
+540.5671209264358,
+329.8136033345029,
+121.9615640591673,
+37.344858949253236,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000785.png"
+},
+"786": {
+"r": [
+540.8987128559571,
+329.74774197271597,
+121.98462562366693,
+37.737943579701295,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000786.png"
+},
+"787": {
+"r": [
+540.285999520215,
+330.04551310027455,
+121.99385024946677,
+37.89517743188052,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000787.png"
+},
+"788": {
+"r": [
+541.1448803326429,
+329.9663367530327,
+121.99754009978672,
+37.35807097275221,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000788.png"
+},
+"789": {
+"r": [
+540.8320757593009,
+330.3249455464761,
+121.9990160399147,
+37.143228389100884,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000789.png"
+},
+"790": {
+"r": [
+540.8597751845259,
+330.3398034995065,
+121.99960641596589,
+37.05729135564035,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000790.png"
+},
+"791": {
+"r": [
+541.0822561238236,
+330.27696596964165,
+121.99984256638636,
+37.02291654225614,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000791.png"
+},
+"792": {
+"r": [
+541.8817001387495,
+330.7525927827397,
+122.59993702655454,
+37.609166616902456,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000792.png"
+},
+"793": {
+"r": [
+541.5523307253947,
+330.566633745295,
+122.83997481062181,
+37.84366664676098,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000793.png"
+},
+"794": {
+"r": [
+541.7812915546502,
+330.7199586511344,
+122.33598992424874,
+37.937466658704395,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000794.png"
+},
+"795": {
+"r": [
+541.9146178210245,
+329.4020385489242,
+122.1343959696995,
+37.37498666348176,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000795.png"
+},
+"796": {
+"r": [
+541.5092853601001,
+329.51715726664315,
+122.6537583878798,
+37.749994665392705,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000796.png"
+},
+"797": {
+"r": [
+540.8873694716382,
+329.4344468996933,
+122.26150335515193,
+37.299997866157085,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000797.png"
+},
+"798": {
+"r": [
+540.4754654103818,
+329.43223590019227,
+122.10460134206077,
+37.71999914646284,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000798.png"
+},
+"799": {
+"r": [
+540.8034080626288,
+329.892149383153,
+122.6418405368243,
+37.88799965858514,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000799.png"
+},
+"800": {
+"r": [
+540.6465957955666,
+329.8105620590593,
+122.25673621472973,
+37.35519986343405,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000800.png"
+},
+"801": {
+"r": [
+541.0225905820491,
+329.7616024260094,
+122.7026944858919,
+37.74207994537362,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000801.png"
+},
+"802": {
+"r": [
+541.2886112177415,
+330.12287941942355,
+122.88107779435676,
+37.89683197814945,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000802.png"
+},
+"803": {
+"r": [
+541.3795644289348,
+329.98875213449185,
+122.9524311177427,
+37.35873279125978,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000803.png"
+},
+"804": {
+"r": [
+541.2799881236311,
+329.85930400695247,
+122.98097244709709,
+37.74349311650391,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000804.png"
+},
+"805": {
+"r": [
+541.115608542015,
+328.6563573405403,
+122.99238897883883,
+37.29739724660156,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000805.png"
+},
+"806": {
+"r": [
+541.7832276370758,
+328.5434281295516,
+122.99695559153554,
+37.11895889864063,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000806.png"
+},
+"807": {
+"r": [
+541.9645889965772,
+328.7826903507716,
+122.99878223661422,
+37.64758355945625,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000807.png"
+},
+"808": {
+"r": [
+541.8729890067805,
+328.94092639350345,
+122.99951289464569,
+37.2590334237825,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000808.png"
+},
+"809": {
+"r": [
+541.6460567903149,
+328.6343418772599,
+122.99980515785828,
+37.103613369513,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000809.png"
+},
+"810": {
+"r": [
+541.7853040111902,
+328.8150715584123,
+122.39992206314332,
+37.6414453478052,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000810.png"
+},
+"811": {
+"r": [
+542.2054559739954,
+328.98497249419745,
+122.75996882525733,
+37.256578139122084,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000811.png"
+},
+"812": {
+"r": [
+541.9667228856916,
+329.1680071423326,
+122.30398753010294,
+37.70263125564884,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000812.png"
+},
+"813": {
+"r": [
+542.2526189777013,
+329.25375718302314,
+122.72159501204118,
+37.281052502259534,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000813.png"
+},
+"814": {
+"r": [
+541.9703454145385,
+329.35208801277497,
+122.28863800481648,
+37.71242100090382,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000814.png"
+},
+"815": {
+"r": [
+541.3519917873112,
+327.807229386653,
+122.71545520192659,
+37.88496840036153,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000815.png"
+},
+"816": {
+"r": [
+541.4539222046318,
+328.08879780855693,
+122.28618208077064,
+37.95398736014461,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank040_50d_i-cant-breathe-hair-follicle/m/m_A_000816.png"
+}
+}
+}
