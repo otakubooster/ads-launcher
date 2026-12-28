@@ -1,0 +1,47 @@
+{
+ "video": "kaven_batch/videos/rank003_60d_pov-tape-half-head.mp4",
+ "W": 720,
+ "H": 1276,
+ "fps": "30",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": "tv",
+  "space": "bt709",
+  "primaries": "bt709",
+  "trc": "bt709"
+ },
+ "duration": 18.53,
+ "audio": true,
+ "nframes": 552,
+ "instances": {
+  "F": {
+   "a": 157,
+   "b": 185,
+   "seed": 171,
+   "r": [
+    323,
+    550,
+    108,
+    32,
+    -4
+   ]
+  },
+  "Z": {
+   "a": 519,
+   "b": 551,
+   "seed": 540,
+   "r": [
+    205,
+    597,
+    165,
+    48,
+    37
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "F = gloved hand holding bottle over wood floor (157-185); Z = closing shot, bottle held tilted ~35 deg next to face (519-551). Kept: 'trykaven.com' / 'Buy 1 Get 1 FREE' captions; other products: fiber jar 31-58, white bottle 186-218, large black tube with orange stripes 284-312."
+}
