@@ -33,7 +33,8 @@ patch edges or flicker were visible at 1×.
   plus their black outline) are kept out of the fill's source rows and copied back from the original afterwards.
   Frames are listed in config key `capfix`. The captions come out intact.
 - E (end card) is plain kit fill, with no caption on the logo.
-- **Rendered with `s9_tools/render2.py` instead of the kit's render.py**, because of a kit bug (see below).
+- Rendered with the kit's render.py, as updated on `kaven-logo-batch` (commit f696ee8: cleaned pixels written through
+  `klib.apply_edit`, so no outline of the removed letters). check.py's new letter-outline test passes (worst 1.08, limit 2.0).
 
 ## Left on purpose
 
@@ -52,25 +53,19 @@ patch edges or flicker were visible at 1×.
   original. This is only visible zoomed in (3×).
 - Water droplets that sat on the letters are rebuilt from the surrounding bottle surface, not reproduced.
 
-## Kit bug found: render.py leaves a letter-shaped ghost
+## Renderer
 
-`kit/render.py` writes `Y_out = Y_src + (yn − yo)`, where `yo` is the original crop. `yo` was decoded to BGR, clipped to
-0..255 and converted back. For luma outside 16..235 (the bright wordmark letters, their dark anti-aliased edges) that
-round trip is not lossless: in this video `Y_src − yo` reached 20 (p99 13). The rendered file therefore kept a faint light
-or dark outline of the letters even though the cleaned PNG crops were perfect. check.py doesn't see it because it only
-compares pixels outside the edits.
-
-`render2.py` makes one change. In pixels the edit changed, it writes the cleaned value directly (`Y_out = yn`, and the same
-for chroma with an area-weighted mask). Unchanged pixels keep the exact source values, as before. Measured against the
-cleaned crops, edited pixels are now within mean 0.5–1.5 and p99 1.7–8 (encode noise).
-**Renders made with the stock render.py, in other sessions and probably the rank018 example too, are likely to show this
-ghost on bright logos when viewed at 2×.**
+The original kit render.py left a faint light or dark outline of the removed letters in this video (residual up to 20
+levels on the bright wordmark), even though the cleaned crops were clean. The video was re-rendered with the fixed kit
+render.py from `kaven-logo-batch`. Checked at 3–6× zoom on frames 956, 1000, 1060, 1100, 1340, 1590 and 1620: no letter
+outline is left, and the captions crossing the logo are intact.
 
 ## check.py
 
 ```
 frames: source 1649  output 1649   audio track: source 54.93s  output 54.93s   (container duration: source 55.04s, output 54.97s - informational)
 outside edits mean |dY|: median 0.58, worst 1.60 at frame 1280  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.10, worst 1.08 at frame 956  (must be < 2.0)
 edited runs (frames / time):
   944-1114  (0:31.5 - 0:37.1)  171 frames
   1299-1402  (0:43.3 - 0:46.7)  104 frames
@@ -86,5 +81,5 @@ use the kit by relative path, and the kit itself is unmodified.
 1. Run the README steps up to rects.py.
 2. `python3 kaven_batch/results/work/s9_tools/kfrevert.py WD`
 3. `python3 kaven_batch/results/work/s9_tools/fillx.py WD 944-1114,1299-1402,1535-1648`
-4. `python3 kaven_batch/results/work/s9_tools/render2.py WD OUT.mp4`
+4. `python3 kaven_batch/kit/render.py WD OUT.mp4` (the fixed version)
 5. Run check.py.

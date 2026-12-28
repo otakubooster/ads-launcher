@@ -26,9 +26,9 @@ instance. Motion-blurred frames got wider margins (`blur`: D 713–717, E 718–
 fill.py; no caption overlaps a logo here. Every instance was checked with sweep.py over every frame, ba.py pairs (sharpest,
 most blurred, first and last frames) and the final sheet: no letter remnants, smudges, patch edges or flicker were visible.
 
-Rendered with `results/work/s9_tools/render2.py` instead of the kit's render.py, for the clipping fix described in the
-rank037 report. On the edited pixels, the rendered luma matches the cleaned crops to within mean 0.35–0.93, p99 ≤ 3.3
-(encode noise).
+Rendered with the kit's render.py, as updated on `kaven-logo-batch` (commit f696ee8: cleaned pixels written through
+`klib.apply_edit`, so no outline of the removed letters). check.py's letter-outline test passes (worst 0.32, limit 2.0).
+Zoomed checks of frames 190, 236, 740, 790 and 830 show no trace of the letters.
 
 ## Left on purpose / not edited
 
@@ -52,6 +52,7 @@ whole smeared wordmark area was rebuilt with wider margins. The smeared "DENSITY
 ```
 frames: source 1064  output 1064   audio track: source 35.39s  output 35.39s   (container duration: source 35.5s, output 35.47s - informational)
 outside edits mean |dY|: median 0.43, worst 0.95 at frame 750  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.05, worst 0.32 at frame 678  (must be < 2.0)
 edited runs (frames / time):
   179-252  (0:06.0 - 0:08.4)  74 frames
   673-744  (0:22.4 - 0:24.8)  72 frames
@@ -64,5 +65,5 @@ RESULT: OK
 Config and rects: `results/work/rank006_50d_we-all-wish-this-existed/`.
 
 1. Run the README steps: track.py, rects.py, `fill.py WD`.
-2. `python3 kaven_batch/results/work/s9_tools/render2.py WD OUT.mp4`
+2. `python3 kaven_batch/kit/render.py WD OUT.mp4` (the fixed version)
 3. Run check.py.
