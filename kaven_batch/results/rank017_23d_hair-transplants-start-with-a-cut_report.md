@@ -51,9 +51,13 @@ including the interpolated D 1691–1693.
 
 ## check.py output
 
+Re-rendered with the updated `render.py` from kaven-logo-batch (commit f696ee8, writes through `klib.apply_edit`,
+so no faint outline of the removed letters). The cleaned crops are unchanged. Output of the updated `check.py`:
+
 ```
 frames: source 2071  output 2071   audio track: source 69.03s  output 69.03s   (container duration: source 69.14s, output 69.03s - informational)
 outside edits mean |dY|: median 0.51, worst 0.90 at frame 600  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.05, worst 0.30 at frame 1959  (must be < 2.0)
 edited runs (frames / time):
   776-885  (0:25.9 - 0:29.5)  110 frames
   1634-1741  (0:54.5 - 0:58.0)  108 frames
@@ -61,4 +65,4 @@ edited runs (frames / time):
 RESULT: OK
 ```
 
-The final sheet (frames decoded from the rendered file at normal size) shows clean labels in every shot.
+A contrast-boosted (x6) zoom of the rendered edit areas shows no letter outline. The final sheet (frames decoded from the rendered file at normal size) shows clean labels in every shot.

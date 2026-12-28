@@ -33,13 +33,17 @@ None found. The blurred frames 205–209 and 406–410 are as clean as the sharp
 
 ## check.py output
 
+Re-rendered with the updated `render.py` from kaven-logo-batch (commit f696ee8, writes through `klib.apply_edit`,
+so no faint outline of the removed letters). The cleaned crops are unchanged. Output of the updated `check.py`:
+
 ```
 frames: source 436  output 436   audio track: source 14.58s  output 14.58s   (container duration: source 14.7s, output 14.58s - informational)
-outside edits mean |dY|: median 0.40, worst 0.59 at frame 237  (re-encode noise is ~0.3-1.5)
+outside edits mean |dY|: median 0.40, worst 0.59 at frame 420  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.05, worst 0.20 at frame 410  (must be < 2.0)
 edited runs (frames / time):
   205-237  (0:06.8 - 0:07.9)  33 frames
   406-435  (0:13.5 - 0:14.5)  30 frames
 RESULT: OK
 ```
 
-The final sheet (frames decoded from the rendered file at normal size) shows a clean label in both shots.
+A contrast-boosted (x6) zoom of the rendered edit areas shows no letter outline. The final sheet (frames decoded from the rendered file at normal size) shows a clean label in both shots.
