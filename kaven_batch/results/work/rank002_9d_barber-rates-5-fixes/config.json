@@ -1,0 +1,192 @@
+{
+ "video": "kaven_batch/videos/rank002_9d_barber-rates-5-fixes.mp4",
+ "W": 720,
+ "H": 1280,
+ "fps": "24",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": null,
+  "space": null,
+  "primaries": null,
+  "trc": null
+ },
+ "duration": 96.92,
+ "audio": true,
+ "nframes": 2323,
+ "instances": {
+  "B1": {
+   "a": 1570,
+   "b": 1698,
+   "seed": 1575,
+   "r": [
+    231.5,
+    914.7,
+    44.5,
+    14.5,
+    0
+   ]
+  },
+  "K1": {
+   "a": 1570,
+   "b": 1698,
+   "seed": 1575,
+   "r": [
+    291.2,
+    961.6,
+    36.5,
+    11.8,
+    0
+   ]
+  },
+  "B2": {
+   "a": 1699,
+   "b": 1971,
+   "seed": 1800,
+   "r": [
+    222.0,
+    857.5,
+    64.0,
+    20.0,
+    0
+   ]
+  },
+  "K2": {
+   "a": 1699,
+   "b": 1971,
+   "seed": 1800,
+   "r": [
+    308.75,
+    923.0,
+    52.5,
+    18.0,
+    0
+   ]
+  },
+  "B3": {
+   "a": 1972,
+   "b": 2322,
+   "seed": 2100,
+   "r": [
+    231.5,
+    914.7,
+    44.5,
+    14.5,
+    0
+   ]
+  },
+  "K3": {
+   "a": 1972,
+   "b": 2322,
+   "seed": 2100,
+   "r": [
+    291.2,
+    961.6,
+    36.5,
+    11.8,
+    0
+   ]
+  }
+ },
+ "keyframes": {
+  "B1": {
+   "1570": [
+    231.4,
+    915.0,
+    44.0,
+    14.4,
+    1.0
+   ],
+   "1698": [
+    231.4,
+    915.0,
+    44.0,
+    14.4,
+    1.0
+   ]
+  },
+  "K1": {
+   "1570": [
+    291.4,
+    961.5,
+    35.9,
+    11.7,
+    0.0
+   ],
+   "1698": [
+    291.4,
+    961.5,
+    35.9,
+    11.7,
+    0.0
+   ]
+  },
+  "B2": {
+   "1699": [
+    222.0,
+    856.6,
+    64.1,
+    20.0,
+    1.0
+   ],
+   "1971": [
+    222.0,
+    856.6,
+    64.1,
+    20.0,
+    1.0
+   ]
+  },
+  "K2": {
+   "1699": [
+    308.7,
+    923.2,
+    51.9,
+    16.7,
+    0.0
+   ],
+   "1971": [
+    308.7,
+    923.2,
+    51.9,
+    16.7,
+    0.0
+   ]
+  },
+  "B3": {
+   "1972": [
+    231.4,
+    915.0,
+    44.0,
+    14.4,
+    1.0
+   ],
+   "2322": [
+    231.4,
+    915.0,
+    44.0,
+    14.4,
+    1.0
+   ]
+  },
+  "K3": {
+   "1972": [
+    291.4,
+    961.5,
+    35.9,
+    11.7,
+    0.0
+   ],
+   "2322": [
+    291.4,
+    961.5,
+    35.9,
+    11.7,
+    0.0
+   ]
+  }
+ },
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "Only Kaven appearance: the composited product packshot (box + bottle) next to the '4.6/5' rating, static within each segment. B = wordmark on the box, K = wordmark on the bottle. Segment 1: 1570-1698, segment 2 (overlay 1.44x larger): 1699-1971, segment 3: 1972-2322 (same placement as segment 1). The overlay switches one frame after each footage cut (1698, 1971). Captions ('Kaven' at 1570-1583, others) and 'DENSITY CREAM' are kept. Rects are the constant keyframes above (static overlay; the tracker's +-2 deg jitter was dropped). Rendered with results/work/rank002_9d_barber-rates-5-fixes/freeze.py + render_exact.py instead of render.py: freeze.py makes each GOP show one cleaned reference (no grain shimmer on a frozen graphic) and stores exact YUV deltas, because render.py's 8-bit BGR round trip leaves faint letter outlines on white-on-black letters. Steps: rects.py; fill.py WD 1575 1685 1750 1800 1940 2000 2100 2200 2300; freeze.py WD 1570-1679:1575 1680-1698:1685 1699-1799:1750 1800-1919:1800 1920-1971:1940 1972-2039:2000 2040-2159:2100 2160-2279:2200 2280-2322:2300; render_exact.py WD out.mp4; check.py."
+}
