@@ -1,0 +1,39 @@
+{
+ "video": "/home/user/ads-launcher/kaven_batch/videos/rank024_54d_this-isnt-hair-loss.mp4",
+ "W": 720,
+ "H": 1280,
+ "fps": "24",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": null,
+  "space": null,
+  "primaries": null,
+  "trc": null
+ },
+ "duration": 31.74,
+ "audio": true,
+ "nframes": 759,
+ "instances": {
+  "A": {
+   "a": 597,
+   "b": 758,
+   "seed": 680,
+   "r": [
+    368.5,
+    783.0,
+    116.0,
+    36.0,
+    0.0
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": [
+  "A 597-758 Kaven bottle on a pedestal (CG end shot, slow push-in, drifts right); tracked all 162 frames, seed 680.",
+  "Frame-to-frame mean change inside the fill is lower than on the bare label next to it (median 0.16 vs 0.26): no flicker.",
+  "Left: every caption (none says Kaven); 0-571 CG close-ups of scalp, hair and cream (no product); 572-596 before/after photo grid (no product)."
+ ]
+}
