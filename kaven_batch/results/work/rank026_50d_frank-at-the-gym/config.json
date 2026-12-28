@@ -1,0 +1,155 @@
+{
+ "video": "/home/user/ads-launcher/kaven_batch/videos/rank026_50d_frank-at-the-gym.mp4",
+ "W": 720,
+ "H": 1280,
+ "fps": "30",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": null,
+  "space": null,
+  "primaries": null,
+  "trc": null
+ },
+ "duration": 136.02,
+ "audio": true,
+ "nframes": 4077,
+ "instances": {
+  "A": {
+   "a": 2315,
+   "b": 2360,
+   "seed": 2330,
+   "r": [
+    357,
+    562,
+    48,
+    15,
+    -1
+   ]
+  },
+  "B": {
+   "a": 2361,
+   "b": 2390,
+   "seed": 2375,
+   "r": [
+    342,
+    556,
+    185,
+    58,
+    0
+   ]
+  },
+  "C": {
+   "a": 2517,
+   "b": 2553,
+   "seed": 2535,
+   "r": [
+    361,
+    466,
+    110,
+    34,
+    0
+   ]
+  },
+  "D": {
+   "a": 3615,
+   "b": 3710,
+   "seed": 3660,
+   "r": [
+    364,
+    741,
+    136,
+    42,
+    0
+   ]
+  },
+  "E": {
+   "a": 3711,
+   "b": 3750,
+   "seed": 3730,
+   "r": [
+    375,
+    790,
+    86,
+    26,
+    0
+   ]
+  },
+  "F": {
+   "a": 3877,
+   "b": 3914,
+   "seed": 3895,
+   "r": [
+    354.5,
+    782,
+    112,
+    34,
+    0
+   ]
+  },
+  "G": {
+   "a": 3988,
+   "b": 4076,
+   "seed": 3988,
+   "r": [
+    167,
+    662,
+    111,
+    31,
+    -3
+   ]
+  },
+  "H": {
+   "a": 3988,
+   "b": 4076,
+   "seed": 3988,
+   "r": [
+    362,
+    659,
+    126,
+    37,
+    0
+   ]
+  },
+  "I": {
+   "a": 3988,
+   "b": 4076,
+   "seed": 3988,
+   "r": [
+    562,
+    663,
+    110,
+    32,
+    2.6
+   ]
+  }
+ },
+ "keyframes": {
+  "A": {
+   "2315": [
+    347,
+    600,
+    48,
+    14,
+    -4
+   ],
+   "2316": [
+    345,
+    603,
+    48,
+    14,
+    -3
+   ],
+   "2317": [
+    345,
+    608,
+    48,
+    14,
+    -4
+   ]
+  }
+ },
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "A = Frank holds bottle in locker room; B = hand-held close-up; C = bathroom counter next to phone; D = lab product shot; E = gym bench; F = pedestal; G/H/I = end card left/middle/right bottles"
+}
