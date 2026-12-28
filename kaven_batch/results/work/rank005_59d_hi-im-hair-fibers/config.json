@@ -260,7 +260,11 @@
    "script": "plate.py (run after fill.py)"
   }
  },
- "still": {
+ "still": [
+  "H1",
+  "H2"
+ ],
+ "still_segments": {
   "H1,H2": {
    "segments": "2509-2519,2520-2639,2640-2643",
    "script": "still.py (run after fill.py)"

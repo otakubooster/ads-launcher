@@ -27,9 +27,11 @@ check.py groups these into five runs: 992-1146, 1770-1818, 2000-2030, 2262-2314 
 
 ## Custom fixes beyond the kit defaults
 
-The kit is unchanged. These helper scripts are in `results/work/rank005_59d_hi-im-hair-fibers/scripts/`, and config.json
-records each one (keys `pin`, `handfix`, `plate`, `still`). Order: `rects.py` → `pin.py` → `fill.py <ranges>` →
-`handfix2.py` / `plate.py` / `still.py`. Never run `fill.py` without a range afterwards, or it overwrites these fixes.
+I didn't change the kit. The video was rendered with the updated kit from kaven-logo-batch (`render.py` through
+`klib.apply_edit`, the fix for faint letter outlines). These helper scripts are in
+`results/work/rank005_59d_hi-im-hair-fibers/scripts/`, and config.json records each one (keys `pin`, `handfix`, `plate`,
+`still_segments`). Order: `rects.py` → `pin.py` → `fill.py <ranges>` → `handfix2.py` / `plate.py` / `still.py`. Never run
+`fill.py` without a range afterwards, or it overwrites these fixes.
 
 - **pin.py (B2, 1137-1146).** As the hand moved in, the tracker latched onto the hand or onto DENSITY CREAM, and the detector's refinement of
   keyframes came out too wide or too short. These ten frames are their own keyframe-only instance B2 (excluded from B), with
@@ -41,9 +43,11 @@ records each one (keys `pin`, `handfix`, `plate`, `still`). Order: `rects.py` �
   fill pulled white from the caption down into the bottle. The bottle and counter are static, so these frames use a clean plate:
   the median of the cleaned caption-free frames 2264-2278 and 2294-2308. It is level-matched and given matching grain.
   Rows above y = 946 are left original, so the caption and its outline are untouched.
-- **still.py (H1/H2, 2509-2643).** The end card is a still image in three still segments: 2509-2519, 2520-2639 and 2640-2643. Per-frame
-  grain would make the filled patch shimmer slightly on a still frame. So each segment reuses one cleaned patch, and the cleaned area
-  changes only on the frames where the source itself changes (2520 and 2640).
+- **still.py (H1/H2, 2509-2643).** The end card is a still image in three still segments: 2509-2519, 2520-2639 and 2640-2643.
+  The kit's new `"still": ["H1", "H2"]` option keeps the grain the same on every frame, and config.json uses it. But the tracked box
+  still moves by fractions of a pixel, so the filled patch still changed by up to 0.07 levels on about 50 frames. `still.py`
+  then reuses one cleaned patch per segment. The cleaned area changes only on the frames where the source itself changes
+  (2520 and 2640).
 
 ## Logos deliberately left
 
@@ -56,13 +60,14 @@ a spray, a minoxidil bottle, a clinic sign) and were not touched.
 - **1139-1141 (0:47.5):** the hand's blurred edge next to where the "k" was is rebuilt by inpainting. It reads
   naturally at 1x and 2.5x. Stepping frame by frame at high zoom, the hand's edge there is a little softer than in the original.
 - Nothing else. Every other edited frame passed the ba.py and sweep.py checks with no remnant, patch edge or flicker.
-  I also checked frames pulled from the rendered file (1024, 1139-1141, 2285, 2405, 2460).
+  I also checked frames pulled from the rendered file (1024, 1139-1141, 1800, 2015, 2285, 2405, 2460, 2579).
 
 ## check.py output
 
 ```
 frames: source 2644  output 2644   audio track: source 110.16s  output 110.16s   (container duration: source 110.27000000000001s, output 110.17s - informational)
 outside edits mean |dY|: median 0.43, worst 0.97 at frame 2158  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.04, worst 0.38 at frame 2285  (must be < 2.0)
 edited runs (frames / time):
   992-1146  (0:41.3 - 0:47.8)  155 frames
   1770-1818  (1:13.8 - 1:15.8)  49 frames
