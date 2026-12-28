@@ -33,9 +33,12 @@ region there and is cleanly removed.
 
 ## check.py
 
+Rendered with the updated `render.py` (`klib.apply_edit`, no letter outlines) from the `kaven-logo-batch` kit fix.
+
 ```
 frames: source 514  output 514   audio track: source 17.13s  output 17.13s   (container duration: source 17.25s, output 17.13s - informational)
-outside edits mean |dY|: median 0.37, worst 0.59 at frame 502  (re-encode noise is ~0.3-1.5)
+outside edits mean |dY|: median 0.37, worst 0.60 at frame 502  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.04, worst 0.24 at frame 223  (must be < 2.0)
 edited runs (frames / time):
   206-227  (0:06.9 - 0:07.6)  22 frames
   483-513  (0:16.1 - 0:17.1)  31 frames

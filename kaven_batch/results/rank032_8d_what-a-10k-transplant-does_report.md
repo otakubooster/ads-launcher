@@ -57,9 +57,12 @@ None shows letter remnants. Known compromises:
 
 ## check.py
 
+Rendered with the updated `render.py` (`klib.apply_edit`, no letter outlines) from the `kaven-logo-batch` kit fix.
+
 ```
 frames: source 1739  output 1739   audio track: source 57.98s  output 57.98s   (container duration: source 58.09s, output 57.98s - informational)
 outside edits mean |dY|: median 0.48, worst 1.14 at frame 122  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.18, worst 1.78 at frame 1703  (must be < 2.0)
 edited runs (frames / time):
   395-570  (0:13.2 - 0:19.0)  176 frames
   770-835  (0:25.7 - 0:27.8)  66 frames
@@ -67,6 +70,8 @@ edited runs (frames / time):
   1588-1738  (0:52.9 - 0:57.9)  151 frames
 RESULT: OK
 ```
+
+Only 4 of the 583 edited frames score above 1.0 (1703, 559, 561, 453). Amplified 8x, the difference between the output and the cleaned frame in those boxes is only compression grain, with no letter shapes.
 
 The final sheet (first, middle and last frame of each run, taken from the output file at 1x) shows clean bottles and
 intact captions.
