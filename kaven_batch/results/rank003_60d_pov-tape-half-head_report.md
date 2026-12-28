@@ -38,9 +38,12 @@ The only shot shorter than the 15-frame overview step is 59-66 (8 frames): the t
 
 ## check.py output
 
+Rendered with the updated `render.py` (writes through `klib.apply_edit`, no letter outlines); `check.py` includes the letter-outline test.
+
 ```
 frames: source 552  output 552   audio track: source 18.41s  output 18.41s   (container duration: source 18.53s, output 18.41s - informational)
 outside edits mean |dY|: median 0.41, worst 0.63 at frame 450  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.04, worst 0.27 at frame 185  (must be < 2.0)
 edited runs (frames / time):
   157-185  (0:05.2 - 0:06.2)  29 frames
   519-551  (0:17.3 - 0:18.4)  33 frames

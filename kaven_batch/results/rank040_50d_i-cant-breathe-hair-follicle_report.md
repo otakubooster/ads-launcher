@@ -35,9 +35,12 @@ The Kaven bottle appears only in the shots above. The cap, follicle, clipper and
 
 ## check.py output
 
+Rendered with the updated `render.py` (writes through `klib.apply_edit`, no letter outlines); `check.py` includes the letter-outline test.
+
 ```
 frames: source 1321  output 1321   audio track: source 55.04s  output 55.04s   (container duration: source 55.15s, output 55.04s - informational)
 outside edits mean |dY|: median 0.67, worst 1.07 at frame 720  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.04, worst 0.30 at frame 1285  (must be < 2.0)
 edited runs (frames / time):
   628-816  (0:26.2 - 0:34.0)  189 frames
   1195-1320  (0:49.8 - 0:55.0)  126 frames

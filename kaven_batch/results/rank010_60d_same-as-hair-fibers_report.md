@@ -53,9 +53,12 @@ I checked every edited frame with `sweep.py`. I looked at `ba.py` before/after p
 
 ## check.py output
 
+Rendered with the updated `render.py` (writes through `klib.apply_edit`, no letter outlines); `check.py` includes the letter-outline test.
+
 ```
 frames: source 929  output 929   audio track: source 31.06s  output 31.06s   (container duration: source 31.17s, output 31.06s - informational)
-outside edits mean |dY|: median 0.42, worst 0.98 at frame 315  (re-encode noise is ~0.3-1.5)
+outside edits mean |dY|: median 0.43, worst 0.98 at frame 315  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.05, worst 0.35 at frame 351  (must be < 2.0)
 edited runs (frames / time):
   0-30  (0:00.0 - 0:01.0)  31 frames
   320-366  (0:10.7 - 0:12.2)  47 frames
