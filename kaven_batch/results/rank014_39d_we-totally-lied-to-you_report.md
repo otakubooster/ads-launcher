@@ -38,9 +38,12 @@ was fixed with E2.
 
 ## check.py
 
+Rendered with the updated `render.py` (`klib.apply_edit`, no letter outlines).
+
 ```
 frames: source 1010  output 1010   audio track: source 33.6s  output 33.6s   (container duration: source 33.71s, output 33.67s - informational)
 outside edits mean |dY|: median 0.41, worst 0.91 at frame 1009  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.05, worst 0.37 at frame 625  (must be < 2.0)
 edited runs (frames / time):
   47-100  (0:01.6 - 0:03.3)  54 frames
   614-662  (0:20.5 - 0:22.1)  49 frames

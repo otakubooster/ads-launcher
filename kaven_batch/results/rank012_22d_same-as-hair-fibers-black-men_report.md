@@ -39,9 +39,12 @@ No Kaven logo appears anywhere else (no end card, graphic overlay, screenshot or
 
 ## check.py
 
+Rendered with the updated `render.py` (`klib.apply_edit`, no letter outlines).
+
 ```
 frames: source 1044  output 1044   audio track: source 34.8s  output 34.8s   (container duration: source 34.92s, output 34.81s - informational)
 outside edits mean |dY|: median 0.54, worst 1.02 at frame 68  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.05, worst 0.34 at frame 1029  (must be < 2.0)
 edited runs (frames / time):
   0-86  (0:00.0 - 0:02.9)  87 frames
   318-360  (0:10.6 - 0:12.0)  43 frames

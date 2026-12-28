@@ -28,9 +28,12 @@ None.
 
 ## check.py
 
+Rendered with the updated `render.py` (`klib.apply_edit`, no letter outlines).
+
 ```
 frames: source 759  output 759   audio track: source 31.63s  output 31.63s   (container duration: source 31.74s, output 31.64s - informational)
 outside edits mean |dY|: median 0.67, worst 1.30 at frame 480  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.04, worst 0.19 at frame 664  (must be < 2.0)
 edited runs (frames / time):
   597-758  (0:24.9 - 0:31.6)  162 frames
 RESULT: OK
