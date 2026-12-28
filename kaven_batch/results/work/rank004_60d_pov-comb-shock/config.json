@@ -1,0 +1,53 @@
+{
+ "video": "/home/user/ads-launcher/kaven_batch/videos/rank004_60d_pov-comb-shock.mp4",
+ "W": 720,
+ "H": 1276,
+ "fps": "30",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": "tv",
+  "space": "bt709",
+  "primaries": "bt709",
+  "trc": "bt709"
+ },
+ "duration": 17.25,
+ "audio": true,
+ "nframes": 514,
+ "instances": {
+  "A": {
+   "a": 206,
+   "b": 227,
+   "seed": 216,
+   "r": [
+    391,
+    637,
+    118,
+    46,
+    4
+   ]
+  },
+  "B": {
+   "a": 483,
+   "b": 513,
+   "seed": 513,
+   "r": [
+    210,
+    587,
+    142,
+    42,
+    39
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "Two shots with the Kaven bottle: A 206-227 (bathroom close-up), B 483-513 (end shot, bottle tilted ~40 deg). Kit track.py held both shots on every frame; no keyframes needed. pad B [2,2] covers the tip of the 'k' ascender (frame 500). The 'trykaven.com' / 'try for free' caption in B is a burned-in overlay and is kept.",
+ "pad": {
+  "B": [
+   2,
+   2
+  ]
+ }
+}
