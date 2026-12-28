@@ -80,3 +80,11 @@ whip pans and motion blur; spend your time there. A few heavily blurred transiti
 acceptable only if you have tried keyframes, blur margins and pads, and you must list them in the report.
 
 `example/rank018_config.json` is a finished config (gloved close-up of the bottle, plus the end-card bottle) for reference.
+
+## Update: renderer fix (re-render before pushing)
+
+`render.py` now writes cleaned pixels through `klib.apply_edit`. The old version could leave a faint outline of the
+removed letters (6-20 levels) wherever the letters or the bottle were clipped in RGB: white letters on a black bottle,
+or sub-black shadows. `check.py` now runs a letter-outline test (must be < 2.0), and it is part of `RESULT`.
+`fill.py` accepts `"still": ["A"]` (the same grain on every frame, for still graphics and end cards) and
+`"grain": {"A": k}` (grain strength, default 0.7).

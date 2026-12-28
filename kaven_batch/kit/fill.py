@@ -70,8 +70,12 @@ def clean_one(img, ent, cfg, name, i, rng):
     hp = g - cv2.GaussianBlur(g, (0, 0), 1.0)
     ring = cv2.dilate(reg.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) & clean
     sd = float(np.clip(1.4826 * np.median(np.abs(hp[ring] - np.median(hp[ring]))) if ring.sum() > 20 else 1.0, 0.3, 2.5))
+    # "still": [names] -> same grain pattern on every frame (for still graphics / end cards, avoids shimmer);
+    # "grain": {name: k} -> grain strength (default 0.7, 0 = none)
+    if name in cfg.get("still", []):
+        import zlib; rng = np.random.default_rng(zlib.crc32(name.encode()))
     nz = cv2.GaussianBlur(rng.normal(0, 1, reg.shape).astype(np.float32), (0, 0), 0.6)
-    nz *= sd / max(1e-6, float(np.std(nz))) * 0.7
+    nz *= sd / max(1e-6, float(np.std(nz))) * float(cfg.get("grain", {}).get(name, 0.7))
     fill = fill + nz[..., None]
     alpha = np.clip(cv2.GaussianBlur(reg.astype(np.float32), (0, 0), 0.8) * 1.6, 0, 1); alpha[reg] = 1.0
     F = cv2.warpAffine(fill, Mi, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
