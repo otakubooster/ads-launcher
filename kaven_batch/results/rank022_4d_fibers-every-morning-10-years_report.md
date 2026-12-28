@@ -69,13 +69,16 @@ These are all motion-smear frames. I tried keyframes, blur margins and pads firs
   - ba.py before/after pairs of the sharpest, most blurred, first and last frame of every shot, and every smear frame (2.5x-4x).
   - sweep.py of every frame of A, B and E.
   - Fixed-crop sequence sheets across 994-1004, 1034-1042 and 1902-1913, to look for flicker where the bottle enters or leaves.
-  - check.py's final sheet at normal size.
+  - check.py's final sheet at normal size, and source-vs-output crops from the re-rendered file.
 
 ## check.py
+
+Re-rendered with the updated `render.py` from `kaven_batch` (commit f696ee8). It writes edits through `klib.apply_edit`, so no outline of the removed letters remains. The cleaned frames themselves are unchanged. I checked crops taken from the encoded output, including the frame with the worst outline score (2037), and no outline shows.
 
 ```
 frames: source 2058  output 2058   audio track: source 85.8s  output 85.8s   (container duration: source 85.91s, output 85.8s - informational)
 outside edits mean |dY|: median 0.56, worst 0.81 at frame 840  (re-encode noise is ~0.3-1.5)
+letter-outline test inside edits: median 0.17, worst 1.02 at frame 2037  (must be < 2.0)
 edited runs (frames / time):
   996-1039  (0:41.5 - 0:43.3)  44 frames
   1904-2057  (1:19.3 - 1:25.7)  154 frames
