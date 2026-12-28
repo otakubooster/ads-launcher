@@ -1,0 +1,47 @@
+{
+ "video": "/home/user/ads-launcher/kaven_batch/videos/rank019_34d_pov-wipe-test.mp4",
+ "W": 720,
+ "H": 1276,
+ "fps": "30",
+ "pix_fmt": "yuv420p",
+ "color": {
+  "range": "tv",
+  "space": "bt709",
+  "primaries": "bt709",
+  "trc": "bt709"
+ },
+ "duration": 14.7,
+ "audio": true,
+ "nframes": 436,
+ "instances": {
+  "A": {
+   "a": 205,
+   "b": 237,
+   "seed": 230,
+   "r": [
+    210,
+    581,
+    162,
+    46,
+    37
+   ]
+  },
+  "B": {
+   "a": 406,
+   "b": 435,
+   "seed": 431,
+   "r": [
+    210,
+    581,
+    162,
+    46,
+    37
+   ]
+  }
+ },
+ "keyframes": {},
+ "blur": {},
+ "exclude": {},
+ "captions": [],
+ "notes": "A 205-237: selfie shot, hand brings the bottle toward the camera (wordmark tilted ~27-37 deg, grows 85->162 px wide). B 406-435: the same footage re-used as the end shot under the 'try for free / trykaven.com' overlay (kept). Frames 0-27: a different brand's 'Hair' fiber spray, not Kaven, untouched. No keyframes/blur/pad needed; stock fill.py."
+}
