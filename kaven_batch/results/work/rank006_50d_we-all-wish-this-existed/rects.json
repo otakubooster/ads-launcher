@@ -1,0 +1,3384 @@
+{
+"A": {
+"179": {
+"r": [
+385.84627578739213,
+650.5284420614823,
+120.41941405696,
+37.2364020736,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000179.png"
+},
+"180": {
+"r": [
+388.1029713679329,
+650.1669077351834,
+121.0485351424,
+37.591005184,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000180.png"
+},
+"181": {
+"r": [
+390.45438500084686,
+647.9305314537107,
+121.121337856,
+36.97751296,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000181.png"
+},
+"182": {
+"r": [
+389.7729026551747,
+647.9658487800718,
+121.30334464,
+36.9437824,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000182.png"
+},
+"183": {
+"r": [
+391.17037349915284,
+645.0805930346462,
+121.7583616,
+36.859456,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000183.png"
+},
+"184": {
+"r": [
+391.49422419563865,
+642.0902119793333,
+121.395904,
+36.64864,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000184.png"
+},
+"185": {
+"r": [
+392.8640676953632,
+641.4173830986111,
+121.98976,
+36.1216,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000185.png"
+},
+"186": {
+"r": [
+392.9549994774741,
+640.6167041210035,
+121.9744,
+36.304,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000186.png"
+},
+"187": {
+"r": [
+393.3896714657691,
+640.2203627100838,
+121.936,
+36.76,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000187.png"
+},
+"188": {
+"r": [
+394.56384777655614,
+639.3686820627585,
+121.84,
+36.4,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000188.png"
+},
+"189": {
+"r": [
+396.9477382532343,
+639.4972602622232,
+121.60000000000001,
+37.0,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000189.png"
+},
+"190": {
+"r": [
+396.952812042097,
+638.4922862059891,
+121.0,
+37.0,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000190.png"
+},
+"191": {
+"r": [
+400.331555978701,
+640.0855474168334,
+122.2,
+37.6,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000191.png"
+},
+"192": {
+"r": [
+399.49984103017914,
+639.8099447068718,
+122.08000000000001,
+37.24,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000192.png"
+},
+"193": {
+"r": [
+403.2028514208889,
+639.2940686567712,
+122.03200000000001,
+37.696,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000193.png"
+},
+"194": {
+"r": [
+403.00260691670394,
+639.6707708023671,
+121.4128,
+37.2784,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000194.png"
+},
+"195": {
+"r": [
+403.4938075742149,
+641.0494109258565,
+121.76512000000001,
+36.511359999999996,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000195.png"
+},
+"196": {
+"r": [
+409.8493257501429,
+645.3177789395127,
+121.90604800000001,
+36.804544,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000196.png"
+},
+"197": {
+"r": [
+408.7305359238218,
+645.0957654080872,
+121.3624192,
+36.3218176,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000197.png"
+},
+"198": {
+"r": [
+414.10141494245784,
+647.233107848472,
+119.94496767999999,
+36.12872704,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000198.png"
+},
+"199": {
+"r": [
+414.7539044435102,
+645.0089453467846,
+119.97798707199999,
+36.051490816,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000199.png"
+},
+"200": {
+"r": [
+421.4538903476587,
+641.2433119482038,
+127.19119482880001,
+39.6205963264,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000200.png"
+},
+"201": {
+"r": [
+424.8535892829808,
+640.5005676983077,
+130.07647793152,
+41.04823853056,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000201.png"
+},
+"202": {
+"r": [
+424.745193399756,
+640.7800047659603,
+131.230591172608,
+41.019295412224,
+5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000202.png"
+},
+"203": {
+"r": [
+426.28773918327585,
+638.5497098810677,
+131.0922364690432,
+41.6077181648896,
+5.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000203.png"
+},
+"204": {
+"r": [
+428.60095239212956,
+638.9140813839706,
+129.83689458761728,
+41.84308726595584,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000204.png"
+},
+"205": {
+"r": [
+429.0515776220755,
+640.3055466876756,
+126.3347578350469,
+41.937234906382336,
+4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000205.png"
+},
+"206": {
+"r": [
+428.0561162188179,
+642.1591957500798,
+123.13390313401877,
+41.97489396255293,
+3.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000206.png"
+},
+"207": {
+"r": [
+427.71461237895716,
+641.8204423301568,
+122.45356125360752,
+41.38995758502117,
+3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000207.png"
+},
+"208": {
+"r": [
+428.71674141593235,
+643.5867787219702,
+119.18142450144302,
+41.755983034008466,
+2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000208.png"
+},
+"209": {
+"r": [
+428.5773280568113,
+643.9863538935142,
+116.67256980057721,
+43.102393213603385,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000209.png"
+},
+"210": {
+"r": [
+431.0096566175647,
+643.6599705387788,
+114.46902792023089,
+43.64095728544135,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000210.png"
+},
+"211": {
+"r": [
+432.89294138747425,
+645.0184448712205,
+112.38761116809235,
+43.856382914176535,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000211.png"
+},
+"212": {
+"r": [
+433.9364345901398,
+644.044847213722,
+112.15504446723695,
+43.94255316567062,
+2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000212.png"
+},
+"213": {
+"r": [
+435.08127746299266,
+645.0609864631706,
+110.26201778689477,
+43.377021266268244,
+1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000213.png"
+},
+"214": {
+"r": [
+439.4980324780376,
+647.670537458791,
+107.7048071147579,
+43.7508085065073,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000214.png"
+},
+"215": {
+"r": [
+443.18864029085734,
+652.1192456337241,
+105.48192284590317,
+44.500323402602916,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000215.png"
+},
+"216": {
+"r": [
+446.4692744172363,
+654.5379854347796,
+102.19276913836127,
+44.80012936104117,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000216.png"
+},
+"217": {
+"r": [
+445.953783066866,
+654.8106659722339,
+101.4771076553445,
+45.52005174441646,
+-0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000217.png"
+},
+"218": {
+"r": [
+449.3270961742335,
+655.6300263953538,
+96.9908430621378,
+45.80802069776658,
+-1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000218.png"
+},
+"219": {
+"r": [
+451.54061510946934,
+655.4044042206385,
+94.59633722485512,
+45.92320827910663,
+-1.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_A_000219.png"
+}
+},
+"G": {
+"803": {
+"r": [
+293.7735857047825,
+606.5867456758305,
+93.76354052119319,
+26.759937773600644,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000803.png"
+},
+"804": {
+"r": [
+294.0302849318232,
+606.858345581819,
+93.40885130298298,
+26.39984443400161,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000804.png"
+},
+"805": {
+"r": [
+294.34775921287246,
+607.1427823351473,
+94.02212825745745,
+26.999611085004027,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000805.png"
+},
+"806": {
+"r": [
+293.02516905944003,
+606.7520335631965,
+94.05532064364364,
+26.999027712510067,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000806.png"
+},
+"807": {
+"r": [
+291.404405960826,
+606.1134028857389,
+94.13830160910909,
+26.99756928127517,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000807.png"
+},
+"808": {
+"r": [
+290.82858545038613,
+605.0921957383802,
+94.34575402277274,
+26.993923203187926,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000808.png"
+},
+"809": {
+"r": [
+289.98754561001755,
+605.0743695597259,
+94.86438505693184,
+26.98480800796981,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000809.png"
+},
+"810": {
+"r": [
+289.6217468989165,
+605.1007271479936,
+94.6609626423296,
+26.962020019924527,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000810.png"
+},
+"811": {
+"r": [
+287.85249119859543,
+605.2193804763235,
+94.152406605824,
+26.905050049811315,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000811.png"
+},
+"812": {
+"r": [
+287.8371980115947,
+605.7057510003627,
+94.38101651456,
+26.76262512452829,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000812.png"
+},
+"813": {
+"r": [
+286.23006684059465,
+607.0822882676373,
+94.9525412864,
+26.406562811320732,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000813.png"
+},
+"814": {
+"r": [
+286.1545940946186,
+607.5719315514061,
+94.88135321600001,
+27.016407028301824,
+1.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000814.png"
+},
+"815": {
+"r": [
+286.2220095166639,
+607.5168922337567,
+94.70338304,
+27.041017570754562,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000815.png"
+},
+"816": {
+"r": [
+285.1146029951354,
+607.3013096754978,
+94.2584576,
+27.1025439268864,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000816.png"
+},
+"817": {
+"r": [
+284.3688896214921,
+608.3619650420275,
+94.64614399999999,
+27.256359817216,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000817.png"
+},
+"818": {
+"r": [
+282.82908931119186,
+609.4862088539993,
+95.61536,
+27.64089954304,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000818.png"
+},
+"819": {
+"r": [
+281.85363722730455,
+609.7715219845179,
+95.0384,
+27.1022488576,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000819.png"
+},
+"820": {
+"r": [
+282.6796935779226,
+609.1794435706748,
+95.096,
+27.255622144,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000820.png"
+},
+"821": {
+"r": [
+282.2368885106593,
+609.2044175886135,
+95.24000000000001,
+27.63905536,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000821.png"
+},
+"822": {
+"r": [
+282.7903503877578,
+610.9930724059548,
+95.6,
+27.0976384,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000822.png"
+},
+"823": {
+"r": [
+282.8367676413474,
+611.2223181962933,
+95.0,
+27.244096,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000823.png"
+},
+"824": {
+"r": [
+282.1006976018868,
+609.3203023994259,
+95.0,
+27.61024,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000824.png"
+},
+"825": {
+"r": [
+280.8435947106235,
+609.6245439132401,
+95.0,
+27.0256,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000825.png"
+},
+"826": {
+"r": [
+280.4228573355058,
+609.2488581399407,
+95.0,
+27.064,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000826.png"
+},
+"827": {
+"r": [
+281.38962751114883,
+608.4772653743005,
+95.0,
+27.16,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000827.png"
+},
+"828": {
+"r": [
+283.0044014824457,
+606.7912924686153,
+95.0,
+27.4,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000828.png"
+},
+"829": {
+"r": [
+284.00872652285886,
+606.300038062932,
+95.0,
+28.0,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000829.png"
+},
+"830": {
+"r": [
+284.0087264289733,
+606.3000380764709,
+95.0,
+28.0,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000830.png"
+},
+"831": {
+"r": [
+285.0139243174931,
+605.7087873294786,
+95.0,
+28.0,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000831.png"
+},
+"832": {
+"r": [
+286.6126419504777,
+605.8627444504029,
+95.0,
+27.4,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000832.png"
+},
+"833": {
+"r": [
+286.5640569034634,
+606.8463579507054,
+95.0,
+27.76,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000833.png"
+},
+"834": {
+"r": [
+287.0361085291882,
+607.3008945949052,
+95.6,
+27.304000000000002,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000834.png"
+},
+"835": {
+"r": [
+287.77893795012574,
+607.6216291431863,
+96.44,
+27.721600000000002,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000835.png"
+},
+"836": {
+"r": [
+287.44247493058197,
+606.2247837660547,
+96.17599999999999,
+27.888640000000002,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000836.png"
+},
+"837": {
+"r": [
+287.68072245944677,
+605.557563786508,
+96.07039999999999,
+27.955456,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000837.png"
+},
+"838": {
+"r": [
+289.35966934827377,
+605.2374548114068,
+96.02815999999999,
+27.982182400000003,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000838.png"
+},
+"839": {
+"r": [
+288.9415147062261,
+605.0596765168851,
+96.01126399999998,
+27.992872960000003,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000839.png"
+},
+"840": {
+"r": [
+288.27604332044586,
+605.4601016537192,
+96.00450559999999,
+27.397149184,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000840.png"
+},
+"841": {
+"r": [
+288.48660808696957,
+604.109894172597,
+96.00180223999999,
+27.1588596736,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000841.png"
+},
+"842": {
+"r": [
+288.700310596357,
+604.5622906415647,
+96.60072089599998,
+27.66354386944,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000842.png"
+},
+"843": {
+"r": [
+287.8878783376176,
+604.8302040261955,
+96.2402883584,
+27.265417547776,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000843.png"
+},
+"844": {
+"r": [
+287.78325597259266,
+605.0961705628811,
+96.09611534336,
+27.706167019110403,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000844.png"
+},
+"845": {
+"r": [
+287.7432217032472,
+604.1966580030937,
+96.638446137344,
+27.282466807644163,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000845.png"
+},
+"846": {
+"r": [
+287.7352060291027,
+604.7334308553683,
+96.2553784549376,
+27.712986723057668,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000846.png"
+},
+"847": {
+"r": [
+286.60120523812185,
+604.976157436252,
+96.70215138197503,
+27.28519468922307,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000847.png"
+},
+"848": {
+"r": [
+284.888277440919,
+605.1849933536396,
+96.28086055279002,
+27.714077875689227,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000848.png"
+},
+"849": {
+"r": [
+283.72146255777733,
+603.7379046007289,
+96.71234422111601,
+27.885631150275692,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000849.png"
+},
+"850": {
+"r": [
+283.97000351976993,
+604.049527901746,
+96.2849376884464,
+27.95425246011028,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000850.png"
+},
+"851": {
+"r": [
+283.4664736962434,
+603.7994110276321,
+96.11397507537856,
+27.381700984044112,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000851.png"
+},
+"852": {
+"r": [
+283.6536659877519,
+604.5810947840574,
+96.04559003015143,
+27.752680393617645,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000852.png"
+},
+"853": {
+"r": [
+284.33914480018865,
+603.4260242524253,
+96.01823601206057,
+27.90107215744706,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000853.png"
+},
+"854": {
+"r": [
+285.3239758801508,
+603.8864227096901,
+96.00729440482422,
+27.960428862978826,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000854.png"
+},
+"855": {
+"r": [
+284.007864155007,
+604.2053784182489,
+96.60291776192969,
+27.984171545191533,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000855.png"
+},
+"856": {
+"r": [
+284.7753044393596,
+604.4340840691813,
+96.84116710477187,
+27.993668618076615,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000856.png"
+},
+"857": {
+"r": [
+285.57425885275774,
+605.0837778047477,
+96.93646684190875,
+27.397467447230646,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000857.png"
+},
+"858": {
+"r": [
+285.8203864325667,
+604.3753157413803,
+96.37458673676349,
+27.75898697889226,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000858.png"
+},
+"859": {
+"r": [
+285.7277892886007,
+604.309675093577,
+96.74983469470538,
+27.903594791556905,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000859.png"
+},
+"860": {
+"r": [
+285.5961204663651,
+604.4142397293471,
+96.29993387788215,
+27.961437916622764,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000860.png"
+},
+"861": {
+"r": [
+285.83793490778277,
+605.537661622538,
+96.11997355115287,
+27.98457516664911,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000861.png"
+},
+"862": {
+"r": [
+285.4835914879245,
+605.2304562572102,
+96.04798942046114,
+27.993830066659644,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000862.png"
+},
+"863": {
+"r": [
+283.31906173327974,
+606.0383920953582,
+96.61919576818445,
+27.99753202666386,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000863.png"
+},
+"864": {
+"r": [
+282.06303357183316,
+606.5272281483198,
+96.24767830727379,
+27.999012810665544,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000864.png"
+},
+"865": {
+"r": [
+282.1864601138625,
+606.8296644524394,
+96.6990713229095,
+27.999605124266218,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000865.png"
+},
+"866": {
+"r": [
+280.74885782132566,
+604.9984502642554,
+96.8796285291638,
+27.999842049706487,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000866.png"
+},
+"867": {
+"r": [
+279.19465501640894,
+603.8939228657172,
+96.95185141166552,
+27.999936819882596,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000867.png"
+},
+"868": {
+"r": [
+279.4966923127343,
+604.2421130014518,
+96.9807405646662,
+27.999974727953038,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000868.png"
+},
+"869": {
+"r": [
+278.3996601576721,
+603.9398907696898,
+97.59229622586648,
+27.399989891181214,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000869.png"
+},
+"870": {
+"r": [
+277.4179858916195,
+602.6557078358652,
+97.2369184903466,
+27.759995956472487,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000870.png"
+},
+"871": {
+"r": [
+276.3126325815783,
+602.2407117582867,
+97.69476739613864,
+27.903998382588995,
+0.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_G_000871.png"
+}
+},
+"F": {
+"781": {
+"r": [
+320.1274322805162,
+564.670951736447,
+90.666491904,
+28.466588672,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000781.png"
+},
+"782": {
+"r": [
+320.17509021004884,
+565.028690410224,
+91.66622976,
+29.16647168,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000782.png"
+},
+"783": {
+"r": [
+321.03321204823396,
+564.3402201958601,
+92.6655744,
+29.416179200000002,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000783.png"
+},
+"784": {
+"r": [
+319.2560164413782,
+562.2913678460088,
+93.663936,
+30.040448,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000784.png"
+},
+"785": {
+"r": [
+320.8984705512497,
+561.0767444083232,
+94.65984,
+30.10112,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000785.png"
+},
+"786": {
+"r": [
+320.9498594894666,
+562.2531155315237,
+95.64959999999999,
+30.2528,
+-2.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000786.png"
+},
+"787": {
+"r": [
+322.45938864243783,
+561.8507085131466,
+96.624,
+30.631999999999998,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000787.png"
+},
+"788": {
+"r": [
+320.8802876376268,
+561.4455709740885,
+97.56,
+30.08,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000788.png"
+},
+"789": {
+"r": [
+323.71031014160206,
+564.5486944471403,
+98.4,
+27.2,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000789.png"
+},
+"790": {
+"r": [
+324.60024366919237,
+558.5139597986811,
+99.0,
+32.0,
+-2.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000790.png"
+},
+"791": {
+"r": [
+325.20682031815227,
+557.4766033791574,
+99.6,
+33.2,
+-3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000791.png"
+},
+"792": {
+"r": [
+328.3326421927737,
+554.906975733631,
+100.44,
+33.68,
+-3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000792.png"
+},
+"793": {
+"r": [
+327.34122678705216,
+553.9961059324783,
+100.776,
+33.872,
+-3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000793.png"
+},
+"794": {
+"r": [
+327.45225550969025,
+551.6021088735613,
+102.1104,
+33.9488,
+-3.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000794.png"
+},
+"795": {
+"r": [
+327.5629650052017,
+549.2380878806321,
+103.24416,
+33.97952,
+-3.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000795.png"
+},
+"796": {
+"r": [
+329.2079383326087,
+547.7400876988434,
+104.297664,
+35.191807999999995,
+-4.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000796.png"
+},
+"797": {
+"r": [
+327.1956015651314,
+545.2840987118309,
+105.31906559999999,
+35.6767232,
+-4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000797.png"
+},
+"798": {
+"r": [
+327.2353491869603,
+544.198766453383,
+106.92762624,
+35.87068927999999,
+-4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000798.png"
+},
+"799": {
+"r": [
+328.36211545002504,
+541.6381406594271,
+108.17105049599999,
+35.948275712,
+-5.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000799.png"
+},
+"800": {
+"r": [
+330.0426231417547,
+538.5760557924655,
+108.66842019839999,
+36.5793102848,
+-5.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000800.png"
+},
+"801": {
+"r": [
+332.2042144565439,
+536.2465922613655,
+109.46736807936,
+36.831724113920004,
+-6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000801.png"
+},
+"802": {
+"r": [
+334.39702631101545,
+534.0030505484331,
+110.38694723174399,
+36.932689645568004,
+-6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_F_000802.png"
+}
+},
+"B": {
+"220": {
+"r": [
+260.57702158473217,
+688.32562628455,
+74.084842496,
+24.038793216,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000220.png"
+},
+"221": {
+"r": [
+257.75179062287623,
+688.9230532366939,
+74.21210624,
+24.096983039999998,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000221.png"
+},
+"222": {
+"r": [
+253.7634440544344,
+686.3989901824098,
+74.5302656,
+24.2424576,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000222.png"
+},
+"223": {
+"r": [
+250.01817854667397,
+685.2394424786435,
+73.825664,
+24.606144,
+6.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000223.png"
+},
+"224": {
+"r": [
+245.69779797830125,
+682.0006509962208,
+73.56416,
+24.01536,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000224.png"
+},
+"225": {
+"r": [
+245.77690515167478,
+683.264513002817,
+72.9104,
+24.0384,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000225.png"
+},
+"226": {
+"r": [
+244.05409325932766,
+678.3297734125749,
+72.776,
+24.096,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000226.png"
+},
+"227": {
+"r": [
+240.80840999363772,
+673.175807343096,
+72.44,
+24.240000000000002,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000227.png"
+},
+"228": {
+"r": [
+239.0803212579977,
+666.1125586080468,
+71.6,
+24.6,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000228.png"
+},
+"229": {
+"r": [
+238.77514729729785,
+661.5412941031876,
+71.0,
+24.0,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000229.png"
+},
+"230": {
+"r": [
+239.17216757790794,
+661.5900416263656,
+71.0,
+24.0,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000230.png"
+},
+"231": {
+"r": [
+238.85618649764083,
+656.6144455592216,
+69.8,
+23.4,
+7.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000231.png"
+},
+"232": {
+"r": [
+241.58371992495486,
+652.5187730671926,
+69.32,
+21.96,
+10.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000232.png"
+},
+"233": {
+"r": [
+245.1049646805693,
+654.0543538772026,
+68.52799999999999,
+22.584,
+11.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000233.png"
+},
+"234": {
+"r": [
+249.2385428793707,
+658.2591636103945,
+67.6112,
+21.6336,
+15.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000234.png"
+},
+"235": {
+"r": [
+249.82407639623693,
+658.7728251819349,
+67.24448,
+21.85344,
+15.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000235.png"
+},
+"236": {
+"r": [
+254.9981930865879,
+660.3534664694573,
+67.097792,
+22.541376,
+18.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000236.png"
+},
+"237": {
+"r": [
+257.82180416482197,
+662.4615284637283,
+67.03911679999999,
+22.2165504,
+19.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000237.png"
+},
+"238": {
+"r": [
+256.6180149882015,
+663.4164063124315,
+67.01564671999999,
+19.686620159999997,
+19.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000238.png"
+},
+"239": {
+"r": [
+257.163363780751,
+660.689622457377,
+67.006258688,
+22.274648063999997,
+18.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000239.png"
+},
+"240": {
+"r": [
+257.499113481132,
+659.6728114356392,
+67.0025034752,
+23.3098592256,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000240.png"
+},
+"241": {
+"r": [
+256.147294146078,
+659.6584296158314,
+67.60100139008,
+22.52394369024,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000241.png"
+},
+"242": {
+"r": [
+256.1566802898755,
+657.5102853639673,
+67.840400556032,
+22.809577476096,
+17.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000242.png"
+},
+"243": {
+"r": [
+253.83286249601832,
+659.0126923276546,
+68.5361602224128,
+22.923830990438397,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000243.png"
+},
+"244": {
+"r": [
+250.97694951893268,
+658.6979255832906,
+69.41446408896512,
+22.96953239617536,
+12.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000244.png"
+},
+"245": {
+"r": [
+249.56146054591122,
+659.64148320905,
+69.76578563558604,
+22.987812958470144,
+12.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000245.png"
+},
+"246": {
+"r": [
+247.62345658508212,
+659.0073972520606,
+70.50631425423441,
+22.995125183388055,
+10.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000246.png"
+},
+"247": {
+"r": [
+246.99712713157695,
+658.7193189708046,
+71.40252570169376,
+22.998050073355223,
+9.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000247.png"
+},
+"248": {
+"r": [
+246.12624506652128,
+656.466986220881,
+72.3610102806775,
+22.99922002934209,
+7.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000248.png"
+},
+"249": {
+"r": [
+247.12794553998344,
+653.7687036663215,
+72.744404112271,
+23.599688011736838,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000249.png"
+},
+"250": {
+"r": [
+247.14654489072575,
+653.1950481814522,
+73.4977616449084,
+23.239875204694734,
+6.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000250.png"
+},
+"251": {
+"r": [
+249.8053040055402,
+649.1874778398035,
+74.39910465796336,
+23.695950081877893,
+4.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000251.png"
+},
+"252": {
+"r": [
+251.53554496869006,
+645.2443814833139,
+75.35964186318535,
+23.878380032751156,
+3.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_B_000252.png"
+}
+},
+"D": {
+"692": {
+"r": [
+131.2907020486802,
+683.793277920124,
+87.128216006656,
+28.002656829440003,
+12.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000692.png"
+},
+"693": {
+"r": [
+131.4837273563591,
+685.2645861135611,
+87.32054001664,
+28.006642073600002,
+12.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000693.png"
+},
+"694": {
+"r": [
+130.75936285413889,
+684.0535817245814,
+87.80135004159999,
+28.016605184000003,
+12.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000694.png"
+},
+"695": {
+"r": [
+127.0858171098755,
+681.4459622201978,
+89.003375104,
+28.041512960000002,
+15.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000695.png"
+},
+"696": {
+"r": [
+129.04595416601114,
+682.1997869316236,
+89.00843775999999,
+28.1037824,
+15.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000696.png"
+},
+"697": {
+"r": [
+131.40185578071774,
+682.9434509783267,
+89.0210944,
+28.259456,
+13.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000697.png"
+},
+"698": {
+"r": [
+130.84861874982218,
+684.0364901913433,
+89.052736,
+28.64864,
+13.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000698.png"
+},
+"699": {
+"r": [
+132.49705949980398,
+684.8076653514948,
+89.13184,
+28.1216,
+13.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000699.png"
+},
+"700": {
+"r": [
+134.34529805983027,
+684.7074343521369,
+89.3296,
+28.304000000000002,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000700.png"
+},
+"701": {
+"r": [
+134.14170124055624,
+684.7127285935751,
+89.82400000000001,
+28.759999999999998,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000701.png"
+},
+"702": {
+"r": [
+135.32676540012832,
+683.1434592073987,
+89.56,
+28.400000000000002,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000702.png"
+},
+"703": {
+"r": [
+133.920814065995,
+682.9244619951692,
+90.4,
+29.0,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000703.png"
+},
+"704": {
+"r": [
+133.62569339605506,
+682.2283996469096,
+91.0,
+29.0,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000704.png"
+},
+"705": {
+"r": [
+133.29517909891803,
+681.1100238303252,
+91.0,
+29.0,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000705.png"
+},
+"706": {
+"r": [
+130.44274169586203,
+680.563234569862,
+91.0,
+29.0,
+16.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000706.png"
+},
+"707": {
+"r": [
+127.12117165511839,
+682.3488190531307,
+91.6,
+28.400000000000002,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000707.png"
+},
+"708": {
+"r": [
+127.24750902099694,
+681.8864657419562,
+91.84,
+27.560000000000002,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000708.png"
+},
+"709": {
+"r": [
+125.34354269521997,
+679.0555408830694,
+91.936,
+28.424,
+17.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000709.png"
+},
+"710": {
+"r": [
+125.60044819426827,
+677.189466055188,
+91.9744,
+28.169600000000003,
+20.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000710.png"
+},
+"711": {
+"r": [
+127.33530158876285,
+671.0511770738359,
+91.38976,
+28.067840000000004,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000711.png"
+},
+"712": {
+"r": [
+128.8576376044797,
+662.6238486099923,
+91.75590399999999,
+28.627136,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000712.png"
+},
+"713": {
+"r": [
+128.8711983330284,
+663.7254422786764,
+91.90236159999999,
+29.4508544,
+21.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000713.png"
+},
+"714": {
+"r": [
+130.34061319715397,
+649.519128557909,
+93.16094464,
+30.98034176,
+24.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000714.png"
+},
+"715": {
+"r": [
+132.90457780268946,
+633.4865571152452,
+93.664377856,
+32.792136704,
+26.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000715.png"
+},
+"716": {
+"r": [
+141.85134978776904,
+611.1271530735648,
+94.4657511424,
+32.9168546816,
+25.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000716.png"
+},
+"717": {
+"r": [
+148.07115056291065,
+588.3755282752567,
+95.38630045695999,
+34.16674187264,
+24.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_D_000717.png"
+}
+},
+"E": {
+"718": {
+"r": [
+180.62222086234362,
+598.2598290078466,
+82.34707036178767,
+30.101858241676346,
+26.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000718.png"
+},
+"719": {
+"r": [
+188.75759018927127,
+582.7676002281355,
+85.86767590446917,
+28.754645604190866,
+27.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000719.png"
+},
+"720": {
+"r": [
+194.18299542480935,
+568.476050962421,
+88.66918976117293,
+28.386614010477167,
+29.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000720.png"
+},
+"721": {
+"r": [
+197.42252631304234,
+556.5176381349055,
+92.67297440293234,
+30.466535026192915,
+30.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000721.png"
+},
+"722": {
+"r": [
+202.72485999611462,
+545.6804582174792,
+96.68243600733084,
+31.166337565482284,
+31.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000722.png"
+},
+"723": {
+"r": [
+203.60953808476785,
+544.678686782572,
+99.2060900183271,
+31.415843913705714,
+30.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000723.png"
+},
+"724": {
+"r": [
+207.07246058973948,
+537.1578516422458,
+104.01522504581774,
+32.03960978426429,
+32.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000724.png"
+},
+"725": {
+"r": [
+210.48836756836081,
+529.8907425564104,
+110.03806261454437,
+33.599024460660736,
+31.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000725.png"
+},
+"726": {
+"r": [
+214.98457919315638,
+529.0221365885847,
+117.59515653636095,
+35.99756115165184,
+32.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000726.png"
+},
+"727": {
+"r": [
+215.67267297110692,
+531.2299896992581,
+122.9878913409024,
+37.4939028791296,
+32.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000727.png"
+},
+"728": {
+"r": [
+216.0041158147652,
+530.9501184784044,
+125.969728352256,
+38.234757197824,
+32.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000728.png"
+},
+"729": {
+"r": [
+217.11315036468602,
+533.1066151152863,
+133.42432088063998,
+40.08689299456,
+33.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000729.png"
+},
+"730": {
+"r": [
+214.10575554742866,
+536.313957934296,
+141.56080220159998,
+43.2172324864,
+33.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000730.png"
+},
+"731": {
+"r": [
+212.07290995028973,
+541.9532411532205,
+148.402005504,
+45.043081216000004,
+33.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000731.png"
+},
+"732": {
+"r": [
+208.2032393696128,
+551.9045075297856,
+153.50501376,
+46.607703040000004,
+34.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000732.png"
+},
+"733": {
+"r": [
+207.18211217634604,
+552.2729023748535,
+155.7625344,
+47.5192576,
+34.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000733.png"
+},
+"734": {
+"r": [
+204.0360186367384,
+563.4142812627333,
+161.406336,
+49.798144,
+35.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000734.png"
+},
+"735": {
+"r": [
+201.9178155595564,
+576.6541364039726,
+166.51584,
+52.495360000000005,
+34.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000735.png"
+},
+"736": {
+"r": [
+201.74173034179177,
+591.4189207796742,
+170.2896,
+53.2384,
+35.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000736.png"
+},
+"737": {
+"r": [
+201.1256948483242,
+603.9591234312907,
+172.224,
+52.096000000000004,
+35.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000737.png"
+},
+"738": {
+"r": [
+199.55463595543824,
+603.839092695991,
+172.56,
+52.239999999999995,
+36.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000738.png"
+},
+"739": {
+"r": [
+201.331737658873,
+608.0845632242057,
+173.4,
+52.599999999999994,
+36.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000739.png"
+},
+"740": {
+"r": [
+201.29146171560274,
+604.9447538055229,
+174.0,
+52.0,
+37.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000740.png"
+},
+"741": {
+"r": [
+200.5948777832141,
+598.1591555122408,
+174.0,
+52.0,
+37.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000741.png"
+},
+"742": {
+"r": [
+201.70567126027137,
+590.2312533980812,
+172.2,
+50.8,
+37.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000742.png"
+},
+"743": {
+"r": [
+202.1962068982764,
+590.7261216392346,
+172.07999999999998,
+50.92,
+37.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000743.png"
+},
+"744": {
+"r": [
+201.5364498610325,
+584.1936666829866,
+170.832,
+50.968,
+37.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_E_000744.png"
+}
+},
+"H": {
+"803": {
+"r": [
+434.95380466288066,
+607.9488481322774,
+92.40163906249698,
+26.999842755068123,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000803.png"
+},
+"804": {
+"r": [
+435.8189101152253,
+608.2487354076783,
+93.00409765624246,
+26.99960688767031,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000804.png"
+},
+"805": {
+"r": [
+436.08793938476947,
+608.7495303141707,
+93.01024414060618,
+26.99901721917578,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000805.png"
+},
+"806": {
+"r": [
+434.520955289767,
+607.9199787770518,
+93.02561035151543,
+26.997543047939452,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000806.png"
+},
+"807": {
+"r": [
+433.2042329374898,
+608.2102019286716,
+93.06402587878857,
+26.993857619848633,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000807.png"
+},
+"808": {
+"r": [
+432.2469901988448,
+607.0425964650831,
+93.16006469697143,
+26.984644049621586,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000808.png"
+},
+"809": {
+"r": [
+431.7448219223127,
+606.8016439017149,
+93.40016174242857,
+26.961610124053962,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000809.png"
+},
+"810": {
+"r": [
+431.64096551444976,
+606.4960309859665,
+94.00040435607143,
+26.9040253101349,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000810.png"
+},
+"811": {
+"r": [
+429.6339316339043,
+606.2266128510485,
+94.00101089017856,
+26.760063275337252,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000811.png"
+},
+"812": {
+"r": [
+430.2873588310607,
+606.3774244378418,
+94.0025272254464,
+26.400158188343134,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000812.png"
+},
+"813": {
+"r": [
+428.70594665481843,
+608.1283816116395,
+94.00631806361599,
+27.000395470857832,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000813.png"
+},
+"814": {
+"r": [
+428.394115932324,
+608.5456548908244,
+94.01579515904,
+27.000988677144576,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000814.png"
+},
+"815": {
+"r": [
+428.51737198960654,
+609.238638663271,
+94.0394878976,
+27.00247169286144,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000815.png"
+},
+"816": {
+"r": [
+427.6635669053441,
+608.7207657185285,
+94.098719744,
+27.0061792321536,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000816.png"
+},
+"817": {
+"r": [
+426.7591454822401,
+609.5088627302404,
+94.24679936,
+27.015448080384,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000817.png"
+},
+"818": {
+"r": [
+425.54824407040013,
+610.7837375488003,
+94.6169984,
+27.03862020096,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000818.png"
+},
+"819": {
+"r": [
+424.9379107840001,
+611.1453117440003,
+94.042496,
+27.0965505024,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000819.png"
+},
+"820": {
+"r": [
+425.35694464000005,
+609.8398924800002,
+94.10624,
+27.241376256000002,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000820.png"
+},
+"821": {
+"r": [
+424.8959744,
+610.3940864000002,
+94.2656,
+27.603440640000002,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000821.png"
+},
+"822": {
+"r": [
+426.0626239999999,
+611.4758080000001,
+94.664,
+27.0086016,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000822.png"
+},
+"823": {
+"r": [
+426.01103999999987,
+612.42384,
+94.16,
+27.021504,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000823.png"
+},
+"824": {
+"r": [
+425.5183999999999,
+610.6168,
+94.4,
+27.05376,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000824.png"
+},
+"825": {
+"r": [
+424.7639999999999,
+610.804,
+95.0,
+27.1344,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000825.png"
+},
+"826": {
+"r": [
+424.3399999999999,
+610.78,
+95.0,
+27.336000000000002,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000826.png"
+},
+"827": {
+"r": [
+425.29999999999995,
+609.9,
+95.0,
+27.840000000000003,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000827.png"
+},
+"828": {
+"r": [
+426.9,
+608.0,
+95.0,
+27.6,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000828.png"
+},
+"829": {
+"r": [
+427.9,
+607.5,
+95.0,
+27.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000829.png"
+},
+"830": {
+"r": [
+427.9,
+607.5,
+95.0,
+27.0,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000830.png"
+},
+"831": {
+"r": [
+428.84,
+607.1,
+95.0,
+27.6,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000831.png"
+},
+"832": {
+"r": [
+430.404,
+606.96,
+95.0,
+27.240000000000002,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000832.png"
+},
+"833": {
+"r": [
+430.8424,
+607.5160000000001,
+95.6,
+27.096,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000833.png"
+},
+"834": {
+"r": [
+431.56543999999997,
+608.7056000000001,
+95.24000000000001,
+27.0384,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000834.png"
+},
+"835": {
+"r": [
+431.7832639999999,
+608.8617600000001,
+95.096,
+27.615360000000003,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000835.png"
+},
+"836": {
+"r": [
+432.32755839999993,
+607.0324160000001,
+95.63839999999999,
+27.246144,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000836.png"
+},
+"837": {
+"r": [
+432.5795750399999,
+606.5655936,
+95.85535999999999,
+27.0984576,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000837.png"
+},
+"838": {
+"r": [
+432.96096102399986,
+606.13781376,
+95.34214399999999,
+27.03938304,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000838.png"
+},
+"839": {
+"r": [
+433.38186301439987,
+606.3220712959999,
+95.7368576,
+27.615753216,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000839.png"
+},
+"840": {
+"r": [
+432.4712323686399,
+606.5089959935998,
+95.89474304,
+27.2463012864,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000840.png"
+},
+"841": {
+"r": [
+432.6195852451839,
+605.2516988825597,
+95.95789721599999,
+27.09852051456,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000841.png"
+},
+"842": {
+"r": [
+432.8464894767103,
+605.8495398440957,
+95.3831588864,
+27.639408205824,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000842.png"
+},
+"843": {
+"r": [
+432.13778901786617,
+606.2491321122812,
+95.75326355456,
+27.2557632823296,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000843.png"
+},
+"844": {
+"r": [
+432.0346315434557,
+606.1052425496981,
+95.301305421824,
+27.10230531293184,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000844.png"
+},
+"845": {
+"r": [
+431.7015621791678,
+605.3654508427504,
+95.1205221687296,
+27.640922125172736,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000845.png"
+},
+"846": {
+"r": [
+431.3932506087384,
+605.4601926308227,
+95.04820886749184,
+27.856368850069096,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000846.png"
+},
+"847": {
+"r": [
+431.16487568573814,
+606.2324844285623,
+95.01928354699675,
+27.34254754002764,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000847.png"
+},
+"848": {
+"r": [
+429.0104955396409,
+606.1820381971647,
+95.0077134187987,
+27.137019016011056,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000848.png"
+},
+"849": {
+"r": [
+427.7109253750637,
+604.9462419343096,
+95.00308536751947,
+27.054807606404424,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000849.png"
+},
+"850": {
+"r": [
+427.9284064455499,
+605.1225527669898,
+95.00123414700779,
+27.02192304256177,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000850.png"
+},
+"851": {
+"r": [
+428.05778435553464,
+604.6954547027552,
+95.00049365880312,
+27.608769217024708,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000851.png"
+},
+"852": {
+"r": [
+428.1349668086026,
+605.5260420386775,
+95.00019746352126,
+27.243507686809885,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000852.png"
+},
+"853": {
+"r": [
+428.68109856327425,
+604.659132910016,
+95.6000789854085,
+27.097403074723953,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000853.png"
+},
+"854": {
+"r": [
+429.46870652920956,
+604.9928828207331,
+95.24003159416341,
+27.03896122988958,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000854.png"
+},
+"855": {
+"r": [
+428.7252428740237,
+605.634690922329,
+95.09601263766537,
+27.615584491955833,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000855.png"
+},
+"856": {
+"r": [
+429.19275330701333,
+605.5963990453528,
+95.03840505506615,
+27.846233796782336,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000856.png"
+},
+"857": {
+"r": [
+430.43869501724754,
+606.3040732239936,
+95.01536202202647,
+27.338493518712934,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000857.png"
+},
+"858": {
+"r": [
+430.67243422356427,
+605.2209374531086,
+95.60614480881058,
+27.135397407485172,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000858.png"
+},
+"859": {
+"r": [
+430.76714741942476,
+605.8679598793499,
+95.84245792352422,
+27.65415896299407,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000859.png"
+},
+"860": {
+"r": [
+430.56576320576926,
+605.7749348906036,
+95.93698316940969,
+27.86166358519763,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000860.png"
+},
+"861": {
+"r": [
+431.1016478251072,
+605.9266245195595,
+95.97479326776387,
+27.944665434079052,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000861.png"
+},
+"862": {
+"r": [
+431.0458646557224,
+606.1006401458144,
+95.98991730710554,
+27.97786617363162,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000862.png"
+},
+"863": {
+"r": [
+428.6214691776966,
+607.2382502611199,
+95.99596692284221,
+27.99114646945265,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000863.png"
+},
+"864": {
+"r": [
+427.7704616603231,
+607.4340966261242,
+95.99838676913689,
+27.396458587781062,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000864.png"
+},
+"865": {
+"r": [
+427.86130905767584,
+607.4569165634551,
+95.99935470765476,
+27.758583435112428,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000865.png"
+},
+"866": {
+"r": [
+426.0163982591982,
+605.832733373185,
+95.3997418830619,
+27.903433374044972,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000866.png"
+},
+"867": {
+"r": [
+425.04968408535586,
+605.5030733979554,
+95.75989675322475,
+27.36137334961799,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000867.png"
+},
+"868": {
+"r": [
+424.78574850314817,
+605.2632173883907,
+96.50395870128989,
+27.744549339847197,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000868.png"
+},
+"869": {
+"r": [
+424.7738243226627,
+604.5024797728811,
+96.20158348051595,
+27.89781973593888,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000869.png"
+},
+"870": {
+"r": [
+423.185244681907,
+604.199307599667,
+96.08063339220638,
+27.959127894375555,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000870.png"
+},
+"871": {
+"r": [
+422.75952684446787,
+603.0787124541752,
+96.03225335688255,
+27.983651157750224,
+0.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_H_000871.png"
+}
+},
+"C": {
+"673": {
+"r": [
+140.13382795910613,
+689.5148143989113,
+81.1216,
+24.943782400000003,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000673.png"
+},
+"674": {
+"r": [
+142.7072759707831,
+690.7270510721125,
+81.304,
+24.859456,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000674.png"
+},
+"675": {
+"r": [
+143.30768718844604,
+689.9226128591883,
+81.75999999999999,
+24.64864,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000675.png"
+},
+"676": {
+"r": [
+144.45328613870186,
+687.7945025553814,
+81.4,
+24.1216,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000676.png"
+},
+"677": {
+"r": [
+144.21024237444655,
+684.0080346107927,
+82.0,
+24.304,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000677.png"
+},
+"678": {
+"r": [
+144.39051181742494,
+684.2221182891675,
+82.0,
+24.759999999999998,
+20.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000678.png"
+},
+"679": {
+"r": [
+145.27482813494765,
+679.2100641604552,
+82.0,
+24.4,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000679.png"
+},
+"680": {
+"r": [
+145.40881149607907,
+675.5124903888479,
+82.0,
+25.0,
+22.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000680.png"
+},
+"681": {
+"r": [
+145.31517623971982,
+672.6158140219454,
+82.0,
+25.0,
+21.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000681.png"
+},
+"682": {
+"r": [
+145.82574464193522,
+672.7132331998887,
+82.0,
+24.4,
+21.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000682.png"
+},
+"683": {
+"r": [
+144.31072686676953,
+672.4841503813944,
+82.0,
+24.159999999999997,
+21.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000683.png"
+},
+"684": {
+"r": [
+145.95779867427115,
+674.6475692600258,
+82.0,
+24.664,
+20.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000684.png"
+},
+"685": {
+"r": [
+148.34255738024996,
+681.7188124453425,
+82.0,
+25.465600000000002,
+19.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000685.png"
+},
+"686": {
+"r": [
+151.57743999010205,
+687.7725364070504,
+80.80000000000001,
+25.18624,
+14.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000686.png"
+},
+"687": {
+"r": [
+150.7035260508842,
+689.3844246766527,
+79.72,
+25.074496000000003,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000687.png"
+},
+"688": {
+"r": [
+151.1777966518619,
+689.4547610789207,
+79.288,
+25.029798400000004,
+14.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000688.png"
+},
+"689": {
+"r": [
+150.9950403705068,
+686.1955655530066,
+79.7152,
+25.01191936,
+16.0
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000689.png"
+},
+"690": {
+"r": [
+151.36685874414002,
+681.7566460735295,
+80.48608,
+25.604767744,
+16.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000690.png"
+},
+"691": {
+"r": [
+151.14413070511026,
+679.0580714308172,
+80.194432,
+25.2419070976,
+16.5
+],
+"src": "track",
+"mask": "kaven_batch/work/rank006_50d_we-all-wish-this-existed/m/m_C_000691.png"
+}
+}
+}
