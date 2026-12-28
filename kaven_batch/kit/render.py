@@ -1,5 +1,6 @@
 """render.py WD OUT.mp4 [crf]  -> final video. Every frame is decoded straight from the source; only the edited
-rectangles get the (cleaned - original) difference added in YUV, so untouched pixels keep the source values.
+rectangles change (klib.apply_edit): untouched pixels keep the exact source values, and cleaned pixels get the
+cleaned value with no trace of the removed letters (no outline, even where the letters were clipped in RGB).
 Audio is copied unchanged. Colour tags are copied from the source inside the H.264 stream."""
 import sys, os, subprocess, cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,12 +30,8 @@ for i, b in klib.decode(cfg):
     if i in idx:
         x0, y0, x1, y1 = idx[i]; op, cp = klib.edit_paths(wd, i)
         o, c = cv2.imread(op), cv2.imread(cp)
-        yo, uo, vo = klib.bgr2yuv_f(o); yn, un, vn = klib.bgr2yuv_f(c)
         Yp = f[:W * H].reshape(H, W); Up = f[W * H:W * H * 5 // 4].reshape(H // 2, W // 2); Vp = f[W * H * 5 // 4:].reshape(H // 2, W // 2)
-        Yp[y0:y1, x0:x1] = np.clip(np.round(Yp[y0:y1, x0:x1].astype(np.float32) + yn - yo), 0, 255).astype(np.uint8)
-        cs = (slice(y0 // 2, y1 // 2), slice(x0 // 2, x1 // 2)); sz = ((x1 - x0) // 2, (y1 - y0) // 2)
-        Up[cs] = np.clip(np.round(Up[cs].astype(np.float32) + cv2.resize(un - uo, sz, interpolation=cv2.INTER_AREA)), 0, 255).astype(np.uint8)
-        Vp[cs] = np.clip(np.round(Vp[cs].astype(np.float32) + cv2.resize(vn - vo, sz, interpolation=cv2.INTER_AREA)), 0, 255).astype(np.uint8)
+        klib.apply_edit(Yp, Up, Vp, (x0, y0, x1, y1), o, c)
         edited += 1
     enc.stdin.write(f.tobytes()); n += 1
 enc.stdin.close(); rc = enc.wait()
