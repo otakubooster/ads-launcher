@@ -260,6 +260,9 @@ export function createFakeGraph() {
             const counts = (g: (typeof groups)[number], t: string) => (g.texts ?? []).filter((x) => x.text_type === t).length;
             const bad = groups.find((g) => !(g.images?.length || g.videos?.length) || ["primary_text", "headline", "description"].some((t) => counts(g, t) > 5) || !g.call_to_action?.type);
             if (!groups.length || bad) return [400, graphError(100, "Invalid parameter", { error_user_title: "Invalid asset group", error_user_msg: "Each asset group needs at least one image or video, one call to action and at most 5 texts of each type." })];
+            // Like Meta: each text in the groups is capped at 10,000 characters (single-format creatives take more).
+            const long = groups.flatMap((g) => (g.texts ?? []) as { text?: string; text_type: string }[]).find((t) => (t.text ?? "").length > 10_000);
+            if (long) return [400, graphError(100, "Invalid parameter", { error_user_title: "Invalid parameter", error_user_msg: "This field must be at most 10,000 characters long.", error_data: { blame_field_specs: [[long.text_type]] } })];
           }
         }
         state.objects.set(obj.id, obj);

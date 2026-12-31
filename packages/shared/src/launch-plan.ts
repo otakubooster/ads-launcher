@@ -100,6 +100,21 @@ export function flexibleIssues(fileCount: number): string | null {
 }
 
 /**
+ * Meta's cap on each text in a Flexible ad's options (creative_asset_groups_spec):
+ * "This field must be at most 10,000 characters long (primary_text)". Single-format
+ * ads take longer texts, so the fix offered is the single format or a shorter text.
+ */
+export const MAX_FLEXIBLE_TEXT = 10_000;
+
+/** The first primary text too long for a Flexible ad, as a message ending in `fix`; null when all fit. */
+export function flexibleTextIssue(primaryTexts: string[], fix: string): string | null {
+  const i = primaryTexts.findIndex((t) => t.length > MAX_FLEXIBLE_TEXT);
+  if (i < 0) return null;
+  const which = primaryTexts.length > 1 ? `Primary text ${i + 1}` : "The primary text";
+  return `${which} has ${primaryTexts[i]!.length.toLocaleString("en-US")} characters; Meta takes at most ${MAX_FLEXIBLE_TEXT.toLocaleString("en-US")} per text in a Flexible ad. ${fix}`;
+}
+
+/**
  * Files in a single-format ad that Meta won't use: only one file per size goes out
  * (9:16 for Stories/Reels, 4:5 or 1:1 for Feed). Empty when every file is used.
  */
@@ -285,6 +300,8 @@ export function buildPlan(draft: LaunchDraft, ctx: PlanContext): LaunchPlan {
       if (g.flexible) {
         const problem = flexibleIssues(files.length);
         if (problem) adIssues.push({ level: "error", message: problem });
+        const tooLong = flexibleTextIssue(copy.primaryTexts, "Shorten it, or Split this Flexible ad into single ads, which take the full text.");
+        if (tooLong) adIssues.push({ level: "error", message: tooLong });
       } else {
         const ratios = new Set(files.map((f) => f.ratio));
         if (!ratios.has("9:16")) adIssues.push({ level: "warning", message: "No 9:16 version: Stories and Reels will crop it." });

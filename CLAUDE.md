@@ -121,6 +121,8 @@ everything created paused. Screens checked in light and dark against the spec.
   ≤5 texts per type and the CTA as creative_asset_groups_spec on POST /ads (core flexibleAssetGroups). Meta allows it
   only in Sales / App promotion campaigns: publishEditor and submitLaunch refuse an existing campaign with another
   objective. Bulk launcher: "Make a Flexible ad" merges rows, Split undoes it. A single ad warns about files it can't show.
+  Meta caps each Flexible text at 10,000 characters (MAX_FLEXIBLE_TEXT, flexibleTextIssue); single ads take longer text,
+  so plan and editor refuse it with that fix, and the runner rewrites Meta's refusal into the same advice.
 - Presets: naming_template_id is the campaign template; adset_/ad_naming_template_id the
   other levels. Naming engine: @fahd/shared/naming (renderName collapses separators
   around empty tokens, caps at 400 chars). testPreset() in core checks each ID and the
