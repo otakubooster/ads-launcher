@@ -87,7 +87,7 @@ export function ReviewStep({ data, library, plan }: StepProps) {
                             {hasError && <span className="sr-only">Has errors</span>}
                           </span>
                           <span className="truncate text-label text-slate-11">
-                            {x.placements.map((p) => `${p.ratio ?? "?"} → ${p.placements}`).join(" · ") || "Existing post"}
+                            {x.group.flexible ? `Flexible · ${x.placements.length} options, Meta picks per person and placement` : x.placements.map((p) => `${p.ratio ?? "?"} → ${p.placements}`).join(" · ") || "Existing post"}
                           </span>
                           <span className="truncate text-label text-slate-11">
                             {x.group.postId

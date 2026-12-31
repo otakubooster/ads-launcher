@@ -18,6 +18,41 @@ export const CREATIVE_FEATURES = [
 ] as const;
 export type CreativeFeatureKey = (typeof CREATIVE_FEATURES)[number]["key"];
 
+/**
+ * Every Advantage+ creative enhancement Meta's API takes in
+ * degrees_of_freedom_spec.creative_features_spec (as measured in Dec 2026). Each creative
+ * sends all of them, OPT_OUT unless a toggle above is on: a missing key means Meta's
+ * default, and several (site links, overlays, music-like add-ons…) default to on.
+ * site_extensions covers site links and Website highlights. A key Meta refuses for a
+ * creative is dropped by the runner and the creative is sent again.
+ */
+export const ALL_CREATIVE_FEATURE_KEYS = [
+  "adapt_to_placement",
+  "add_text_overlay",
+  "creative_stickers",
+  "description_automation",
+  "enhance_cta",
+  "image_animation",
+  "image_background_gen",
+  "image_brightness_and_contrast",
+  "image_templates",
+  "image_text_translation",
+  "image_touchups",
+  "image_uncrop",
+  "inline_comment",
+  "media_type_automation",
+  "pac_relaxation",
+  "product_extensions",
+  "reveal_details_over_time",
+  "site_extensions",
+  "text_optimizations",
+  "text_translation",
+  "translate_voiceover",
+  "video_auto_crop",
+  "video_filtering",
+  "video_uncrop",
+] as const;
+
 export const CTA_TYPES = ["SHOP_NOW", "LEARN_MORE", "BUY_NOW", "ORDER_NOW", "GET_OFFER", "SIGN_UP", "SUBSCRIBE", "SEE_MORE", "CONTACT_US"] as const;
 export const CONVERSION_EVENTS = ["PURCHASE", "INITIATED_CHECKOUT", "ADD_TO_CART", "LEAD", "COMPLETE_REGISTRATION"] as const;
 

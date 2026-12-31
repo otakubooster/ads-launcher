@@ -109,6 +109,18 @@ everything created paused. Screens checked in light and dark against the spec.
   protocol (local), polls until ready and keeps the preferred thumbnail (video ads need it).
 - Client components import browser-safe code from `@fahd/shared/creatives`, never the
   package root (it exports node:crypto token encryption).
+- Presets are unique per brand × market × language × ad account (0014); savePreset refuses a duplicate with a UserError,
+  and preset pickers label each one "brand · market · language — account".
+- Advantage+ enhancements: every creative sends all of ALL_CREATIVE_FEATURE_KEYS (@fahd/shared/meta-options, incl.
+  site_extensions = site links / Website highlights) as OPT_OUT unless a CREATIVE_FEATURES toggle is on, plus
+  contextual_multi_ads OPT_OUT (core creativeFeatureSpec; editAdCopy does the same). A missing key means Meta's default,
+  and several are on by default. The runner drops a key Meta refuses (and, given Meta's full accepted list, every key
+  not in it) and resends; MAX_ROUNDS 30.
+- Flexible ads (Ads Manager's Flexible format): DraftCreativeGroup.flexible / EditorAd.flexible, 2–10 images and videos
+  (MAX_FLEXIBLE_MEDIA). The runner makes a standard single-format creative from the first file and sends every file,
+  ≤5 texts per type and the CTA as creative_asset_groups_spec on POST /ads (core flexibleAssetGroups). Meta allows it
+  only in Sales / App promotion campaigns: publishEditor and submitLaunch refuse an existing campaign with another
+  objective. Bulk launcher: "Make a Flexible ad" merges rows, Split undoes it. A single ad warns about files it can't show.
 - Presets: naming_template_id is the campaign template; adset_/ad_naming_template_id the
   other levels. Naming engine: @fahd/shared/naming (renderName collapses separators
   around empty tokens, caps at 400 chars). testPreset() in core checks each ID and the

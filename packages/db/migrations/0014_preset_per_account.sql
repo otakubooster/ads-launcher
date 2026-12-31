@@ -1,0 +1,2 @@
+ALTER TABLE "presets" DROP CONSTRAINT "presets_brand_market_language";--> statement-breakpoint
+ALTER TABLE "presets" ADD CONSTRAINT "presets_brand_market_language_account" UNIQUE("brand_id","market","language","ad_account_id");

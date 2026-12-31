@@ -17,6 +17,12 @@ export type DraftCreativeGroup = {
   format?: string;
   /** Reuse an existing page post (keeps its likes and comments) instead of a new creative. */
   postId?: string;
+  /**
+   * Ads Manager's Flexible format: every file is an option in one ad and Meta picks per
+   * person and placement (creative_asset_groups_spec on the ad). Without it, several files
+   * in one ad are sizes of the same picture (9:16 for Stories/Reels, 4:5 or 1:1 for Feed).
+   */
+  flexible?: boolean;
 };
 
 export type CopyBlock = {
@@ -79,6 +85,30 @@ export type PlanContext = {
 
 /** Meta's hard limit on ads in one ad set. */
 export const MAX_ADS_PER_ADSET = 50;
+
+/** Images and videos in one Flexible ad (Ads Manager's limit). */
+export const MAX_FLEXIBLE_MEDIA = 10;
+
+/**
+ * Checks for one Flexible ad's files: 2 to 10 images or videos (both may be mixed).
+ * Shared by the bulk plan and the campaign editor.
+ */
+export function flexibleIssues(fileCount: number): string | null {
+  if (fileCount < 2) return "A Flexible ad needs at least 2 images or videos.";
+  if (fileCount > MAX_FLEXIBLE_MEDIA) return `A Flexible ad takes at most ${MAX_FLEXIBLE_MEDIA} images and videos.`;
+  return null;
+}
+
+/**
+ * Files in a single-format ad that Meta won't use: only one file per size goes out
+ * (9:16 for Stories/Reels, 4:5 or 1:1 for Feed). Empty when every file is used.
+ */
+export function unusedSizeVersions(files: { ratio?: string | null }[]): number {
+  const vertical = files.filter((f) => f.ratio === "9:16").length;
+  const feed = files.filter((f) => f.ratio === "4:5" || f.ratio === "1:1").length;
+  const used = files.length === 0 ? 0 : vertical && feed ? 2 : 1;
+  return files.length - used;
+}
 
 export type PostIdResult = { ok: true; id: string } | { ok: false; message: string };
 
@@ -252,10 +282,17 @@ export function buildPlan(draft: LaunchDraft, ctx: PlanContext): LaunchPlan {
     if (!g.postId) {
       if (copy.primaryTexts.length === 0) adIssues.push({ level: "error", message: "Primary text is empty." });
       if (files.some((f) => !f.kind)) adIssues.push({ level: "error", message: "A creative is missing from the library." });
-      const ratios = new Set(files.map((f) => f.ratio));
-      if (!ratios.has("9:16")) adIssues.push({ level: "warning", message: "No 9:16 version: Stories and Reels will crop it." });
-      if (!ratios.has("4:5") && !ratios.has("1:1")) adIssues.push({ level: "warning", message: "No 4:5 version: Feed will use the vertical file." });
-      if (new Set(files.map((f) => f.kind)).size > 1) adIssues.push({ level: "error", message: "Mix of images and videos in one creative." });
+      if (g.flexible) {
+        const problem = flexibleIssues(files.length);
+        if (problem) adIssues.push({ level: "error", message: problem });
+      } else {
+        const ratios = new Set(files.map((f) => f.ratio));
+        if (!ratios.has("9:16")) adIssues.push({ level: "warning", message: "No 9:16 version: Stories and Reels will crop it." });
+        if (!ratios.has("4:5") && !ratios.has("1:1")) adIssues.push({ level: "warning", message: "No 4:5 version: Feed will use the vertical file." });
+        if (new Set(files.map((f) => f.kind)).size > 1) adIssues.push({ level: "error", message: "Mix of images and videos in one creative." });
+        const unused = unusedSizeVersions(files);
+        if (unused) adIssues.push({ level: "warning", message: `${unused} ${unused === 1 ? "file isn't" : "files aren't"} used: one ad shows one picture per size. Make it a Flexible ad to use them all.` });
+      }
     }
     return {
       key,
@@ -263,7 +300,7 @@ export function buildPlan(draft: LaunchDraft, ctx: PlanContext): LaunchPlan {
       group: g,
       copy,
       placements: files
-        .map((f) => ({ creativeId: f.id, ratio: f.ratio ?? null, placements: f.ratio ? (PLACEMENTS[f.ratio] ?? "Feed") : "Feed" }))
+        .map((f) => ({ creativeId: f.id, ratio: f.ratio ?? null, placements: g.flexible ? "Option (Meta picks)" : f.ratio ? (PLACEMENTS[f.ratio] ?? "Feed") : "Feed" }))
         .sort((a, b) => RATIO_ORDER.indexOf(a.ratio ?? "") - RATIO_ORDER.indexOf(b.ratio ?? "")),
       issues: adIssues,
     };

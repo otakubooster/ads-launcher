@@ -94,6 +94,7 @@ export function StructureStep({ draft, update, plan }: StepProps) {
 
       <fieldset className="grid gap-1">
         <legend className="mb-2 text-label font-medium text-slate-11">Advantage+ creative <span className="font-normal">· defaults from the preset</span></legend>
+        <p className="mb-1 text-label text-slate-11">Off unless turned on here. Every other Meta enhancement (site links, Website highlights, music, overlays, multi-advertiser ads…) is always sent as off.</p>
         <ul className="grid grid-cols-2 gap-x-6">
           {CREATIVE_FEATURES.map((f) => (
             <li key={f.key} className="flex h-10 items-center justify-between gap-3 border-b border-slate-6 text-ui">

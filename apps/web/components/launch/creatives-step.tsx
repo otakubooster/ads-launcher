@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { CloudUpload, Film, ImagePlus, Images, MessageSquareText, Trash2, TriangleAlert, Upload } from "lucide-react";
+import { CloudUpload, Film, ImagePlus, Images, LayoutGrid, MessageSquareText, Split, Trash2, TriangleAlert, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { updateTags, uploadToAccounts } from "@/app/(app)/creatives/actions";
 import { UploadDialog } from "@/components/creatives/creatives-view";
@@ -16,7 +16,7 @@ import { groupLibrary, ratioLabel } from "@/lib/creative-groups";
 import type { CreativeItem } from "@/lib/server/creatives";
 import { cn } from "@/lib/utils";
 import { groupFiles, type Ratio } from "@fahd/shared/creatives";
-import { parsePostId, type DraftCreativeGroup } from "@fahd/shared/launch-plan";
+import { MAX_FLEXIBLE_MEDIA, parsePostId, type DraftCreativeGroup } from "@fahd/shared/launch-plan";
 import type { StepProps } from "./builder";
 
 export type LibraryGroup = { id: string; key: string; items: CreativeItem[]; lead: CreativeItem; ratios: string[] };
@@ -46,6 +46,7 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
   const [uploading, setUploading] = React.useState(false);
   const [sending, setSending] = React.useState(false);
   const [posting, setPosting] = React.useState(false);
+  const [combining, setCombining] = React.useState(false);
   const byId = React.useMemo(() => new Map(library.map((c) => [c.id, c])), [library]);
   const groups = draft.creatives.groups;
 
@@ -93,6 +94,11 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
         <Button onClick={() => setPosting(true)}>
           <MessageSquareText /> Use existing posts
         </Button>
+        {groups.filter((g) => !g.postId && !g.flexible).length >= 2 && (
+          <Button onClick={() => setCombining(true)}>
+            <LayoutGrid /> Make a Flexible ad
+          </Button>
+        )}
         {groups.length > 0 && notReady.length > 0 && (
           <Button variant="ghost" onClick={sendToMeta} disabled={sending}>
             <CloudUpload /> {sending ? "Sending…" : `Send ${notReady.length} ${notReady.length === 1 ? "file" : "files"} to Meta now`}
@@ -168,6 +174,65 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
                       </td>
                     </tr>
                   );
+                if (g.flexible)
+                  return (
+                    <tr key={g.key} className="border-t border-slate-6 align-middle">
+                      <td className="px-3 py-2">
+                        <div className="relative size-10 overflow-hidden rounded-control bg-slate-3">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          {lead && <img src={lead.previewUrl} alt="" className="size-full object-cover" />}
+                          <span className="absolute right-0.5 bottom-0.5 rounded-xs bg-black/60 px-0.5 text-[10px] leading-tight text-white tabular-nums">{files.length}</span>
+                        </div>
+                      </td>
+                      <td className="min-w-0 px-3 py-2">
+                        <p className="truncate font-medium">{g.key}</p>
+                        <p className="mt-0.5 flex flex-wrap items-center gap-1">
+                          <Badge>Flexible</Badge>
+                          <span className="text-label text-slate-11">
+                            {files.length} {files.length === 1 ? "option" : "options"} in one ad
+                          </span>
+                          {files.length > MAX_FLEXIBLE_MEDIA && <span className="text-label text-red-11">At most {MAX_FLEXIBLE_MEDIA}</span>}
+                          {files.length < g.creativeIds.length && <span className="text-label text-red-11">Missing from the library</span>}
+                        </p>
+                      </td>
+                      <td className="px-3 py-2">
+                        <Input aria-label={`Angle for ${g.key}`} value={g.angle ?? ""} placeholder="e.g. pain" onChange={(e) => patch({ angle: e.target.value || undefined })} />
+                      </td>
+                      <td className="px-3 py-2">
+                        <Input aria-label={`Hook for ${g.key}`} value={g.hook ?? ""} placeholder={g.key} onChange={(e) => patch({ hook: e.target.value || undefined })} />
+                      </td>
+                      <td className="px-3 py-2">
+                        <StatusDot tone={state.tone} label={state.label} />
+                      </td>
+                      <td className="px-1">
+                        <div className="flex">
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={`Split ${g.key} into single ads`}
+                            title="Split into single ads"
+                            onClick={() =>
+                              setGroups((gs) => {
+                                const taken = new Set(gs.filter((_, j) => j !== i).map((x) => x.key));
+                                const parts = libraryGroups(files).map((lg): DraftCreativeGroup => {
+                                  let key = lg.key;
+                                  for (let n = 2; taken.has(key); n++) key = `${lg.key} (${n})`;
+                                  taken.add(key);
+                                  return { key, creativeIds: lg.items.map((it) => it.id), angle: lg.lead.tags.angle ?? g.angle, hook: lg.lead.tags.hook ?? key, format: lg.lead.tags.format };
+                                });
+                                return [...gs.slice(0, i), ...parts, ...gs.slice(i + 1)];
+                              })
+                            }
+                          >
+                            <Split />
+                          </Button>
+                          <Button variant="ghost" size="icon-sm" aria-label={`Remove ${g.key}`} onClick={() => setGroups((gs) => gs.filter((_, j) => j !== i))}>
+                            <Trash2 />
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
                 return (
                   <tr key={g.key} className="border-t border-slate-6 align-middle">
                     <td className="px-3 py-2">
@@ -226,6 +291,25 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
           setPicking(false);
         }}
       />
+      <FlexibleDialog
+        open={combining}
+        onOpenChange={setCombining}
+        groups={groups.filter((g) => !g.postId && !g.flexible)}
+        byId={byId}
+        onCombine={(keys) => {
+          setGroups((gs) => {
+            const picked = gs.filter((g) => keys.includes(g.key));
+            const taken = new Set(gs.map((g) => g.key));
+            let key = "Flexible";
+            for (let n = 2; taken.has(key); n++) key = `Flexible ${n}`;
+            const merged: DraftCreativeGroup = { key, creativeIds: picked.flatMap((g) => g.creativeIds), angle: picked[0]?.angle, hook: key.toLowerCase().replace(/\s+/g, "_"), format: "flexible", flexible: true };
+            const at = gs.findIndex((g) => keys.includes(g.key));
+            const rest = gs.filter((g) => !keys.includes(g.key));
+            return [...rest.slice(0, at), merged, ...rest.slice(at)];
+          });
+          setCombining(false);
+        }}
+      />
       <PostIdsDialog
         open={posting}
         onOpenChange={setPosting}
@@ -260,6 +344,89 @@ export function CreativesStep({ data, library, draft, update }: StepProps) {
         }}
       />
     </div>
+  );
+}
+
+/**
+ * Ads Manager's Flexible format, in bulk: the creatives ticked here become one ad with
+ * the same text, each file an option Meta shows to the people and placements it suits.
+ */
+function FlexibleDialog({
+  open,
+  onOpenChange,
+  groups,
+  byId,
+  onCombine,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  groups: DraftCreativeGroup[];
+  byId: Map<string, CreativeItem>;
+  onCombine: (keys: string[]) => void;
+}) {
+  const [selected, setSelected] = React.useState<string[]>([]);
+  const files = groups.filter((g) => selected.includes(g.key)).reduce((n, g) => n + g.creativeIds.length, 0);
+  const tooMany = files > MAX_FLEXIBLE_MEDIA;
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (!o) setSelected([]);
+        onOpenChange(o);
+      }}
+    >
+      <DialogContent className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Make a Flexible ad</DialogTitle>
+          <DialogDescription>
+            Tick the creatives to put in one ad. They share its text, and Meta shows each person the image or video and placement likely to work best. Up to {MAX_FLEXIBLE_MEDIA} files; each size of a creative counts.
+          </DialogDescription>
+        </DialogHeader>
+        <form
+          className="grid gap-3 px-5 pb-5"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (selected.length >= 2 && !tooMany) {
+              onCombine(selected);
+              setSelected([]);
+            }
+          }}
+        >
+          <ul className="grid max-h-80 gap-1 overflow-y-auto">
+            {groups.map((g) => {
+              const lead = g.creativeIds.map((id) => byId.get(id)).find(Boolean);
+              const on = selected.includes(g.key);
+              return (
+                <li key={g.key}>
+                  <label className="flex h-12 items-center gap-3 rounded-control px-2 hover:bg-slate-3">
+                    <Checkbox checked={on} onChange={() => setSelected((s) => (on ? s.filter((k) => k !== g.key) : [...s, g.key]))} aria-label={`Include ${g.key}`} />
+                    <span className="size-9 shrink-0 overflow-hidden rounded-control bg-slate-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {lead && <img src={lead.previewUrl} alt="" className="size-full object-cover" />}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-ui font-medium">{g.key}</span>
+                    <span className="text-label text-slate-11 tabular-nums">
+                      {g.creativeIds.length} {g.creativeIds.length === 1 ? "file" : "files"}
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+          <p aria-live="polite" className={cn("text-label", tooMany ? "text-red-11" : "text-slate-11")}>
+            {tooMany ? `${files} files: a Flexible ad takes at most ${MAX_FLEXIBLE_MEDIA}.` : selected.length ? `${selected.length} creatives, ${files} files in one ad.` : "Pick at least 2."}
+          </p>
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="primary" disabled={selected.length < 2 || tooMany}>
+              Combine into one ad
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }
 

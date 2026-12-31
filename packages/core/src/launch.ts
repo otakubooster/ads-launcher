@@ -1,7 +1,7 @@
 import { adAccounts, adsetTemplates, apiUsage, changeLog, creativeUploads, creatives, launchItems, launches, metaAds, metaAdsets, metaAssets, metaCampaigns, presets } from "@fahd/db/schema";
 import type { AdsetTemplateSpec } from "@fahd/db/schema";
 import { MetaApiError, describeMetaError, setStatus, type BatchRequest, type MetaClient, type Params } from "@fahd/meta";
-import { CREATIVE_FEATURES, reachesEu } from "@fahd/shared/meta-options";
+import { ALL_CREATIVE_FEATURE_KEYS, CREATIVE_FEATURES, reachesEu } from "@fahd/shared/meta-options";
 import type { AdCreativeSettings, AdsetSettings, CampaignSettings, CopyBlock, LaunchDraft, LaunchPlan, Placement } from "@fahd/shared/launch-plan";
 import { and, asc, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
 import { ALERTS, sendAlert } from "./alerts";
@@ -16,7 +16,7 @@ type Item = typeof launchItems.$inferSelect;
 
 export type CampaignPayload = { source: "new" | "existing"; name: string; metaId?: string; dailyBudget: number | null; settings?: CampaignSettings };
 export type AdsetPayload = { source: "new" | "clone" | "existing"; name: string; existingMetaId?: string; dailyBudget: number | null; settings?: AdsetSettings };
-export type CreativePayload = { name: string; groupKey: string; creativeIds: string[]; copy: CopyBlock; postId?: string; creative?: AdCreativeSettings };
+export type CreativePayload = { name: string; groupKey: string; creativeIds: string[]; copy: CopyBlock; postId?: string; creative?: AdCreativeSettings; flexible?: boolean };
 export type AdPayload = { name: string; creativeIds: string[] };
 
 // --- Plan → launch_items -------------------------------------------------------
@@ -51,7 +51,7 @@ export async function createLaunchItems(db: AnyDb, launchId: string, plan: Launc
           launchId,
           level: "creative",
           parentItemId: adset!.id,
-          payload: { name: ad.name, groupKey: ad.group.key, creativeIds: ad.group.creativeIds, copy: ad.copy, postId: ad.group.postId, creative: ad.creative } satisfies CreativePayload,
+          payload: { name: ad.name, groupKey: ad.group.key, creativeIds: ad.group.creativeIds, copy: ad.copy, postId: ad.group.postId, creative: ad.creative, ...(ad.group.flexible && !ad.group.postId ? { flexible: true } : {}) } satisfies CreativePayload,
           idempotencyKey: key("creative", ad.key),
         })
         .returning({ id: launchItems.id });
@@ -71,6 +71,8 @@ export async function createLaunchItems(db: AnyDb, launchId: string, plan: Launc
 export type CreativeFile = { ratio: string | null; kind: "image" | "video"; imageHash: string | null; videoId: string | null; thumbnailUrl: string | null };
 
 const LABELS: Record<string, string> = { "9:16": "r916", "4:5": "r45", "1:1": "r11", "16:9": "r169" };
+/** Batch rounds per 25 ads: refused feature keys and format fallbacks each cost a round. */
+const MAX_ROUNDS = 30;
 
 /**
  * POST /act_{id}/adcreatives params (docs/spec.md → Create objects, step 4):
@@ -82,6 +84,31 @@ const LABELS: Record<string, string> = { "9:16": "r916", "4:5": "r45", "1:1": "r
 export function rejectedFeatureKey(error: unknown): string | null {
   const message = error instanceof Error ? error.message : String(error ?? "");
   return /Param key '([^']+)' in degrees_of_freedom_spec/i.exec(message)?.[1] ?? null;
+}
+
+/**
+ * The keys Meta lists in that refusal ("… must be one of {IMAGE_TOUCHUPS, …}"), lowercased.
+ * Only a list long enough to be Meta's whole enum is trusted; a short one returns null.
+ */
+export function acceptedFeatureKeys(error: unknown): Set<string> | null {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  const list = /in degrees_of_freedom_spec\[creative_features_spec\] must be one of \{([^}]*)\}/i.exec(message)?.[1];
+  const keys = (list ?? "").split(",").map((k) => k.trim().toLowerCase()).filter(Boolean);
+  return keys.length >= 5 ? new Set(keys) : null;
+}
+
+/**
+ * degrees_of_freedom_spec.creative_features_spec for a new creative: every Advantage+
+ * enhancement Meta's API takes, OPT_OUT unless one of the app's toggles turns it on.
+ * Sending them all matters: a missing key means Meta's default, and several are on by
+ * default. Image-only keys are left off videos and video-only keys off images.
+ */
+export function creativeFeatureSpec(choices: Record<string, "OPT_IN" | "OPT_OUT">, opts: { isVideo: boolean; isPost: boolean; rejected?: ReadonlySet<string> }) {
+  const toggles = new Set<string>(CREATIVE_FEATURES.map((f) => f.key));
+  const applies = (k: string) => opts.isPost || (opts.isVideo ? !k.startsWith("image_") && k !== "media_type_automation" : !k.startsWith("video_") && k !== "translate_voiceover");
+  return Object.fromEntries(
+    ALL_CREATIVE_FEATURE_KEYS.filter((k) => applies(k) && !opts.rejected?.has(k)).map((k) => [k, { enroll_status: toggles.has(k) && choices[k] === "OPT_IN" ? "OPT_IN" : "OPT_OUT" }]),
+  );
 }
 
 /** Meta's "Ads creative post was created by an app that is in development mode" (subcode 1885183). */
@@ -109,20 +136,17 @@ export function buildCreativeParams(input: {
   displayLink?: string | null;
   /** Force the standard single-image/video format (fallback when Meta refuses an asset feed). */
   single?: boolean;
+  /** Feature keys Meta refused earlier in this run: not sent again. */
+  rejectedFeatures?: ReadonlySet<string>;
 }): Params {
   const params: Params = { name: input.name };
   if (input.urlTags) params.url_tags = input.urlTags;
   // Image-only features on a video creative (and video-only on an image) are refused by Meta.
   const isVideo = input.files.some((f) => f.kind === "video");
-  const applies = (k: string) => (isVideo ? !k.startsWith("image_") : !k.startsWith("video_"));
-  // Only features the app still offers (older presets may carry removed ones, like "music").
-  const offered = new Set<string>(CREATIVE_FEATURES.map((f) => f.key));
-  const featureSpec = Object.fromEntries(
-    Object.entries(input.features)
-      .filter(([k]) => offered.has(k) && (input.postId || applies(k)))
-      .map(([k, v]) => [k, { enroll_status: v }]),
-  );
+  const featureSpec = creativeFeatureSpec(input.features, { isVideo, isPost: Boolean(input.postId), rejected: input.rejectedFeatures });
   if (Object.keys(featureSpec).length) params.degrees_of_freedom_spec = { creative_features_spec: featureSpec };
+  // Multi-advertiser ads (shown next to other brands' ads) are on unless opted out at create.
+  params.contextual_multi_ads = { enroll_status: "OPT_OUT" };
 
   if (input.postId) {
     params.object_story_id = input.postId.includes("_") ? input.postId : `${input.pageId}_${input.postId}`;
@@ -179,6 +203,24 @@ export function buildCreativeParams(input: {
       : { optimization_type: "DEGREES_OF_FREEDOM" }),
   };
   return params;
+}
+
+/**
+ * Ads Manager's Flexible format: one asset group on the ad (POST /act_{id}/ads,
+ * creative_asset_groups_spec) with every image and video as an option, the ad's texts
+ * (up to 5 per type) and its button. The ad's creative is a standard single-format
+ * creative made from the first file; Meta mixes the group's options per person and
+ * placement. Sales and App promotion campaigns only.
+ */
+export function flexibleAssetGroups(files: CreativeFile[], copy: CopyBlock): Params {
+  const images = files.filter((f) => f.kind === "image" && f.imageHash).map((f) => ({ hash: f.imageHash }));
+  const videos = files.filter((f) => f.kind === "video" && f.videoId).map((f) => ({ video_id: f.videoId }));
+  const texts = [
+    ...copy.primaryTexts.slice(0, 5).map((text) => ({ text, text_type: "primary_text" })),
+    ...copy.headlines.slice(0, 5).map((text) => ({ text, text_type: "headline" })),
+    ...copy.descriptions.slice(0, 5).map((text) => ({ text, text_type: "description" })),
+  ];
+  return { groups: [{ ...(images.length ? { images } : {}), ...(videos.length ? { videos } : {}), texts, call_to_action: { type: copy.cta, value: { link: copy.link } } }] };
 }
 
 // --- Editor settings → Meta ------------------------------------------------------
@@ -559,7 +601,6 @@ export async function runLaunch(db: AnyDb, storage: Storage, launchId: string, o
     // Creatives Meta refused in the per-placement/asset-feed format ("link field is required"):
     // sent again in the standard format with the Feed file, so the ad still gets made.
     const singleFallback = new Set<string>();
-    const withoutRejected = (f: Record<string, "OPT_IN" | "OPT_OUT">) => Object.fromEntries(Object.entries(f).filter(([k]) => !rejectedFeatures.has(k)));
 
     // 4. Creatives and ads, batched per ad set: [creative, ad] pairs chained by name.
     items = await db.select().from(launchItems).where(eq(launchItems.launchId, launchId)).orderBy(asc(launchItems.createdAt));
@@ -595,13 +636,14 @@ export async function runLaunch(db: AnyDb, storage: Storage, launchId: string, o
         if (todo.length === 0) continue;
 
         // Rounds: a refused feature key is dropped and only those pairs go again.
-        for (let round = 0; todo.length && round < 12; round++) {
+        for (let round = 0; todo.length && round < MAX_ROUNDS; round++) {
           const retry: typeof todo = [];
           const droppedNow = new Set<string>();
           const requests: BatchRequest[] = [];
           for (const [i, { creative, ad }] of todo.entries()) {
             const payload = creative.payload as CreativePayload;
             const files = payload.creativeIds.map((id) => uploaded.get(id)).filter((f): f is CreativeFile => Boolean(f));
+            const flexible = Boolean(payload.flexible && !payload.postId);
             if (creative.status === "done" && creative.metaId) {
               requests.push({ method: "GET", relativeUrl: creative.metaId, params: { fields: "id" }, name: `c${i}` });
             } else {
@@ -613,20 +655,28 @@ export async function runLaunch(db: AnyDb, storage: Storage, launchId: string, o
                   name: payload.name,
                   pageId: payload.creative?.pageId ?? preset.pageId,
                   instagramUserId: payload.creative ? (payload.creative.instagramUserId ?? null) : preset.instagramUserId,
-                  files,
+                  // A Flexible ad's creative is the first file in the standard format; the options go on the ad.
+                  files: flexible ? files.slice(0, 1) : files,
                   copy: payload.copy,
                   urlTags: payload.creative ? (payload.creative.urlTags ?? null) : preset.urlTags,
-                  features: withoutRejected(payload.creative?.features ?? draft.structure.features),
+                  features: payload.creative?.features ?? draft.structure.features,
+                  rejectedFeatures,
                   postId: payload.postId,
                   displayLink: payload.creative?.displayLink,
-                  single: singleFallback.has(creative.id),
+                  single: flexible || singleFallback.has(creative.id),
                 }),
               });
             }
             requests.push({
               method: "POST",
               relativeUrl: `${metaAccountId}/ads`,
-              params: { name: (ad.payload as AdPayload).name, adset_id: adsetItem.metaId, creative: { creative_id: `{result=c${i}:$.id}` }, status: "PAUSED" },
+              params: {
+                name: (ad.payload as AdPayload).name,
+                adset_id: adsetItem.metaId,
+                creative: { creative_id: `{result=c${i}:$.id}` },
+                ...(flexible ? { creative_asset_groups_spec: flexibleAssetGroups(files, payload.copy) } : {}),
+                status: "PAUSED",
+              },
             });
           }
 
@@ -649,16 +699,19 @@ export async function runLaunch(db: AnyDb, storage: Storage, launchId: string, o
                 await logCreate("creative", c.body.id, (creative.payload as CreativePayload).name, c.body);
               }
             } else {
-              if (needsSingleFormat(c.error) && !singleFallback.has(creative.id) && round < 11) {
+              if (needsSingleFormat(c.error) && !singleFallback.has(creative.id) && round < MAX_ROUNDS - 1) {
                 singleFallback.add(creative.id);
                 retry.push({ creative, ad });
                 continue;
               }
               const key = rejectedFeatureKey(c.error);
               // A newly refused feature (and not the last round): drop it and send this pair again.
-              if (key && (!rejectedFeatures.has(key) || droppedNow.has(key)) && round < 11) {
+              if (key && (!rejectedFeatures.has(key) || droppedNow.has(key)) && round < MAX_ROUNDS - 1) {
                 rejectedFeatures.add(key);
                 droppedNow.add(key);
+                // When Meta lists the keys it takes, drop every other one in the same round.
+                const accepted = acceptedFeatureKeys(c.error);
+                if (accepted) for (const k of ALL_CREATIVE_FEATURE_KEYS) if (!accepted.has(k)) (rejectedFeatures.add(k), droppedNow.add(k));
                 retry.push({ creative, ad });
                 continue;
               }
@@ -674,7 +727,7 @@ export async function runLaunch(db: AnyDb, storage: Storage, launchId: string, o
               }
               // The ad refused its asset-feed creative for a missing link: make a standard-format
               // creative and send the pair again.
-              if (needsSingleFormat(a.error) && !singleFallback.has(creative.id) && round < 11) {
+              if (needsSingleFormat(a.error) && !singleFallback.has(creative.id) && round < MAX_ROUNDS - 1) {
                 singleFallback.add(creative.id);
                 await save(creative, { status: "pending", metaId: null });
                 retry.push({ creative, ad });

@@ -1,5 +1,6 @@
 import { metaAds } from "@fahd/db/schema";
 import { MetaApiError, type Params } from "@fahd/meta";
+import { CREATIVE_FEATURES } from "@fahd/shared/meta-options";
 import { eq } from "drizzle-orm";
 import { clientForAdAccount } from "./meta-client";
 import type { MetaChange } from "./objects";
@@ -108,8 +109,16 @@ export async function editAdCopy(db: AnyDb, adId: string, next: Omit<AdCopy, "fo
 
   const params: Params = { name: `${(creative.name ?? ad.name).replace(/ · edited.*$/, "")} · edited ${new Date().toISOString().slice(0, 16).replace("T", " ")}` };
   if (after.urlTags) params.url_tags = after.urlTags;
+  // The keys Meta reports for this creative, all off except the app's own toggles that were on
+  // (Meta reads back enhancements it turned on by default; a text edit shouldn't keep those).
   const features = creative.degrees_of_freedom_spec?.creative_features_spec;
-  if (features && Object.keys(features).length) params.degrees_of_freedom_spec = { creative_features_spec: features };
+  const toggles = new Set<string>(CREATIVE_FEATURES.map((f) => f.key));
+  if (features && Object.keys(features).length) {
+    params.degrees_of_freedom_spec = {
+      creative_features_spec: Object.fromEntries(Object.entries(features).map(([k, v]) => [k, { enroll_status: toggles.has(k) && (v as { enroll_status?: string })?.enroll_status === "OPT_IN" ? "OPT_IN" : "OPT_OUT" }])),
+    };
+  }
+  params.contextual_multi_ads = { enroll_status: "OPT_OUT" };
   const cta = { type: after.cta, value: { link: after.link } };
   const spec = creative.object_story_spec ?? {};
   if (current.format === "multi") {

@@ -107,3 +107,34 @@ describe("ads into an existing ad set, from an existing post", () => {
     expect(validateEditor(doc, files).map((i) => i.message)).toContain("This ad set belongs to an existing campaign. Choose that campaign, or remove the ad set.");
   });
 });
+
+describe("Flexible ads in the editor", () => {
+  const many = { ...files, f3: { ratio: "1:1", kind: "image" as const }, f4: { ratio: "9:16", kind: "video" as const } };
+
+  it("takes images and videos together as options, Meta picks", () => {
+    const doc = ready();
+    const ad = doc.adsets[0]!.ads[0]!;
+    Object.assign(ad, { flexible: true, creativeIds: ["f1", "f2", "f3", "f4"] });
+    expect(editorHasErrors(validateEditor(doc, many))).toBe(false);
+    const planned = editorToPlan(doc, many).adsets[0]!.ads[0]!;
+    expect(planned.group).toMatchObject({ creativeIds: ["f1", "f2", "f3", "f4"], flexible: true });
+    expect(planned.placements.every((p) => p.placements === "Option (Meta picks)")).toBe(true);
+  });
+
+  it("needs 2 files, and a single ad says which ones it can't use", () => {
+    const doc = ready();
+    const ad = doc.adsets[0]!.ads[0]!;
+    Object.assign(ad, { flexible: true, creativeIds: ["f1"] });
+    expect(validateEditor(doc, many).map((i) => i.message)).toContain("A Flexible ad needs at least 2 images or videos.");
+    Object.assign(ad, { flexible: false, creativeIds: ["f1", "f2", "f3"] });
+    expect(validateEditor(doc, many).map((i) => i.message).join(" ")).toMatch(/1 file isn't used.*Turn on Flexible/);
+    Object.assign(ad, { creativeIds: ["f1", "f4"] });
+    expect(validateEditor(doc, many).map((i) => i.message)).toContain("Use either images or videos in one ad, not both. A Flexible ad can mix them.");
+  });
+
+  it("ignores Flexible on an existing post", () => {
+    const doc = ready();
+    Object.assign(doc.adsets[0]!.ads[0]!, { flexible: true, setup: "existing_post", postId: "300_987654321098765" });
+    expect(editorToPlan(doc, many).adsets[0]!.ads[0]!.group.flexible).toBeUndefined();
+  });
+});

@@ -19,7 +19,7 @@ export function NewLaunch({ presets, creativeIds }: { presets: { id: string; lab
         <p className="text-ui text-slate-11">
           {creativeIds.length
             ? `${creativeIds.length} ${creativeIds.length === 1 ? "file" : "files"} from the library come along. Pick where they go.`
-            : "Pick a preset (brand × market). Create campaign opens an Ads Manager-style editor; Bulk launch builds many ads from creatives × copy."}
+            : "Pick a preset (brand × market × ad account): everything is created in its ad account. Create campaign opens an Ads Manager-style editor; Bulk launch builds many ads from creatives × copy."}
         </p>
       </div>
       <div className="flex items-end gap-2">

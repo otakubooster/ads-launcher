@@ -99,6 +99,13 @@
       "when": 1793807150151,
       "tag": "0013_insights_synced_since",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798689091253,
+      "tag": "0014_preset_per_account",
+      "breakpoints": true
     }
   ]
 }

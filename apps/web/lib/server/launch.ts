@@ -118,14 +118,15 @@ export async function loadBuilder(userId: string, launchId: string): Promise<Bui
       .where(inArray(metaAssets.metaId, [p.pageId, p.pixelId, p.instagramUserId].filter((x): x is string => Boolean(x))));
     const assetName = (id: string | null) => (id ? (assets.find((a) => a.metaId === id)?.name ?? id) : null);
     const allPresets = await tx
-      .select({ id: presets.id, brand: brands.name, market: presets.market, language: presets.language })
+      .select({ id: presets.id, brand: brands.name, market: presets.market, language: presets.language, account: adAccounts.name })
       .from(presets)
       .innerJoin(brands, eq(brands.id, presets.brandId))
-      .orderBy(asc(brands.name), asc(presets.market));
+      .innerJoin(adAccounts, eq(adAccounts.id, presets.adAccountId))
+      .orderBy(asc(brands.name), asc(presets.market), asc(adAccounts.name));
     const live = and(eq(metaCampaigns.adAccountId, p.adAccountId), notInArray(metaCampaigns.status, ["DELETED", "ARCHIVED"]));
     return {
       launch: { id: launch.id, name: launch.name, presetId: launch.presetId, draft: { ...EMPTY_DRAFT, ...(launch.structure as Partial<LaunchDraft>) } },
-      presets: allPresets.map((x) => ({ id: x.id, label: `${x.brand} · ${x.market} · ${x.language}` })),
+      presets: allPresets.map((x) => ({ id: x.id, label: `${x.brand} · ${x.market} · ${x.language} — ${x.account}` })),
       preset: {
         id: p.id,
         brandId: p.brandId,
