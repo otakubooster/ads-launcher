@@ -8,6 +8,7 @@ import { createTestDb } from "@fahd/db/testing";
 import { FAKE_BUSINESS_ID, createFakeGraph } from "@fahd/meta/testing";
 import { encryptToken } from "@fahd/shared";
 import { EMPTY_DRAFT, buildPlan, type LaunchDraft } from "@fahd/shared/launch-plan";
+import { ALL_CREATIVE_FEATURE_KEYS } from "@fahd/shared/meta-options";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { acquireLaunchLease, activateLaunch, cancelLaunch, createLaunchItems, launchResumeState, releaseLaunchLease, resetFailedItems, runLaunch, stalledLaunches, storageFromEnv, syncConnectionAssets } from "../src";
@@ -129,8 +130,13 @@ describe("runLaunch", () => {
       ["r916", ["story", "reels"]],
       ["r45", ["stream", "explore", "profile_feed"]],
     ]);
-    // Video creatives don't get image-only features (image_touchups), which Meta refuses on videos.
-    expect(creative.degrees_of_freedom_spec).toEqual({ creative_features_spec: { text_optimizations: { enroll_status: "OPT_OUT" } } });
+    // Every enhancement is sent, off unless a toggle is on; video creatives don't get
+    // image-only features (image_touchups), which Meta refuses on videos.
+    const spec = (creative.degrees_of_freedom_spec as { creative_features_spec: Record<string, { enroll_status: string }> }).creative_features_spec;
+    expect(Object.keys(spec).sort()).toEqual(ALL_CREATIVE_FEATURE_KEYS.filter((k) => !k.startsWith("image_") && k !== "media_type_automation").sort());
+    expect(Object.values(spec).every((v) => v.enroll_status === "OPT_OUT")).toBe(true);
+    expect(spec.site_extensions).toEqual({ enroll_status: "OPT_OUT" });
+    expect(creative.contextual_multi_ads).toEqual({ enroll_status: "OPT_OUT" });
     expect(creative.object_story_spec).toEqual({ page_id: "300000000000001", instagram_user_id: "400000000000001" });
   });
 
@@ -145,7 +151,13 @@ describe("runLaunch", () => {
     expect(result).toMatchObject({ status: "done", failed: 0 });
     const made = objects("adcreative").slice(before);
     expect(made).toHaveLength(20);
-    expect(made.every((c) => JSON.stringify(c.degrees_of_freedom_spec) === JSON.stringify({ creative_features_spec: { text_optimizations: { enroll_status: "OPT_OUT" } } }))).toBe(true);
+    for (const c of made) {
+      const spec = (c.degrees_of_freedom_spec as { creative_features_spec: Record<string, { enroll_status: string }> }).creative_features_spec;
+      expect(spec.enhance_cta).toBeUndefined();
+      expect(spec.music).toBeUndefined();
+      expect(spec.text_optimizations).toEqual({ enroll_status: "OPT_OUT" });
+      expect(Object.values(spec).every((v) => v.enroll_status === "OPT_OUT")).toBe(true);
+    }
   });
 
   it("finishes partial when an ad set fails, then retries only the failed items without duplicating", async () => {
@@ -405,6 +417,36 @@ describe("runLaunch", () => {
     // The campaign has an Advantage+ campaign budget, so the ad set gets none of its own.
     expect(adset).toMatchObject({ campaign_id: existing.metaId, status: "PAUSED" });
     expect(adset.daily_budget).toBeUndefined();
+  });
+
+  it("creates a Flexible ad: one ad whose images and videos Meta mixes, everything opted out", async () => {
+    const { editorToPlan, newEditorDoc } = await import("@fahd/shared/editor");
+    const d = { brand: "Lumen", market: "US", date: "2026-11-03", pageId: "300000000000001", instagramUserId: null, pixelId: "500000000000001", event: "PURCHASE", link: "https://lumen.example/us", cta: "SHOP_NOW", urlTags: "utm_source=fb", features: {} };
+    const [brand] = await db.select().from(brands).where(eq(brands.name, "Lumen"));
+    const images = [await addImage(brand!.id, "flex1_4x5.jpg", "4:5"), await addImage(brand!.id, "flex2_4x5.jpg", "4:5")];
+    const doc = newEditorDoc(d);
+    doc.campaign = { ...doc.campaign, name: "Flexible campaign", budget: 5000 };
+    const set = doc.adsets[0]!;
+    set.ads[0] = { ...set.ads[0]!, name: "Flexible ad", flexible: true, creativeIds: [...images, groups[2]!.creativeIds[0]!], primaryTexts: ["One", "Two"], headlines: ["Head"] };
+    const [launch] = await db.insert(launches).values({ name: "flexible", presetId, createdBy: ownerId, mode: "new_campaign", structure: { ...EMPTY_DRAFT, editor: doc }, status: "queued" }).returning();
+    await createLaunchItems(db, launch!.id, editorToPlan(doc, ctxCreatives));
+    expect((await runLaunch(db, storageFromEnv(), launch!.id, fast)).status).toBe("done");
+    const ads = objects("ad").filter((o) => o.name === "Flexible ad");
+    expect(ads).toHaveLength(1);
+    expect(ads[0]!.status).toBe("PAUSED");
+    const group = (ads[0]!.creative_asset_groups_spec as { groups: { images: unknown[]; videos: unknown[]; texts: { text_type: string }[]; call_to_action: unknown }[] }).groups[0]!;
+    expect(group.images).toHaveLength(2);
+    expect(group.videos).toHaveLength(1);
+    expect(group.texts.map((t) => t.text_type)).toEqual(["primary_text", "primary_text", "headline"]);
+    expect(group.call_to_action).toEqual({ type: "SHOP_NOW", value: { link: "https://lumen.example/us" } });
+    // The ad's creative is the standard single format, made from the first file.
+    const creative = objects("adcreative").find((o) => o.id === (ads[0]!.creative as { id: string }).id)!;
+    expect(creative.asset_feed_spec).toBeUndefined();
+    expect(creative.object_story_spec).toBeDefined();
+    expect(creative.contextual_multi_ads).toEqual({ enroll_status: "OPT_OUT" });
+    const features = (creative.degrees_of_freedom_spec as { creative_features_spec: Record<string, { enroll_status: string }> }).creative_features_spec;
+    expect(features.site_extensions).toEqual({ enroll_status: "OPT_OUT" });
+    expect(Object.values(features).every((f) => f.enroll_status === "OPT_OUT")).toBe(true);
   });
 
   it("adds an ad from an existing post to a live ad set, creating nothing else", async () => {

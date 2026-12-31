@@ -52,6 +52,10 @@ for (const scheme of ["light", "dark"] as const) {
         const violations = await audit(page);
         if (violations.length) failures.push(`/create (${panel})\n  ${violations.join("\n  ")}`);
       }
+      // The ad panel in the Flexible format.
+      await page.locator("label", { hasText: /^Flexible$/ }).click();
+      const violations = await audit(page);
+      if (violations.length) failures.push(`/create (Flexible ad)\n  ${violations.join("\n  ")}`);
     }
     expect(failures, failures.join("\n\n")).toEqual([]);
   });

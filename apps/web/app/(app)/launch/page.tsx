@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Rocket } from "lucide-react";
 import Link from "next/link";
-import { brands, launches, presets, users } from "@fahd/db/schema";
+import { adAccounts, brands, launches, presets, users } from "@fahd/db/schema";
 import { asc, desc, eq, sql } from "drizzle-orm";
 import { EmptyState } from "@/components/empty-state";
 import { DeleteDraftButton } from "@/components/launch/delete-draft-button";
@@ -20,10 +20,11 @@ export default async function LaunchPage({ searchParams }: { searchParams: Promi
   const creativeIds = ((await searchParams).creatives ?? "").split(",").filter((id) => /^[0-9a-f-]{36}$/i.test(id));
   const data = await asUser(session.userId, async (tx) => ({
     presets: await tx
-      .select({ id: presets.id, brand: brands.name, market: presets.market, language: presets.language })
+      .select({ id: presets.id, brand: brands.name, market: presets.market, language: presets.language, account: adAccounts.name })
       .from(presets)
       .innerJoin(brands, eq(brands.id, presets.brandId))
-      .orderBy(asc(brands.name), asc(presets.market)),
+      .innerJoin(adAccounts, eq(adAccounts.id, presets.adAccountId))
+      .orderBy(asc(brands.name), asc(presets.market), asc(adAccounts.name)),
     drafts: await tx
       .select({ id: launches.id, name: launches.name, updatedAt: launches.updatedAt, by: sql<string>`coalesce(${users.name}, ${users.email})`, editor: sql<boolean>`${launches.structure} ? 'editor'`, brand: brands.name, market: presets.market })
       .from(launches)
@@ -60,7 +61,7 @@ export default async function LaunchPage({ searchParams }: { searchParams: Promi
       <div className="grid max-w-3xl gap-8">
         {canLaunch && (
           <DesktopOnly>
-            <NewLaunch presets={data.presets.map((p) => ({ id: p.id, label: `${p.brand} · ${p.market} · ${p.language}` }))} creativeIds={creativeIds} />
+            <NewLaunch presets={data.presets.map((p) => ({ id: p.id, label: `${p.brand} · ${p.market} · ${p.language} — ${p.account}` }))} creativeIds={creativeIds} />
           </DesktopOnly>
         )}
         <section aria-labelledby="drafts-title" className="grid gap-3">

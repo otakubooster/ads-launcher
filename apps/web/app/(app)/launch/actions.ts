@@ -1,9 +1,9 @@
 "use server";
 
 import { checkSpend, createLaunchItems } from "@fahd/core";
-import { adAccounts, launches, presets } from "@fahd/db/schema";
+import { adAccounts, launches, metaAdsets, metaCampaigns, presets } from "@fahd/db/schema";
 import { buildPlan, planHasErrors, type LaunchDraft } from "@fahd/shared/launch-plan";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -57,6 +57,20 @@ export async function deleteDraft(id: string): Promise<ActionResult> {
   });
 }
 
+/** Meta takes Flexible ads only in Sales (and App promotion) campaigns: check an existing one before sending anything. */
+async function assertFlexibleFits(tx: Parameters<Parameters<typeof asUser>[1]>[0], draft: LaunchDraft) {
+  const d = draft.destination;
+  if (!draft.creatives.groups.some((g) => g.flexible && !g.postId) || d.mode === "new_campaign") return;
+  const campaignIds =
+    d.mode === "existing_campaign"
+      ? d.campaignId ? [d.campaignId] : []
+      : (await tx.select({ campaignId: metaAdsets.campaignId }).from(metaAdsets).where(inArray(metaAdsets.id, d.adsetIds?.length ? d.adsetIds : ["00000000-0000-0000-0000-000000000000"]))).map((r) => r.campaignId);
+  if (!campaignIds.length) return;
+  const rows = await tx.select({ name: metaCampaigns.name, objective: metaCampaigns.objective }).from(metaCampaigns).where(inArray(metaCampaigns.id, campaignIds));
+  const other = rows.find((r) => r.objective && r.objective !== "OUTCOME_SALES" && r.objective !== "OUTCOME_APP_PROMOTION");
+  if (other) throw new UserError("Flexible ads need a Sales campaign", `${other.name} uses another objective, and Meta refuses the Flexible format there.`, "Split the Flexible ads back into single ads, or launch them into a new campaign.");
+}
+
 /**
  * "Create paused" (or owner/admin "Create & activate"): re-plans on the server,
  * writes the launch_items tree, queues the run and opens the launch log.
@@ -82,6 +96,7 @@ export async function submitLaunch(id: string, { activate = false }: { activate?
       }
       const p = buildPlan(draft, await planContext(tx, launch.presetId, draft));
       if (planHasErrors(p)) return { error: p };
+      await assertFlexibleFits(tx, draft);
       // Create & activate releases the plan's budget at once: the account maximum applies.
       if (activate) {
         const decision = await checkSpend(getDb(), { adAccountId: preset.adAccountId, role: session.role, increase: p.totals.dailyBudget });

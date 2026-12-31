@@ -465,6 +465,7 @@ function PresetDialog({
           </div>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-label font-medium text-slate-11">Advantage+ creative defaults</legend>
+            <p className="text-label text-slate-11">Off unless turned on. Every other Meta enhancement (site links, Website highlights, music, overlays, multi-advertiser ads…) is always sent as off.</p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2">
               {CREATIVE_FEATURES.map((f) => (
                 <label key={f.key} className="flex items-center gap-2 text-ui">

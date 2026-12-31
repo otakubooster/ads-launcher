@@ -145,7 +145,7 @@ Meta media belongs to one ad account, so each file is uploaded once per account 
 4. **Creative** — `POST /act_{id}/adcreatives`:
    1. `object_story_spec: {page_id, instagram_user_id, video_data | link_data}`. `instagram_user_id` replaced `instagram_actor_id` from v22.0 ([Meta blog](https://developers.facebook.com/blog/post/2025/08/11/instagram-marketing-api-update/)).
    2. Different file per placement (9:16 for Stories/Reels, 4:5 for Feed): `asset_feed_spec` with both videos labelled, plus `asset_customization_rules`, at least two rules ([asset feed spec](https://developers.facebook.com/docs/marketing-api/ad-creative/asset-feed-spec/)).
-   3. `degrees_of_freedom_spec.creative_features_spec`: set every Advantage+ creative feature to `OPT_IN` or `OPT_OUT` from the preset; the old `standard_enhancements` bundle is gone since v22.0 ([guide](https://developers.facebook.com/docs/marketing-api/creative/advantage-creative/get-started)).
+   3. `degrees_of_freedom_spec.creative_features_spec`: set every Advantage+ creative feature to `OPT_IN` or `OPT_OUT` from the preset (every key the API takes is sent, `OPT_OUT` unless the preset turns it on, and `contextual_multi_ads` is opted out); the old `standard_enhancements` bundle is gone since v22.0 ([guide](https://developers.facebook.com/docs/marketing-api/creative/advantage-creative/get-started)).
    4. `url_tags`: `utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`.
    5. **Reuse a post** to keep its likes and comments: `object_story_id: "<page_id>_<post_id>"` instead of `object_story_spec`.
 5. **Ad** — `POST /act_{id}/ads`: `name`, `adset_id`, `creative: {creative_id}`, `status: PAUSED`.
@@ -154,7 +154,7 @@ Meta media belongs to one ad account, so each file is uploaded once per account 
 
 **Advantage+ sales:** the legacy `smart_promotion_type` route is closed. A campaign shows as Advantage+ sales when it uses `OUTCOME_SALES` with campaign budget, Advantage+ audience and Advantage+ placements all enabled; confirm by reading `advantage_state_info` ([Meta guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-campaigns)).
 
-**Flexible ads (phase 2):** `creative_asset_groups_spec` on the ad, `OUTCOME_SALES` only, at most 5 texts per type ([guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/flexible-ad-format)).
+**Flexible ads (built):** `creative_asset_groups_spec` on the ad (2–10 images and videos in one group), `OUTCOME_SALES` only, at most 5 texts per type; the ad's creative is a standard single-format creative from the first file ([guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/flexible-ad-format)).
 
 **Batching:** send creatives and ads through the Graph batch endpoint (`POST /` with `batch=[…]`, up to 50 requests), chaining each ad to its creative with `{result=<name>:$.id}`.
 
@@ -550,7 +550,7 @@ These wait until version 1 has run real launches for a few weeks.
 
 - **Automated rules:** pause when CPA exceeds a target after a minimum spend; scale budgets in small steps; dry-run mode that only logs what it would do.
 - **Claude panel:** the read-and-propose assistant described under Screens.
-- **Flexible and carousel ads** through `creative_asset_groups_spec` and carousel creatives.
+- **Carousel ads** through carousel creatives (Flexible ads are built).
 - **Breakdowns** in the table: placement, age, gender, country.
 - **Creative reports** by angle and hook tag: which angles win per market.
 - **Google Drive import:** paste a shared folder link instead of uploading.

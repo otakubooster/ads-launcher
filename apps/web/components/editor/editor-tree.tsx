@@ -93,6 +93,7 @@ export function EditorTree(p: Props) {
                 >
                   <ImageIcon className="size-4 shrink-0 text-slate-11" aria-hidden />
                   <span className="min-w-0 flex-1 truncate">{a.name || "New ad"}</span>
+                  {a.flexible && a.setup === "create" && <span className="shrink-0 rounded-xs bg-slate-4 px-1 text-label text-slate-11">Flexible</span>}
                   <Dot node={a.key} issues={p.issues} />
                 </button>
                 <NodeMenu label={a.name} onDuplicate={() => p.onDuplicateAd(s.key, a.key)} onDelete={() => p.onDeleteAd(s.key, a.key)} canDelete={s.ads.length > 1} />

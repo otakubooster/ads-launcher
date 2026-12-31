@@ -38,7 +38,7 @@ export function DestinationStep({
         <Field label="Launch name" htmlFor="launch-name">
           <Input id="launch-name" value={name} maxLength={120} onChange={(e) => onName(e.target.value)} />
         </Field>
-        <Field label="Preset" htmlFor="launch-preset" hint="Brand × market: fills account, page, Instagram, pixel, link and UTMs.">
+        <Field label="Preset" htmlFor="launch-preset" hint="Brand × market × ad account: fills account, page, Instagram, pixel, link and UTMs.">
           <NativeSelect id="launch-preset" value={data.preset.id} disabled={switching} onChange={(e) => onPreset(e.target.value)}>
             {data.presets.map((p) => (
               <option key={p.id} value={p.id}>

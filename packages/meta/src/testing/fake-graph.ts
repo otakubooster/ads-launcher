@@ -250,6 +250,17 @@ export function createFakeGraph() {
           obj.creative = { id: creative.id, thumbnail_url: creative.thumbnail_url };
           const adset = state.objects.get(String(obj.adset_id));
           obj.campaign_id = adset?.campaign_id;
+          // Like Meta: Flexible ads (creative_asset_groups_spec) only in Sales or App promotion
+          // campaigns; every group needs media, one CTA type and at most 5 texts per type.
+          const groups = (obj.creative_asset_groups_spec as { groups?: { images?: unknown[]; videos?: unknown[]; texts?: { text_type: string }[]; call_to_action?: { type?: string } }[] } | undefined)?.groups;
+          if (groups) {
+            const objective = state.objects.get(String(adset?.campaign_id))?.objective;
+            if (objective !== "OUTCOME_SALES" && objective !== "OUTCOME_APP_PROMOTION")
+              return [400, graphError(100, "Invalid parameter", { error_subcode: 3858343, error_user_title: "Flexible format isn't available", error_user_msg: "The flexible ad format is only available for campaigns with the sales or app promotion objective." })];
+            const counts = (g: (typeof groups)[number], t: string) => (g.texts ?? []).filter((x) => x.text_type === t).length;
+            const bad = groups.find((g) => !(g.images?.length || g.videos?.length) || ["primary_text", "headline", "description"].some((t) => counts(g, t) > 5) || !g.call_to_action?.type);
+            if (!groups.length || bad) return [400, graphError(100, "Invalid parameter", { error_user_title: "Invalid asset group", error_user_msg: "Each asset group needs at least one image or video, one call to action and at most 5 texts of each type." })];
+          }
         }
         state.objects.set(obj.id, obj);
         return [200, { id: obj.id }];

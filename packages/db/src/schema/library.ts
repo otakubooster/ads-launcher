@@ -95,7 +95,7 @@ export const presets = pgTable(
     adNamingTemplateId: uuid("ad_naming_template_id").references(() => namingTemplates.id, { onDelete: "set null" }),
     adsetTemplateId: uuid("adset_template_id").references(() => adsetTemplates.id, { onDelete: "set null" }),
   },
-  (t) => [unique("presets_brand_market_language").on(t.brandId, t.market, t.language), ...editable()],
+  (t) => [unique("presets_brand_market_language_account").on(t.brandId, t.market, t.language, t.adAccountId), ...editable()],
 );
 
 export type CreativeTags = { angle?: string; hook?: string; format?: string; language?: string };

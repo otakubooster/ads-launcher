@@ -37,7 +37,7 @@ test("the builder autosaves, reviews and creates everything paused (week 3 check
   await ensurePreset(page);
 
   await page.goto("/launch");
-  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
   await page.getByRole("button", { name: "Bulk launch" }).click();
   await page.waitForURL(/\/launch\/[0-9a-f-]{36}$/);
   const draftUrl = page.url();
@@ -110,7 +110,7 @@ test("the launch log shows Meta's error and fix, retries only failed items, acti
   test.setTimeout(180_000);
   await signIn(page, "Fahd");
   await page.goto("/launch");
-  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
   await page.getByRole("button", { name: "Bulk launch" }).click();
   await page.waitForURL(/\/launch\/[0-9a-f-]{36}$/);
   await page.getByLabel("Launch name").fill("E2E retry test");
@@ -175,7 +175,7 @@ test("the Ads Manager-style editor creates a campaign with ad sets and ads, dupl
   test.setTimeout(180_000);
   await signIn(page, "Fahd");
   await page.goto("/launch");
-  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
   await page.getByRole("button", { name: "Create campaign" }).click();
   await page.waitForURL(/\/create\/[0-9a-f-]{36}$/);
   const editorUrl = page.url();
@@ -250,7 +250,7 @@ test("drafts delete from the list and from the editor, next to the name", async 
   await signIn(page, "Fahd");
   const newDraft = async (name: string) => {
     await page.goto("/launch");
-    await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+    await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
     await page.getByRole("button", { name: "Create campaign" }).click();
     await page.waitForURL(/\/create\/[0-9a-f-]{36}$/);
     await page.getByRole("textbox", { name: "Campaign name" }).fill(name);
@@ -283,7 +283,7 @@ test("a launch drops an Advantage+ feature Meta refuses and still creates every 
 
   await signIn(page, "Fahd");
   await page.goto("/launch");
-  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
   await page.getByRole("button", { name: "Bulk launch" }).click();
   await page.waitForURL(/\/launch\/[0-9a-f-]{36}$/);
   await page.getByLabel("Launch name").fill("E2E refused feature");
@@ -311,7 +311,7 @@ test("the picker shows the preset's brand first and other brands under All brand
   await signIn(page, "Fahd");
   // Open the editor first, then upload in the library (like another tab): the picker must still see it.
   await page.goto("/launch");
-  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
   await page.getByRole("button", { name: "Create campaign" }).click();
   await page.waitForURL(/\/create\/[0-9a-f-]{36}$/);
   const editorUrl = page.url();
@@ -437,7 +437,7 @@ test("the bulk launcher takes existing posts by Post ID", async ({ page }) => {
   await signIn(page, "Fahd");
   await ensurePreset(page);
   await page.goto("/launch");
-  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en" });
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
   await page.getByRole("button", { name: "Bulk launch" }).click();
   await page.waitForURL(/\/launch\/[0-9a-f-]{36}$/);
   await page.getByLabel("Daily budget").fill("20");
@@ -457,4 +457,81 @@ test("the bulk launcher takes existing posts by Post ID", async ({ page }) => {
   const tree = page.getByRole("tree", { name: "Objects to create" });
   await expect(tree.getByText("Post 111111111111111 · its own text, link and button")).toBeVisible();
   await expect(page.getByRole("link", { name: "Open the post on Facebook" })).toHaveAttribute("href", "https://www.facebook.com/111111111111111");
+});
+
+test("a Flexible ad puts several creatives into one ad, with every enhancement off", async ({ page }) => {
+  test.setTimeout(180_000);
+  await signIn(page, "Fahd");
+  await page.goto("/launch");
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
+  await page.getByRole("button", { name: "Create campaign" }).click();
+  await page.waitForURL(/\/create\/[0-9a-f-]{36}$/);
+  const tree = page.getByRole("navigation", { name: "Campaign structure" });
+  await page.getByRole("textbox", { name: "Campaign name" }).fill("E2E flexible campaign");
+  await page.getByRole("textbox", { name: "Campaign budget" }).fill("30");
+
+  await tree.getByRole("button", { name: /^Lumen CA ad 1/ }).click();
+  await page.locator("label", { hasText: /^Flexible$/ }).click();
+  await expect(page.getByRole("radio", { name: "Flexible" })).toBeChecked();
+  await expect(page.getByText(/Up to 10 images and videos in one ad/)).toBeVisible();
+  await page.getByRole("button", { name: "Add media" }).click();
+  const picker = page.getByRole("dialog");
+  await picker.getByLabel("Select e2eglow").check();
+  await picker.getByLabel("Select e2eshine").check();
+  await picker.getByRole("button", { name: "Add 2 creatives" }).click();
+  await expect(page.getByRole("list", { name: "Media in this ad" }).getByRole("listitem")).toHaveCount(3);
+  await expect(tree.getByText("Flexible", { exact: true })).toBeVisible();
+  await page.getByLabel("Primary text 1").fill("Wake up glowing.");
+  await page.getByLabel("Headline 1").fill("Glow serum");
+  await expect(page.getByText("Draft saved")).toBeVisible();
+  await expect(page.getByText(/to fix/)).toHaveCount(0);
+
+  const before = new Set((await fakeObjects()).map((o) => o.id));
+  await page.getByRole("button", { name: "Publish" }).click();
+  await page.waitForURL(/\/launches\/[0-9a-f-]{36}$/);
+  await expect(page.getByTestId("launch-status")).toHaveText("Done", { timeout: 90_000 });
+  const created = (await fakeObjects()).filter((o) => !before.has(o.id));
+  const ads = created.filter((o) => o.type === "ad");
+  expect(ads).toHaveLength(1);
+  const group = (ads[0] as unknown as { creative_asset_groups_spec: { groups: { images: unknown[]; texts: unknown[] }[] } }).creative_asset_groups_spec.groups[0]!;
+  expect(group.images).toHaveLength(3);
+  const creative = created.find((o) => o.type === "adcreative") as unknown as { contextual_multi_ads: unknown; degrees_of_freedom_spec: { creative_features_spec: Record<string, { enroll_status: string }> } };
+  expect(creative.contextual_multi_ads).toEqual({ enroll_status: "OPT_OUT" });
+  expect(creative.degrees_of_freedom_spec.creative_features_spec.site_extensions).toEqual({ enroll_status: "OPT_OUT" });
+  expect(Object.values(creative.degrees_of_freedom_spec.creative_features_spec).every((f) => f.enroll_status === "OPT_OUT")).toBe(true);
+});
+
+test("the bulk launcher combines creatives into one Flexible ad and splits it back", async ({ page }) => {
+  test.setTimeout(120_000);
+  await signIn(page, "Fahd");
+  await page.goto("/launch");
+  await page.getByLabel("Preset", { exact: true }).selectOption({ label: "Lumen · CA · en — Lumen US" });
+  await page.getByRole("button", { name: "Bulk launch" }).click();
+  await page.waitForURL(/\/launch\/[0-9a-f-]{36}$/);
+  await page.getByLabel("Daily budget").fill("20");
+  await page.getByRole("button", { name: "Next: Creatives" }).click();
+  await page.getByRole("button", { name: "Pick from library" }).first().click();
+  const picker = page.getByRole("dialog");
+  await picker.getByLabel("Select e2eglow").check();
+  await picker.getByLabel("Select e2eshine").check();
+  await picker.getByRole("button", { name: "Add 2 creatives" }).click();
+
+  await page.getByRole("button", { name: "Make a Flexible ad" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Include e2eglow").check();
+  await dialog.getByLabel("Include e2eshine").check();
+  await expect(dialog.getByText("2 creatives, 3 files in one ad.")).toBeVisible();
+  await dialog.getByRole("button", { name: "Combine into one ad" }).click();
+  const row = page.getByRole("row").filter({ hasText: "3 options in one ad" });
+  await expect(row).toHaveCount(1);
+
+  await page.getByRole("button", { name: "Next: Copy" }).click();
+  await page.getByRole("button", { name: "Next: Structure & naming" }).click();
+  await page.getByRole("button", { name: "Review launch" }).click();
+  await expect(page.getByRole("tree", { name: "Objects to create" }).getByText(/Flexible · 3 options/)).toBeVisible();
+
+  await page.getByRole("navigation", { name: "Launch steps" }).getByRole("button", { name: /Creatives/ }).click();
+  await page.getByRole("button", { name: "Split Flexible into single ads" }).click();
+  await expect(page.getByRole("row").filter({ hasText: "e2eglow" })).toHaveCount(1);
+  await expect(page.getByRole("row").filter({ hasText: "e2eshine" })).toHaveCount(1);
 });

@@ -126,12 +126,16 @@ export async function publishEditor(id: string): Promise<ActionResult> {
       // An existing campaign must still run in this preset's ad account; its settings are read fresh.
       if (doc.campaign.existing) {
         const [live] = await tx
-          .select({ id: metaCampaigns.id, metaId: metaCampaigns.metaId, name: metaCampaigns.name, daily: metaCampaigns.dailyBudget, lifetime: metaCampaigns.lifetimeBudget, bid: metaCampaigns.bidStrategy, status: metaCampaigns.status, adAccountId: metaCampaigns.adAccountId })
+          .select({ id: metaCampaigns.id, metaId: metaCampaigns.metaId, name: metaCampaigns.name, daily: metaCampaigns.dailyBudget, lifetime: metaCampaigns.lifetimeBudget, bid: metaCampaigns.bidStrategy, status: metaCampaigns.status, adAccountId: metaCampaigns.adAccountId, objective: metaCampaigns.objective })
           .from(metaCampaigns)
           .where(eq(metaCampaigns.id, doc.campaign.existing.id));
         const [p] = await tx.select({ adAccountId: presets.adAccountId }).from(presets).where(eq(presets.id, launch.presetId));
         if (!live || live.status === "DELETED" || live.status === "ARCHIVED" || live.adAccountId !== p?.adAccountId)
           throw new UserError("That campaign isn't available", "It was deleted, archived, or belongs to another ad account.", "Pick another campaign on the campaign level, or choose New campaign.");
+        // Meta takes Flexible ads only in Sales (and App promotion) campaigns.
+        const flexible = doc.adsets.some((s) => s.ads.some((a) => a.flexible && a.setup !== "existing_post"));
+        if (flexible && live.objective && live.objective !== "OUTCOME_SALES" && live.objective !== "OUTCOME_APP_PROMOTION")
+          throw new UserError("Flexible ads need a Sales campaign", `${live.name} uses another objective, and Meta refuses the Flexible format there.`, "Turn off Flexible on those ads, or create them in a new campaign.");
         const bid = ["COST_CAP", "LOWEST_COST_WITH_BID_CAP", "LOWEST_COST_WITH_MIN_ROAS"].includes(live.bid ?? "") ? live.bid : "LOWEST_COST_WITHOUT_CAP";
         doc = { ...doc, campaign: { ...doc.campaign, existing: { id: live.id, metaId: live.metaId, name: live.name, campaignBudget: live.daily !== null || live.lifetime !== null, bidStrategy: bid as NonNullable<typeof doc.campaign.existing>["bidStrategy"] } } };
       }

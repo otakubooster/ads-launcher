@@ -4,10 +4,10 @@ import { cloneAdsetTemplate, testPreset, type CheckLine } from "@fahd/core";
 import { adsetTemplates, brands, namingTemplates, presets } from "@fahd/db/schema";
 import { CONVERSION_EVENTS, CREATIVE_FEATURES, CTA_TYPES } from "@fahd/shared/meta-options";
 import { unknownTokens } from "@fahd/shared/naming";
-import { eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { type ActionResult, runAction } from "@/lib/server/action-result";
+import { type ActionResult, UserError, runAction } from "@/lib/server/action-result";
 import { requireRole } from "@/lib/server/auth";
 import { asUser, getDb } from "@/lib/server/db";
 
@@ -57,6 +57,12 @@ export async function savePreset(_prev: ActionResult | null, formData: FormData)
     );
     const { id, ...values } = input;
     const row = await asUser(session.userId, async (tx) => {
+      // One preset per brand × market × language on each ad account.
+      const [taken] = await tx
+        .select({ id: presets.id })
+        .from(presets)
+        .where(and(eq(presets.brandId, values.brandId), eq(presets.market, values.market), eq(presets.language, values.language), eq(presets.adAccountId, values.adAccountId), id ? ne(presets.id, id) : undefined));
+      if (taken) throw new UserError("This preset already exists", `This brand already has a ${values.market} · ${values.language} preset on that ad account.`, "Edit the existing preset, or pick another market, language or ad account.");
       if (id) {
         const [r] = await tx.update(presets).set({ ...values, creativeFeatures }).where(eq(presets.id, id)).returning({ id: presets.id });
         return r;

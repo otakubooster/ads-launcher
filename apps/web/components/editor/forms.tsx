@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ImagePlus, Upload } from "lucide-react";
+import { ImagePlus, Upload, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -13,7 +13,7 @@ import type { CreativeItem } from "@/lib/server/creatives";
 import type { EditorAccount } from "@/lib/server/editor";
 import { cn } from "@/lib/utils";
 import type { EditorAd, EditorAdset, EditorCampaign, EditorIssue, ExistingCampaign } from "@fahd/shared/editor";
-import { parsePostId, type BidStrategy, type Placement } from "@fahd/shared/launch-plan";
+import { MAX_FLEXIBLE_MEDIA, parsePostId, type BidStrategy, type Placement } from "@fahd/shared/launch-plan";
 import { COPY_LIMITS, CONVERSION_EVENTS, CREATIVE_FEATURES, CTA_TYPES, label } from "@fahd/shared/meta-options";
 import { DateTimeInput, MoneyInput, Section, Segmented, TextOptions } from "./fields";
 
@@ -450,23 +450,61 @@ export function AdForm({
         <Section title="Ad setup" id="ad-setup">
           <Segmented name={`setup-${a.key}`} value={a.setup} onChange={(setup) => set({ setup })} options={[{ value: "create", label: "Create ad" }, { value: "existing_post", label: "Use existing post" }]} />
           {a.setup === "existing_post" && <PostIdField value={a.postId ?? ""} onChange={(postId) => set({ postId })} />}
-          {a.setup === "create" && <p className="text-ui text-slate-11">Format: Single image or video.</p>}
+          {a.setup === "create" && (
+            <div className="grid gap-1.5">
+              <p className="text-label font-medium text-slate-11">Format</p>
+              <Segmented
+                name={`format-${a.key}`}
+                value={a.flexible ? "flexible" : "single"}
+                onChange={(v) => set({ flexible: v === "flexible" })}
+                options={[
+                  { value: "single", label: "Single image or video" },
+                  { value: "flexible", label: "Flexible" },
+                ]}
+              />
+              <p className="text-label text-slate-11">
+                {a.flexible
+                  ? `Up to ${MAX_FLEXIBLE_MEDIA} images and videos in one ad with the same text. Meta shows each person the option and placement likely to work best.`
+                  : "One picture or video, with a 9:16 version for Stories and Reels if you have one."}
+              </p>
+            </div>
+          )}
         </Section>
 
         {a.setup === "create" && (
           <>
-            <Section title="Ad creative" id="ad-creative" description="Add a 9:16 version for Stories and Reels and a 4:5 version for Feed; each placement gets the right one.">
+            <Section
+              title="Ad creative"
+              id="ad-creative"
+              description={
+                a.flexible
+                  ? `${files.length} of ${MAX_FLEXIBLE_MEDIA} options. Add every image and video you want Meta to test with this text.`
+                  : "Add a 9:16 version for Stories and Reels and a 4:5 version for Feed; each placement gets the right one."
+              }
+            >
               <div className="flex flex-wrap items-center gap-2">
+              {files.length > 0 && (
+              <ul aria-label="Media in this ad" className="flex flex-wrap items-center gap-2">
                 {files.map((f) => (
-                  <span key={f.id} className="relative size-16 overflow-hidden rounded-control border border-slate-6 bg-slate-3">
+                  <li key={f.id} className="relative size-16 overflow-hidden rounded-control border border-slate-6 bg-slate-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={f.previewUrl} alt={f.fileName} className="size-full object-cover" />
                     <Badge className="absolute bottom-0.5 left-0.5 bg-black/60 text-white">{f.ratio ?? "?"}</Badge>
-                  </span>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${f.fileName}`}
+                      onClick={() => set({ creativeIds: a.creativeIds.filter((id) => id !== f.id) })}
+                      className="absolute top-0.5 right-0.5 flex size-5 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-iris-8"
+                    >
+                      <X className="size-3" aria-hidden />
+                    </button>
+                  </li>
                 ))}
+              </ul>
+              )}
                 <Button onClick={() => setPicking(true)}>
                   <ImagePlus />
-                  {files.length ? "Change media" : "Choose media"}
+                  {a.flexible ? "Add media" : files.length ? "Change media" : "Choose media"}
                 </Button>
                 <Button variant="ghost" onClick={onUpload}>
                   <Upload />
@@ -510,7 +548,7 @@ export function AdForm({
           </Section>
         )}
 
-        <Section title="Advantage+ creative" id="ad-enhancements" description="Optional enhancements Meta applies when they're likely to improve results.">
+        <Section title="Advantage+ creative" id="ad-enhancements" description="Everything is off unless you turn it on here. Every other Meta enhancement (site links, Website highlights, music, overlays, multi-advertiser ads…) is always sent as off.">
           <ul className="grid gap-x-6 sm:grid-cols-2">
             {CREATIVE_FEATURES.map((f) => (
               <li key={f.key} className="flex h-10 items-center justify-between gap-3 border-b border-slate-6 text-ui">
@@ -526,7 +564,7 @@ export function AdForm({
 
       {a.setup === "create" && (
         <aside aria-label="Ad preview" className="grid content-start gap-3 2xl:sticky 2xl:top-0">
-          <p className="text-label font-medium text-slate-11">Ad preview</p>
+          <p className="text-label font-medium text-slate-11">Ad preview{a.flexible && files.length > 1 ? ` · option 1 of ${files.length}` : ""}</p>
           <div className={cn("flex flex-wrap gap-3 2xl:flex-col")}>
             <PhonePreview placement="feed" files={files} copy={copy} pageName={pageName} />
             <PhonePreview placement="stories" files={files} copy={copy} pageName={pageName} />
@@ -541,8 +579,9 @@ export function AdForm({
         brandId={brandId}
         chosen={new Set()}
         onPick={(picked: LibraryGroup[]) => {
-          const g = picked[0];
-          if (g) set({ creativeIds: g.items.map((i) => i.id), name: a.name.match(/ ad \d+$/) ? g.key : a.name });
+          // A Flexible ad collects every picked file as an option; a single ad takes one creative's sizes.
+          if (a.flexible) set({ creativeIds: [...new Set([...a.creativeIds, ...picked.flatMap((g) => g.items.map((i) => i.id))])] });
+          else if (picked[0]) set({ creativeIds: picked[0].items.map((i) => i.id), name: a.name.match(/ ad \d+$/) ? picked[0].key : a.name });
           setPicking(false);
         }}
       />

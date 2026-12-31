@@ -1,4 +1,4 @@
-import { parsePostId, type AdCreativeSettings, type AdsetSettings, type CampaignSettings, type CopyBlock, type LaunchPlan, type PlanIssue, type PlannedAd, type PlannedAdset } from "./launch-plan";
+import { flexibleIssues, parsePostId, unusedSizeVersions, type AdCreativeSettings, type AdsetSettings, type CampaignSettings, type CopyBlock, type LaunchPlan, type PlanIssue, type PlannedAd, type PlannedAdset } from "./launch-plan";
 import { COPY_LIMITS } from "./meta-options";
 
 /**
@@ -13,8 +13,10 @@ export type EditorAd = {
   /** "existing_post" reuses a Page post (keeps its likes and comments). */
   setup: "create" | "existing_post";
   postId?: string | null;
-  /** Library creatives: one per ratio (9:16 for Stories/Reels, 4:5 or 1:1 for Feed). */
+  /** Library creatives: one per ratio (9:16 for Stories/Reels, 4:5 or 1:1 for Feed), or the options of a Flexible ad. */
   creativeIds: string[];
+  /** Ads Manager's Flexible format: up to 10 images and videos in one ad; Meta picks per person and placement. */
+  flexible?: boolean;
   primaryTexts: string[];
   headlines: string[];
   descriptions: string[];
@@ -170,11 +172,16 @@ export function validateEditor(doc: EditorDoc, files: Files): EditorIssue[] {
       }
       if (a.creativeIds.length === 0) add(a.key, "error", "Add an image or video.");
       if (a.creativeIds.some((id) => !files[id])) add(a.key, "error", "A file is missing from the library.");
-      if (new Set(a.creativeIds.map((id) => files[id]?.kind)).size > 1) add(a.key, "error", "Use either images or videos in one ad, not both.");
+      if (a.flexible) {
+        const problem = a.creativeIds.length ? flexibleIssues(a.creativeIds.length) : null;
+        if (problem) add(a.key, "error", problem);
+      } else if (new Set(a.creativeIds.map((id) => files[id]?.kind)).size > 1) add(a.key, "error", "Use either images or videos in one ad, not both. A Flexible ad can mix them.");
       if (!a.primaryTexts.some((t) => t.trim())) add(a.key, "error", "Write the primary text.");
       if (!/^https?:\/\/\S+\.\S+/.test(a.link)) add(a.key, "error", "Enter a website URL starting with https://.");
       const ratios = new Set(a.creativeIds.map((id) => files[id]?.ratio));
-      if (a.creativeIds.length && !ratios.has("9:16")) add(a.key, "warning", "No 9:16 version: Stories and Reels will crop it.");
+      if (!a.flexible && a.creativeIds.length && !ratios.has("9:16")) add(a.key, "warning", "No 9:16 version: Stories and Reels will crop it.");
+      const unused = a.flexible ? 0 : unusedSizeVersions(a.creativeIds.map((id) => ({ ratio: files[id]?.ratio })));
+      if (unused) add(a.key, "warning", `${unused} ${unused === 1 ? "file isn't" : "files aren't"} used: one ad shows one picture per size. Turn on Flexible to use them all.`);
       if (a.primaryTexts.some((t) => t.length > COPY_LIMITS.primaryText)) add(a.key, "warning", `Primary text over ${COPY_LIMITS.primaryText} characters gets cut off in most placements.`);
       if (a.headlines.some((t) => t.length > COPY_LIMITS.headline)) add(a.key, "warning", `Headline over ${COPY_LIMITS.headline} characters gets cut off.`);
     }
@@ -235,10 +242,10 @@ export function editorToPlan(doc: EditorDoc, files: Files): LaunchPlan {
       return {
         key: a.key,
         name: a.name.trim(),
-        group: { key: a.key, creativeIds: a.setup === "existing_post" ? [] : a.creativeIds, postId: a.setup === "existing_post" ? postIdOf(a) : undefined },
+        group: { key: a.key, creativeIds: a.setup === "existing_post" ? [] : a.creativeIds, postId: a.setup === "existing_post" ? postIdOf(a) : undefined, ...(a.setup !== "existing_post" && a.flexible ? { flexible: true } : {}) },
         copy,
         creative: { pageId: a.pageId, instagramUserId: a.instagramUserId ?? null, urlTags: a.urlTags ?? null, displayLink: a.displayLink ?? null, features: a.features },
-        placements: (a.setup === "existing_post" ? [] : a.creativeIds).map((id) => ({ creativeId: id, ratio: files[id]?.ratio ?? null, placements: PLACEMENT_LABELS[files[id]?.ratio ?? ""] ?? "Feed" })),
+        placements: (a.setup === "existing_post" ? [] : a.creativeIds).map((id) => ({ creativeId: id, ratio: files[id]?.ratio ?? null, placements: a.flexible ? "Option (Meta picks)" : (PLACEMENT_LABELS[files[id]?.ratio ?? ""] ?? "Feed") })),
         issues: [],
       };
     }),

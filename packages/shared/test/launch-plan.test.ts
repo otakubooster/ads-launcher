@@ -120,3 +120,33 @@ describe("parsePostId", () => {
     expect(parsePostId("")).toEqual({ ok: false, message: "Enter the post ID." });
   });
 });
+
+describe("Flexible ads", () => {
+  it("puts several creatives into one ad that Meta mixes, and needs 2 to 10 files", () => {
+    const { draft, ctx } = draft20();
+    const [a, b, ...rest] = draft.creatives.groups;
+    draft.creatives.groups = [{ key: "Flexible", creativeIds: [...a!.creativeIds, ...b!.creativeIds], angle: "glow", hook: "flexible", format: "flexible", flexible: true }, ...rest];
+    const plan = buildPlan(draft, ctx);
+    const ad = plan.adsets[0]!.ads[0]!;
+    expect(ad.group.flexible).toBe(true);
+    expect(ad.placements.map((p) => p.placements)).toEqual(Array(4).fill("Option (Meta picks)"));
+    expect(ad.issues).toEqual([]);
+    expect(plan.totals.ads).toBe(19);
+
+    draft.creatives.groups[0] = { ...draft.creatives.groups[0]!, creativeIds: [a!.creativeIds[0]!] };
+    expect(buildPlan(draft, ctx).adsets[0]!.ads[0]!.issues.map((i) => i.message)).toContain("A Flexible ad needs at least 2 images or videos.");
+    const many = Array.from({ length: 11 }, (_, i) => `x${i}`);
+    for (const id of many) ctx.creatives[id] = { ratio: "1:1", kind: "image", fileName: `${id}.jpg` };
+    draft.creatives.groups[0] = { ...draft.creatives.groups[0]!, creativeIds: many };
+    expect(buildPlan(draft, ctx).adsets[0]!.ads[0]!.issues.map((i) => i.message)).toContain("A Flexible ad takes at most 10 images and videos.");
+  });
+
+  it("warns when a single ad holds files it can't show", () => {
+    const { draft, ctx } = draft20();
+    const [a, b] = draft.creatives.groups;
+    draft.creatives.groups = [{ ...a!, creativeIds: [...a!.creativeIds, ...b!.creativeIds] }];
+    const issues = buildPlan(draft, ctx).adsets[0]!.ads[0]!.issues;
+    expect(issues.map((i) => i.message).join(" ")).toMatch(/2 files aren't used: .* Make it a Flexible ad/);
+    expect(planHasErrors(buildPlan(draft, ctx))).toBe(false);
+  });
+});
