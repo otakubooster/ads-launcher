@@ -8,8 +8,11 @@ import {
   editAdCopy,
   editObject,
   loadAdCopy,
+  loadAdMedia,
+  loadAdPreview,
   loadEditable,
   type AdCopy,
+  type AdMedia,
   type EditableObject,
   changeDailyBudget,
   changeStatus,
@@ -23,6 +26,7 @@ import {
 } from "@fahd/core";
 import { changeLog, savedViews } from "@fahd/db/schema";
 import { MetaApiError, describeMetaError } from "@fahd/meta";
+import { AD_PREVIEW_FORMATS } from "@fahd/shared/meta-options";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -412,6 +416,28 @@ export async function loadAdCopyAction(adId: string): Promise<ActionResult<AdCop
     const readable = await asUser(session.userId, (tx) => tx.execute(sql`select 1 from meta_ads where id = ${id}`));
     if (!(readable as unknown as unknown[]).length) throw new UserError("Not found", "It may have been deleted on Meta. Refresh the table.");
     return { ok: true, data: await loadAdCopy(getDb(), id) };
+  });
+}
+
+/** Any member can watch an ad: reads its videos and images from Meta for the preview panel. */
+export async function loadAdMediaAction(adId: string): Promise<ActionResult<AdMedia>> {
+  return runAction(async () => {
+    const session = await requireRole();
+    const id = z.uuid().parse(adId);
+    const readable = await asUser(session.userId, (tx) => tx.execute(sql`select 1 from meta_ads where id = ${id}`));
+    if (!(readable as unknown as unknown[]).length) throw new UserError("Not found", "It may have been deleted on Meta. Refresh the table.");
+    return { ok: true, data: await loadAdMedia(getDb(), id) };
+  });
+}
+
+/** Meta's own placement preview of the live ad (what Ads Manager shows), as a checked iframe address. */
+export async function loadAdPreviewAction(adId: string, format: string): Promise<ActionResult<{ src: string; width: number; height: number }>> {
+  return runAction(async () => {
+    const session = await requireRole();
+    const input = z.object({ id: z.uuid(), format: z.enum(AD_PREVIEW_FORMATS.map((f) => f.key)) }).parse({ id: adId, format });
+    const readable = await asUser(session.userId, (tx) => tx.execute(sql`select 1 from meta_ads where id = ${input.id}`));
+    if (!(readable as unknown as unknown[]).length) throw new UserError("Not found", "It may have been deleted on Meta. Refresh the table.");
+    return { ok: true, data: await loadAdPreview(getDb(), input.id, input.format) };
   });
 }
 

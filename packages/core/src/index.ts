@@ -7,6 +7,7 @@ export * from "./queues";
 export * from "./objects";
 export * from "./edit";
 export * from "./ad-copy";
+export * from "./ad-media";
 export * from "./fx";
 export * from "./storage";
 export * from "./uploads";

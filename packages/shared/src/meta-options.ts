@@ -57,6 +57,17 @@ export const CTA_TYPES = ["SHOP_NOW", "LEARN_MORE", "BUY_NOW", "ORDER_NOW", "GET
 export const CONVERSION_EVENTS = ["PURCHASE", "INITIATED_CHECKOUT", "ADD_TO_CART", "LEAD", "COMPLETE_REGISTRATION"] as const;
 
 /** Meta's recommended lengths; longer copy gets truncated in most placements. */
+/** Ads Manager's placement previews (GET /{ad}/previews?ad_format=…), in its order. */
+export const AD_PREVIEW_FORMATS = [
+  { key: "MOBILE_FEED_STANDARD", label: "Facebook Feed" },
+  { key: "INSTAGRAM_STANDARD", label: "Instagram Feed" },
+  { key: "INSTAGRAM_STORY", label: "Instagram Stories" },
+  { key: "INSTAGRAM_REELS", label: "Instagram Reels" },
+  { key: "FACEBOOK_STORY_MOBILE", label: "Facebook Stories" },
+  { key: "FACEBOOK_REELS_MOBILE", label: "Facebook Reels" },
+] as const;
+export type AdPreviewFormat = (typeof AD_PREVIEW_FORMATS)[number]["key"];
+
 export const COPY_LIMITS = { primaryText: 125, headline: 40, description: 30, perType: 5 } as const;
 
 export const DEFAULT_URL_TAGS = "utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}";

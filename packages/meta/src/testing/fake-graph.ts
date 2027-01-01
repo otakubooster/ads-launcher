@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import { SAMPLE_MP4 } from "./sample-video";
 
 /**
  * A stateful stand-in for the Graph API, for local development and end-to-end
@@ -13,6 +14,8 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
  *   POST /__fake/refuse-image-asset-feed  {"at": "creative" | "ad" | null}  "The link field is required" for image asset feeds
  *   POST /__fake/app-mode  {"mode": "development"}  creatives made now can't become ads (Meta subcode 1885183)
  *   GET  /__fake/state  everything the fake holds
+ *   GET  /__fake/video/<id>.mp4  the file behind every video's `source` (a short test pattern)
+ *   GET  /__fake/preview?ad=<id>&format=<ad_format>  the page behind a preview iframe
  */
 
 type Obj = Record<string, unknown> & { id: string; type: string; account_id?: string };
@@ -32,6 +35,7 @@ const ACCOUNTS = [
 function initialState() {
   const objects = new Map<string, Obj>();
   let seq = 0;
+  let videoSeq = 0;
   const id = () => `23${String(++seq).padStart(14, "0")}`;
   const add = (o: Omit<Obj, "id"> & { id?: string }) => {
     const obj = { ...o, id: o.id ?? id() } as Obj;
@@ -70,7 +74,21 @@ function initialState() {
         });
         for (let d = 0; d < 3; d++) {
           const effective = paused ? "ADSET_PAUSED" : ["ACTIVE", "ACTIVE", "IN_PROCESS", "DISAPPROVED", "ACTIVE", "WITH_ISSUES"][(ai + c + s + d) % 6];
-          const creative = add({ type: "adcreative", account_id: a.id, name: `hook${d + 1} creative`, thumbnail_url: thumb(`hook${d + 1}`) });
+          // hook1 is a video ad, hook2 a video ad with two size versions, hook3 an image.
+          const page = `30000000000000${ai + 1}`;
+          const link = "https://lumen.example";
+          // Own id range, so seeded ids (and the insights derived from them) stay as they were.
+          const video = (n: string) => add({ id: `24${String(++videoSeq).padStart(14, "0")}`, type: "advideo", account_id: a.id, title: n }).id;
+          const media =
+            d === 0
+              ? { object_story_spec: { page_id: page, video_data: { video_id: video(`hook1 ${a.id}`), image_url: thumb("hook1"), message: "Glow in 7 days.", title: "Lumen serum", call_to_action: { type: "SHOP_NOW", value: { link } } } } }
+              : d === 1
+                ? {
+                    object_story_spec: { page_id: page },
+                    asset_feed_spec: { videos: [{ video_id: video(`hook2 9x16 ${a.id}`), thumbnail_url: thumb("hook2 9:16") }, { video_id: video(`hook2 4x5 ${a.id}`), thumbnail_url: thumb("hook2 4:5") }], bodies: [{ text: "Your routine, simpler." }], titles: [{ text: "Lumen serum" }], link_urls: [{ website_url: link }], call_to_action_types: ["SHOP_NOW"], ad_formats: ["SINGLE_VIDEO"] },
+                  }
+                : {};
+          const creative = add({ type: "adcreative", account_id: a.id, name: `hook${d + 1} creative`, thumbnail_url: thumb(`hook${d + 1}`), ...media });
           add({
             type: "ad",
             account_id: a.id,
@@ -144,6 +162,8 @@ function graphError(code: number, message: string, extra: Record<string, unknown
 
 export function createFakeGraph() {
   let state = initialState();
+  /** This server's own address, for links a browser follows (video files, preview pages). */
+  let origin = "http://127.0.0.1";
   const reports = new Map<string, { accountId: string; since: string; until: string }>();
 
   const nextId = () => `23${String(++state.seq).padStart(14, "0")}`;
@@ -277,6 +297,10 @@ export function createFakeGraph() {
         state.objects.set(obj.id, obj);
         return [200, { id: obj.id }];
       }
+      if (method === "GET" && edge === "adimages") {
+        const hashes = (json("hashes") as string[] | null) ?? [];
+        return [200, page(hashes.map((hash) => ({ hash, url: thumb(hash.slice(0, 8)) })))];
+      }
       if (method === "POST" && edge === "adimages") {
         const hash = createHash("md5").update(params.bytes ?? params.filename ?? String(Math.random())).digest("hex");
         const name = params.filename ?? "image";
@@ -311,6 +335,9 @@ export function createFakeGraph() {
     const obj = head ? state.objects.get(head) : undefined;
     if (!obj) return [400, graphError(100, `Unsupported request. Object with ID '${head}' does not exist`)];
 
+    if (method === "GET" && obj.type === "advideo" && !edge && /\bsource\b/.test(params.fields ?? "")) {
+      return [200, { id: obj.id, source: `${origin}/__fake/video/${obj.id}.mp4?oh=fake`, picture: thumb(String(obj.title ?? obj.id)), length: 2 }];
+    }
     if (method === "GET" && obj.type === "advideo" && !edge) {
       const polls = (state.videoPolls.get(obj.id) ?? 0) + 1;
       state.videoPolls.set(obj.id, polls);
@@ -320,7 +347,9 @@ export function createFakeGraph() {
       return [200, { data: [{ id: `${obj.id}t`, uri: thumb(obj.id), is_preferred: true, width: 1080, height: 1920 }] }];
     }
     if (method === "GET" && edge === "previews") {
-      return [200, { data: [{ body: `<iframe src="about:blank" width="320" height="568" data-format="${params.ad_format}"></iframe>` }] }];
+      const tall = /STORY|REELS/.test(params.ad_format ?? "");
+      const src = `${origin}/__fake/preview?ad=${obj.id}&amp;format=${params.ad_format}`;
+      return [200, { data: [{ body: `<iframe src="${src}" width="${tall ? 320 : 500}" height="${tall ? 570 : 640}" scrolling="yes" style="border: none;"></iframe>` }] }];
     }
     if (method === "GET" && (edge === "adsets" || edge === "ads") && (obj.type === "campaign" || obj.type === "adset")) {
       const parentKey = obj.type === "campaign" ? "campaign_id" : "adset_id";
@@ -437,6 +466,25 @@ export function createFakeGraph() {
       res.writeHead(status, { "content-type": "application/json", ...headers });
       res.end(JSON.stringify(body));
     };
+
+    origin = `http://${req.headers.host ?? "127.0.0.1"}`;
+    const video = /^\/__fake\/video\/\d+\.mp4$/.test(url.pathname);
+    if (video) {
+      // Browsers fetch video in ranges; answer them like a CDN.
+      const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range ?? "");
+      const start = range?.[1] ? Number(range[1]) : 0;
+      const end = range?.[2] ? Math.min(Number(range[2]), SAMPLE_MP4.length - 1) : SAMPLE_MP4.length - 1;
+      res.writeHead(range ? 206 : 200, { "content-type": "video/mp4", "accept-ranges": "bytes", "content-length": String(end - start + 1), ...(range ? { "content-range": `bytes ${start}-${end}/${SAMPLE_MP4.length}` } : {}) });
+      return void res.end(SAMPLE_MP4.subarray(start, end + 1));
+    }
+    if (url.pathname === "/__fake/preview") {
+      const ad = state.objects.get(url.searchParams.get("ad") ?? "");
+      const esc = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      return void res.end(
+        `<!doctype html><html lang="en"><title>Preview</title><body style="margin:0;font:13px sans-serif;background:#fff;color:#111"><p style="padding:12px">Fake Graph preview · ${esc(url.searchParams.get("format") ?? "")}</p><p style="padding:0 12px">${esc(String(ad?.name ?? "Unknown ad"))}</p></body></html>`,
+      );
+    }
 
     if (url.pathname.startsWith("/__fake/")) {
       const body = req.method === "POST" ? await readBody(req) : {};

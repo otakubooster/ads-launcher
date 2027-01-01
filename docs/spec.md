@@ -210,6 +210,7 @@ Nine screens, built around two jobs: read performance fast in an Ads Manager-sty
 - **Row hover actions:** open drawer, duplicate, copy ID, open in Meta.
 - **Bulk action bar** (slides up when rows are selected): Pause, Activate, Budget ±%, Duplicate, Rename by template, Add to launch.
 - **Detail drawer** (right, 480 px): name, status toggle, then tabs — Overview (daily chart + KPIs), Creative (placement previews), Settings (read-only targeting, optimization, budget), History (change log).
+- **Ad preview** (Edit ad window, right column, and the drawer's Creative tab): plays each of the live ad's videos from Meta (size versions and Flexible options, with a picker), shows images, and Meta's own render per placement (Facebook/Instagram Feed, Stories, Reels) through `GET /{ad_id}/previews`, loaded only when that tab is opened.
 
 ### 3. Launch builder
 

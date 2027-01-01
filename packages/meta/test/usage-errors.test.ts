@@ -79,3 +79,15 @@ describe("error map (docs/spec.md → Error handling)", () => {
     }
   });
 });
+
+describe("previewFrame", () => {
+  it("passes only Meta's own https preview pages to a browser", async () => {
+    const { previewFrame } = await import("../src");
+    const body = '<iframe src="https://www.facebook.com/ads/api/preview_iframe.php?d=AQ1&amp;t=AQ2" width="540" height="690" scrolling="yes"></iframe>';
+    expect(previewFrame(body)).toEqual({ src: "https://www.facebook.com/ads/api/preview_iframe.php?d=AQ1&t=AQ2", width: 540, height: 690 });
+    expect(previewFrame('<iframe src="https://evil.example/facebook.com"></iframe>')).toBeNull();
+    expect(previewFrame('<iframe src="http://www.facebook.com/x"></iframe>')).toBeNull();
+    expect(previewFrame('<iframe src="javascript:alert(1)"></iframe>')).toBeNull();
+    expect(previewFrame("<p>no frame</p>")).toBeNull();
+  });
+});

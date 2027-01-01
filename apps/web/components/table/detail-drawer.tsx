@@ -14,6 +14,7 @@ import type { DateRange } from "@/lib/date-range";
 import { EMPTY, formatMoney, formatMoneyAxis, moneyAxisDomain, formatNumber, formatPercent, formatRelativeTime, formatRoas } from "@/lib/format";
 import { GOOD_WHEN_LOWER, delta, type Ratios } from "@/lib/metrics";
 import { cn } from "@/lib/utils";
+import { AdPreview } from "./ad-preview";
 import type { TableRow } from "./columns";
 
 const LEVEL_LABEL = { campaign: "Campaign", adset: "Ad set", ad: "Ad" } as const;
@@ -88,13 +89,10 @@ export function DetailDrawer({
                   </section>
                 </TabsContent>
                 <TabsContent value="creative">
-                  {row.level === "ad" && row.thumbnailUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={row.thumbnailUrl} alt={`Creative for ${row.name}`} className="max-h-96 rounded-card border border-slate-6 object-contain" />
+                  {row.level === "ad" ? (
+                    <AdPreview key={row.id} adId={row.id} />
                   ) : (
-                    <p className="text-body text-slate-11">
-                      {row.level === "ad" ? "No thumbnail from Meta yet." : "Open an ad to see its creative and placement previews."}
-                    </p>
+                    <p className="text-body text-slate-11">Open an ad to watch its video and see Meta&apos;s placement previews.</p>
                   )}
                 </TabsContent>
                 <TabsContent value="settings">

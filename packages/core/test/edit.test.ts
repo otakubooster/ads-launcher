@@ -5,7 +5,7 @@ import { FAKE_BUSINESS_ID, createFakeGraph } from "@fahd/meta/testing";
 import { encryptToken } from "@fahd/shared";
 import { eq, like } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { clientForAdAccount, editAdCopy, editObject, loadAdCopy, loadEditable, syncAccountObjects, syncConnectionAssets } from "../src";
+import { clientForAdAccount, editAdCopy, editObject, loadAdCopy, loadAdMedia, loadAdPreview, loadEditable, syncAccountObjects, syncConnectionAssets } from "../src";
 
 const fake = createFakeGraph();
 let db: Awaited<ReturnType<typeof createTestDb>>;
@@ -96,5 +96,49 @@ describe("editAdCopy", () => {
     const post = await adWithCreative({ object_story_id: "300000000000001_123" });
     expect((await loadAdCopy(db, post.id)).format).toBe("post");
     await expect(editAdCopy(db, post.id, { ...copy })).rejects.toThrow(/existing post/);
+  });
+});
+
+describe("loadAdMedia", () => {
+  const adNamed = async (name: string) => (await db.select().from(metaAds).where(eq(metaAds.name, name)).limit(1))[0]!;
+
+  it("gives each video of an ad with Meta's playable file, poster and length", async () => {
+    const single = await loadAdMedia(db, (await adNamed("hook1_ugc_1")).id);
+    expect(single.items).toHaveLength(1);
+    expect(single.items[0]).toMatchObject({ kind: "video", seconds: 2 });
+    expect((single.items[0] as { source: string }).source).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/__fake\/video\/\d+\.mp4/);
+    expect(await (await fetch((single.items[0] as { source: string }).source)).arrayBuffer()).toHaveProperty("byteLength", expect.any(Number));
+
+    const sizes = await loadAdMedia(db, (await adNamed("hook2_ugc_2")).id);
+    expect(sizes.items.map((i) => i.kind)).toEqual(["video", "video"]);
+    expect(new Set(sizes.items.map((i) => (i as { id: string }).id)).size).toBe(2);
+
+    const image = await loadAdMedia(db, (await adNamed("hook3_ugc_3")).id);
+    expect(image.items).toEqual([{ kind: "image", url: expect.stringMatching(/^data:image\/svg/) }]);
+  });
+
+  it("shows a poster without a file when Meta won't share one, and reads Flexible options", async () => {
+    const ad = await adNamed("hook1_ugc_1");
+    await fetch(`${graph}/__fake/fail`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ match: "^GET 24\\d+$", error: { code: 10, message: "(#10) Application does not have permission for this action" }, times: 1 }) });
+    const media = await loadAdMedia(db, ad.id);
+    expect(media.items[0]).toMatchObject({ kind: "video", source: null, poster: expect.stringMatching(/^data:image/) });
+
+    const [s] = await db.select().from(metaAdsets).where(eq(metaAdsets.name, "Lumen_US_glow_3"));
+    const { client } = await clientForAdAccount(db, accountId);
+    const opts = { accountId: "act_200000000000001" };
+    const creative = await client.post<{ id: string }>("act_200000000000001/adcreatives", { name: "flex", object_story_spec: { page_id: "300000000000001", video_data: { video_id: "2400000000000001" } } } as never, opts);
+    const flex = await client.post<{ id: string }>("act_200000000000001/ads", { name: "flex ad", adset_id: s!.metaId, status: "PAUSED", creative: { creative_id: creative.id }, creative_asset_groups_spec: { groups: [{ videos: [{ video_id: "2400000000000001" }, { video_id: "2400000000000002" }], images: [{ hash: "abc123" }], texts: [{ text: "Hi", text_type: "primary_text" }], call_to_action: { type: "SHOP_NOW" } }] } } as never, opts);
+    await syncAccountObjects(db, accountId);
+    const [row] = await db.select().from(metaAds).where(eq(metaAds.metaId, flex.id));
+    const items = (await loadAdMedia(db, row!.id)).items;
+    expect(items.map((i) => (i.kind === "video" ? i.id : "image"))).toEqual(["2400000000000001", "2400000000000002", "image"]);
+  });
+
+  it("returns Meta's placement preview only as a checked iframe address", async () => {
+    const ad = await adNamed("hook1_ugc_1");
+    const story = await loadAdPreview(db, ad.id, "INSTAGRAM_STORY");
+    expect(story).toMatchObject({ width: 320, height: 570 });
+    expect(story.src).toMatch(/\/__fake\/preview\?ad=\d+&format=INSTAGRAM_STORY$/);
+    await expect(loadAdPreview(db, ad.id, "DESKTOP_RIGHT_COLUMN" as never)).rejects.toThrow(/Unknown placement/);
   });
 });
