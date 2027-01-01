@@ -111,6 +111,8 @@ everything created paused. Screens checked in light and dark against the spec.
   package root (it exports node:crypto token encryption).
 - Presets are unique per brand × market × language × ad account (0014); savePreset refuses a duplicate with a UserError,
   and preset pickers label each one "brand · market · language — account".
+  The preset form's Facebook page list = Pages of the ad account's own connection (owned/client, adAccountId null) plus
+  its promote_pages. Pages only on a personal profile, or not assigned to the system user, are invisible to the token.
 - Advantage+ enhancements: every creative sends all of ALL_CREATIVE_FEATURE_KEYS (@fahd/shared/meta-options, incl.
   site_extensions = site links / Website highlights) as OPT_OUT unless a CREATIVE_FEATURES toggle is on, plus
   contextual_multi_ads OPT_OUT (core creativeFeatureSpec; editAdCopy does the same). A missing key means Meta's default,

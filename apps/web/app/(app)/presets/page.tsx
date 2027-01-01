@@ -13,8 +13,8 @@ export default async function PresetsPage() {
   const data = await asUser(session.userId, async (tx) => ({
     brands: await tx.select().from(brands).orderBy(asc(brands.name)),
     presets: await tx.select().from(presets).orderBy(asc(presets.market)),
-    accounts: await tx.select({ id: adAccounts.id, name: adAccounts.name, metaId: adAccounts.metaId, currency: adAccounts.currency }).from(adAccounts).orderBy(asc(adAccounts.name)),
-    assets: await tx.select({ kind: metaAssets.kind, metaId: metaAssets.metaId, name: metaAssets.name, adAccountId: metaAssets.adAccountId }).from(metaAssets).orderBy(asc(metaAssets.name)),
+    accounts: await tx.select({ id: adAccounts.id, name: adAccounts.name, metaId: adAccounts.metaId, currency: adAccounts.currency, connectionId: adAccounts.connectionId }).from(adAccounts).orderBy(asc(adAccounts.name)),
+    assets: await tx.select({ kind: metaAssets.kind, metaId: metaAssets.metaId, name: metaAssets.name, adAccountId: metaAssets.adAccountId, connectionId: metaAssets.connectionId }).from(metaAssets).orderBy(asc(metaAssets.name)),
     naming: await tx.select().from(namingTemplates).orderBy(asc(namingTemplates.level), asc(namingTemplates.createdAt)),
     adsetTemplates: await tx.select().from(adsetTemplates).orderBy(asc(adsetTemplates.name)),
     adsets: await tx

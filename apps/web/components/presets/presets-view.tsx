@@ -29,8 +29,8 @@ import { CONVERSION_EVENTS, CREATIVE_FEATURES, CTA_TYPES, DEFAULT_URL_TAGS, labe
 import { NAMING_TOKENS, exampleName } from "@fahd/shared/naming";
 
 type Brand = { id: string; name: string; defaultDomain: string | null };
-type Account = { id: string; name: string; metaId: string; currency: string };
-type Asset = { kind: "page" | "instagram" | "pixel"; metaId: string; name: string; adAccountId: string | null };
+type Account = { id: string; name: string; metaId: string; currency: string; connectionId: string };
+type Asset = { kind: "page" | "instagram" | "pixel"; metaId: string; name: string; adAccountId: string | null; connectionId: string };
 type Naming = { id: string; level: "campaign" | "adset" | "ad"; pattern: string };
 type AdsetTemplate = { id: string; name: string; sourceAdsetId: string | null; spec: { optimizationGoal: string; billingEvent: string; bidStrategy?: string; targeting: Record<string, unknown> } };
 type Preset = {
@@ -330,8 +330,10 @@ function PresetDialog({
   const [features, setFeatures] = React.useState<Record<string, boolean>>(() =>
     Object.fromEntries(CREATIVE_FEATURES.map((f) => [f.key, preset.creativeFeatures?.[f.key] === "OPT_IN"])),
   );
-  // Business Pages (owned or shared) plus the ones this ad account may promote, each once.
-  const pages = [...new Map(assets.filter((a) => a.kind === "page" && (!a.adAccountId || a.adAccountId === accountId)).map((a) => [a.metaId, a])).values()];
+  // Pages of this ad account's Business Manager (owned or shared) plus the ones the account may
+  // promote, each once. Another Business Manager's Pages are left out: its token can't use them.
+  const connectionId = accounts.find((a) => a.id === accountId)?.connectionId;
+  const pages = [...new Map(assets.filter((a) => a.kind === "page" && (a.adAccountId ? a.adAccountId === accountId : a.connectionId === connectionId)).map((a) => [a.metaId, a])).values()];
   const igs = assets.filter((a) => a.kind === "instagram" && a.adAccountId === accountId);
   const pixels = assets.filter((a) => a.kind === "pixel" && a.adAccountId === accountId);
   const templates = (level: Naming["level"]) => naming.filter((n) => n.level === level);
@@ -372,7 +374,7 @@ function PresetDialog({
             </NativeSelect>
           </Field>
           <div className="grid grid-cols-3 gap-3">
-            <Field label="Facebook page" htmlFor="p-page">
+            <Field label="Facebook page" htmlFor="p-page" hint="Missing a Page? Add it to this Business Manager, assign it to the system user, then Settings → Sync now.">
               <NativeSelect id="p-page" name="pageId" defaultValue={preset.pageId}>
                 {pages.map((a) => (
                   <option key={a.metaId} value={a.metaId}>
