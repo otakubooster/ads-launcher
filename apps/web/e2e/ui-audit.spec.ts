@@ -57,6 +57,24 @@ for (const scheme of ["light", "dark"] as const) {
       const violations = await audit(page);
       if (violations.length) failures.push(`/create (Flexible ad)\n  ${violations.join("\n  ")}`);
     }
+    // The Edit ad window with its ad preview: the video player, then Meta's preview.
+    await page.goto("/ads?level=ads");
+    const adRow = page.getByRole("region", { name: "Ads table" }).getByRole("row", { name: /hook2_ugc_2/ }).first();
+    if (await adRow.count()) {
+      await adRow.hover();
+      await adRow.getByRole("button", { name: "Edit" }).click();
+      const preview = page.getByRole("dialog").getByRole("region", { name: "Ad preview" });
+      await preview.locator("video").waitFor();
+      for (const [panel, open] of [
+        ["video", async () => {}],
+        ["Meta's preview", () => preview.getByRole("tab", { name: "Meta's preview" }).click()],
+      ] as const) {
+        await open();
+        await page.waitForLoadState("networkidle");
+        const violations = await audit(page);
+        if (violations.length) failures.push(`/ads (Edit ad, ${panel})\n  ${violations.join("\n  ")}`);
+      }
+    }
     expect(failures, failures.join("\n\n")).toEqual([]);
   });
 }

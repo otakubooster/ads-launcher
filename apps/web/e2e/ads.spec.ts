@@ -155,6 +155,50 @@ test("Edit changes an ad set's name, schedule and audience on Meta, logged", asy
   expect(live.targeting.age_min).toBe(25);
 });
 
+test("an ad's videos play in its Edit window and drawer, with Meta's placement previews", async ({ page }) => {
+  await page.goto("/ads?level=ads");
+  const table = page.getByRole("region", { name: "Ads table" });
+  const row = table.getByRole("row", { name: /hook1_ugc_1/ }).first();
+  await row.hover();
+  await row.getByRole("button", { name: "Edit" }).click();
+  const dialog = page.getByRole("dialog");
+  const preview = dialog.getByRole("region", { name: "Ad preview" });
+  const video = preview.locator("video");
+  await expect(video).toHaveAttribute("src", /\/__fake\/video\/\d+\.mp4/);
+  await expect(preview.getByText("Video · 0:02")).toBeVisible();
+  // It really plays: Meta's file loads and time moves on.
+  await video.evaluate(async (v: HTMLVideoElement) => {
+    v.muted = true;
+    await v.play();
+  });
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0);
+  // The form is still there beside it.
+  await expect(dialog.getByLabel("Primary text 1")).toHaveValue("Glow in 7 days.");
+
+  await preview.getByRole("tab", { name: "Meta's preview" }).click();
+  await expect(preview.locator('iframe[title="Meta\'s Facebook Feed preview"]')).toHaveAttribute("src", /format=MOBILE_FEED_STANDARD/);
+  await preview.getByLabel("Placement").selectOption({ label: "Instagram Stories" });
+  await expect(preview.locator('iframe[title="Meta\'s Instagram Stories preview"]')).toHaveAttribute("src", /format=INSTAGRAM_STORY/);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+
+  // Two size versions: pick which one plays.
+  const two = table.getByRole("row", { name: /hook2_ugc_2/ }).first();
+  await two.hover();
+  await two.getByRole("button", { name: "Edit" }).click();
+  await expect(preview.getByRole("tab", { name: "Videos (2)" })).toBeVisible();
+  const first = await video.getAttribute("src");
+  await preview.getByRole("button", { name: "Play video 2" }).click();
+  await expect(preview.getByRole("button", { name: "Play video 2" })).toHaveAttribute("aria-pressed", "true");
+  await expect(preview.getByText("Video 2 · 2 of 2 · 0:02")).toBeVisible();
+  expect(await video.getAttribute("src")).not.toBe(first);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+
+  // The ad's drawer plays it too.
+  await table.getByRole("button", { name: "hook1_ugc_1", exact: true }).first().click();
+  await page.getByRole("tab", { name: "Creative" }).click();
+  await expect(page.getByRole("dialog").getByRole("region", { name: "Ad preview" }).locator("video")).toHaveAttribute("src", /\/__fake\/video\//);
+});
+
 test("Delete works like Ads Manager: confirms, deletes on Meta with its children, and leaves the table", async ({ page }) => {
   await page.goto("/ads?level=adsets");
   const table = page.getByRole("region", { name: "Ads table" });

@@ -1,5 +1,5 @@
 import type { MetaClient } from "./client";
-import { REQUIRED_PERMISSIONS } from "./config";
+import { GRAPH_HOST, REQUIRED_PERMISSIONS, graphHost } from "./config";
 import { MetaApiError } from "./errors";
 
 /** Typed wrappers for the calls in docs/spec.md → Read and sync. Creates arrive with the launch runner. */
@@ -90,6 +90,26 @@ export function setDailyBudget(client: MetaClient, objectId: string, dailyBudget
     throw new MetaApiError({ kind: "guard", message: "Daily budget must be a positive whole number of minor units" });
   }
   return client.post<{ success: boolean }>(objectId, { daily_budget: dailyBudgetMinor }, { accountId: adAccountId, interactive: opts.interactive });
+}
+
+/**
+ * The iframe in a preview body from GET /{ad}/previews, checked before a browser gets it:
+ * only Meta's own preview pages over https (or the fake Graph server outside production).
+ */
+export function previewFrame(body: string): { src: string; width: number; height: number } | null {
+  const raw = /\bsrc="([^"]+)"/.exec(body)?.[1]?.replace(/&amp;/g, "&");
+  if (!raw) return null;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+  const meta = url.protocol === "https:" && (url.hostname === "facebook.com" || url.hostname.endsWith(".facebook.com"));
+  const fake = graphHost() !== GRAPH_HOST && url.origin === new URL(graphHost()).origin;
+  if (!meta && !fake) return null;
+  const size = (k: string) => Number(new RegExp(`\\b${k}="(\\d+)"`).exec(body)?.[1]) || null;
+  return { src: url.toString(), width: size("width") ?? 320, height: size("height") ?? 568 };
 }
 
 async function collect<T>(items: AsyncIterable<T>) {

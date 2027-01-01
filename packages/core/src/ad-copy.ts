@@ -33,9 +33,12 @@ type Feed = Record<string, unknown> & {
   link_urls?: (Record<string, unknown> & { website_url?: string })[];
   call_to_action_types?: string[];
 };
-type Creative = {
+export type Creative = {
   id: string;
   name?: string;
+  video_id?: string;
+  image_url?: string;
+  thumbnail_url?: string;
   object_story_spec?: Spec;
   asset_feed_spec?: Feed;
   object_story_id?: string;
@@ -45,12 +48,12 @@ type Creative = {
 
 const FIELDS = "id,name,object_story_spec,asset_feed_spec,object_story_id,url_tags,degrees_of_freedom_spec";
 
-async function loadCreative(db: AnyDb, adId: string) {
+export async function loadCreative(db: AnyDb, adId: string, extra: Params = {}) {
   const [ad] = await db.select({ metaId: metaAds.metaId, adAccountId: metaAds.adAccountId, name: metaAds.name, creativeId: metaAds.creativeId }).from(metaAds).where(eq(metaAds.id, adId));
   if (!ad) throw new Error("ad not found");
   if (!ad.creativeId) throw new MetaApiError({ kind: "guard", message: "This ad has no creative to edit" });
   const { client, metaAccountId } = await clientForAdAccount(db, ad.adAccountId);
-  const creative = await client.get<Creative>(ad.creativeId, { fields: FIELDS }, { accountId: metaAccountId, interactive: true });
+  const creative = await client.get<Creative>(ad.creativeId, { ...extra, fields: extra.fields ? `${FIELDS},${String(extra.fields)}` : FIELDS }, { accountId: metaAccountId, interactive: true });
   return { ad, client, metaAccountId, creative };
 }
 

@@ -206,6 +206,12 @@ everything created paused. Screens checked in light and dark against the spec.
   Ad text: core loadAdCopy/editAdCopy read the creative live from Meta, post a new creative with the
   same media (object_story_spec or asset_feed_spec, up to 5 options) and swap it onto the ad; posts
   (object_story_id) and other formats are read-only.
+- Ad preview (components/table/ad-preview.tsx, Edit ad window + drawer Creative tab): core loadAdMedia() reads the creative
+  (video_data, asset_feed_spec videos/images, creative.video_id) plus the ad's creative_asset_groups_spec (Flexible; a refusal
+  means none), then GET /{video}?fields=source,picture,length per video. `source` is Meta's signed CDN file (no token); null when
+  Meta won't share it (a Page's post video) → poster + "Watch in Meta's preview". loadAdPreview() = GET /{ad}/previews; the iframe
+  src only passes previewFrame() (https *.facebook.com, or the fake Graph outside production). Fake seeds hook1 (one video) and
+  hook2 (two size versions) with videos in their own id range (24…), so other seeded ids and insights don't shift.
 - Campaign editor (Create campaign): @fahd/shared/editor holds EditorDoc (campaign → ad sets → ads,
   each with its own settings) + validateEditor/editorToPlan; stored as launches.structure.editor
   (isEditorLaunch). /create/[id] (components/editor/*) autosaves through saveEditor; publishEditor
