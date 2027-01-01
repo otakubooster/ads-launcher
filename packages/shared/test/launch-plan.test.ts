@@ -150,3 +150,17 @@ describe("Flexible ads", () => {
     expect(planHasErrors(buildPlan(draft, ctx))).toBe(false);
   });
 });
+
+describe("Flexible ads and long texts", () => {
+  it("stops a primary text over Meta's 10,000 characters in a Flexible ad, not in a single ad", () => {
+    const { draft, ctx } = draft20();
+    const [a, b, ...rest] = draft.creatives.groups;
+    draft.copy.primaryTexts = ["Short one.", "x".repeat(12_431)];
+    draft.creatives.groups = [{ key: "Flexible", creativeIds: [...a!.creativeIds, ...b!.creativeIds], flexible: true }, ...rest];
+    const plan = buildPlan(draft, ctx);
+    expect(plan.adsets[0]!.ads[0]!.issues.map((i) => i.message)).toContain(
+      "Primary text 2 has 12,431 characters; Meta takes at most 10,000 per text in a Flexible ad. Shorten it, or Split this Flexible ad into single ads, which take the full text.",
+    );
+    expect(plan.adsets[0]!.ads.slice(1).every((ad) => ad.issues.every((i) => !/10,000/.test(i.message)))).toBe(true);
+  });
+});

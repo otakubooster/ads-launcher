@@ -449,6 +449,28 @@ describe("runLaunch", () => {
     expect(Object.values(features).every((f) => f.enroll_status === "OPT_OUT")).toBe(true);
   });
 
+  it("explains a Flexible ad's text over Meta's 10,000 characters in the launch log", async () => {
+    const { editorToPlan, newEditorDoc } = await import("@fahd/shared/editor");
+    const d = { brand: "Lumen", market: "US", date: "2026-11-04", pageId: "300000000000001", instagramUserId: null, pixelId: "500000000000001", event: "PURCHASE", link: "https://lumen.example/us", cta: "SHOP_NOW", urlTags: "utm_source=fb", features: {} };
+    const [brand] = await db.select().from(brands).where(eq(brands.name, "Lumen"));
+    const images = [await addImage(brand!.id, "long1_4x5.jpg", "4:5"), await addImage(brand!.id, "long2_4x5.jpg", "4:5")];
+    const doc = newEditorDoc(d);
+    doc.campaign = { ...doc.campaign, name: "Long text campaign", budget: 5000 };
+    // Past the editor's check (it refuses this before publishing): the runner must still explain Meta's answer.
+    doc.adsets[0]!.ads[0] = { ...doc.adsets[0]!.ads[0]!, name: "Long text ad", flexible: true, creativeIds: images, primaryTexts: ["z".repeat(10_500)] };
+    const [launch] = await db.insert(launches).values({ name: "long text", presetId, createdBy: ownerId, mode: "new_campaign", structure: { ...EMPTY_DRAFT, editor: doc }, status: "queued" }).returning();
+    await createLaunchItems(db, launch!.id, editorToPlan(doc, ctxCreatives));
+    await runLaunch(db, storageFromEnv(), launch!.id, fast);
+    const [ad] = await db.select().from(launchItems).where(and(eq(launchItems.launchId, launch!.id), eq(launchItems.level, "ad")));
+    expect(ad!.status).toBe("failed");
+    const [title, detail, fix] = ad!.errorMessage!.split("\n");
+    expect(title).toBe("Text too long for a Flexible ad");
+    expect(detail).toBe("This field must be at most 10,000 characters long. (Meta field: primary_text)");
+    expect(fix).toMatch(/Single ads take the full text/);
+    // The ad's own creative took the long text: only the Flexible options are capped.
+    expect(objects("adcreative").some((o) => o.name === "Long text ad")).toBe(true);
+  });
+
   it("adds an ad from an existing post to a live ad set, creating nothing else", async () => {
     const { editorToPlan, newEditorDoc } = await import("@fahd/shared/editor");
     const d = { brand: "Lumen", market: "US", date: "2026-11-02", pageId: "300000000000001", instagramUserId: null, pixelId: "500000000000001", event: "PURCHASE", link: "https://lumen.example/us", cta: "SHOP_NOW", urlTags: "utm_source=fb", features: {} };

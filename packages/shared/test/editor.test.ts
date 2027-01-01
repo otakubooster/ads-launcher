@@ -132,6 +132,17 @@ describe("Flexible ads in the editor", () => {
     expect(validateEditor(doc, many).map((i) => i.message)).toContain("Use either images or videos in one ad, not both. A Flexible ad can mix them.");
   });
 
+  it("stops a primary text Meta won't take in a Flexible ad, and lets a single ad have it", () => {
+    const doc = ready();
+    const ad = doc.adsets[0]!.ads[0]!;
+    Object.assign(ad, { flexible: true, creativeIds: ["f1", "f2", "f3"], primaryTexts: ["y".repeat(10_001)] });
+    expect(validateEditor(doc, many).map((i) => i.message)).toContain(
+      "The primary text has 10,001 characters; Meta takes at most 10,000 per text in a Flexible ad. Shorten it, or set Format to Single image or video, which takes the full text.",
+    );
+    Object.assign(ad, { flexible: false, creativeIds: ["f1", "f2"] });
+    expect(editorHasErrors(validateEditor(doc, many))).toBe(false);
+  });
+
   it("ignores Flexible on an existing post", () => {
     const doc = ready();
     Object.assign(doc.adsets[0]!.ads[0]!, { flexible: true, setup: "existing_post", postId: "300_987654321098765" });

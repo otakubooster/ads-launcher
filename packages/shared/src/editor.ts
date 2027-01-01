@@ -1,4 +1,4 @@
-import { flexibleIssues, parsePostId, unusedSizeVersions, type AdCreativeSettings, type AdsetSettings, type CampaignSettings, type CopyBlock, type LaunchPlan, type PlanIssue, type PlannedAd, type PlannedAdset } from "./launch-plan";
+import { flexibleIssues, flexibleTextIssue, parsePostId, unusedSizeVersions, type AdCreativeSettings, type AdsetSettings, type CampaignSettings, type CopyBlock, type LaunchPlan, type PlanIssue, type PlannedAd, type PlannedAdset } from "./launch-plan";
 import { COPY_LIMITS } from "./meta-options";
 
 /**
@@ -175,6 +175,8 @@ export function validateEditor(doc: EditorDoc, files: Files): EditorIssue[] {
       if (a.flexible) {
         const problem = a.creativeIds.length ? flexibleIssues(a.creativeIds.length) : null;
         if (problem) add(a.key, "error", problem);
+        const tooLong = flexibleTextIssue(a.primaryTexts.filter((t) => t.trim()), "Shorten it, or set Format to Single image or video, which takes the full text.");
+        if (tooLong) add(a.key, "error", tooLong);
       } else if (new Set(a.creativeIds.map((id) => files[id]?.kind)).size > 1) add(a.key, "error", "Use either images or videos in one ad, not both. A Flexible ad can mix them.");
       if (!a.primaryTexts.some((t) => t.trim())) add(a.key, "error", "Write the primary text.");
       if (!/^https?:\/\/\S+\.\S+/.test(a.link)) add(a.key, "error", "Enter a website URL starting with https://.");

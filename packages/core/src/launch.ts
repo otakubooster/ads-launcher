@@ -411,7 +411,10 @@ export async function runLaunch(db: AnyDb, storage: Storage, launchId: string, o
     await db.update(launchItems).set(patch).where(eq(launchItems.id, item.id));
   };
   const fail = async (item: Item, e: unknown) => {
-    const d = e instanceof MetaApiError ? describeMetaError(e) : null;
+    let d = e instanceof MetaApiError ? describeMetaError(e) : null;
+    // A Flexible ad's text over Meta's 10,000 characters: say what to change in this app.
+    if (d && e instanceof MetaApiError && e.fields.some((f) => /primary_text|headline|description/.test(f)) && /at most [\d,]+ characters/i.test(`${e.userMessage ?? ""} ${e.message}`))
+      d = { ...d, title: "Text too long for a Flexible ad", fix: "Single ads take the full text: Duplicate this launch and set the ad's Format to Single image or video (bulk launch: Split), or shorten the text." };
     await save(item, {
       status: "failed",
       attempts: item.attempts + 1,
